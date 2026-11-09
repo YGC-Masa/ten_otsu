@@ -4,7 +4,9 @@
   const ns = window.TENOTSU_V039 = window.TENOTSU_V039 || {};
   const STORAGE_KEY = "tenotsu_story_progress_v1";
   const DEFAULT_AFFECTION_LEVEL = 100;
-  window.TENOTSU_DEBUG_ALL_STORIES = true; // trial: 回想確認用。正式運用ではfalseへ。
+  // Normal play must use the recorded unlock and read conditions. Tests can
+  // opt into debug replay explicitly before loading this module.
+  if (typeof window.TENOTSU_DEBUG_ALL_STORIES !== "boolean") window.TENOTSU_DEBUG_ALL_STORIES = false;
 
   function clone(obj){ return JSON.parse(JSON.stringify(obj || {})); }
   function now(){ return new Date().toISOString(); }
