@@ -70,6 +70,17 @@
   <script src="program/v039/rivalBattle.js?v=v039_291"></script>
   <script src="program/v039/eventBattle.js?v=v039_291"></script>
   <script src="scenario/v039/storyIndex.js?v=v039_291_calendar_restore_1"></script>
+  <script>
+    const previewStory = window.TENOTSU_STORY_INDEX.find(story => story.id === "hina_spring_bento");
+    window.TENOTSU_STORY_INDEX.unshift({
+      ...previewStory,
+      id: "preview_store_front_hina",
+      season: null,
+      placeId: "hidamari_store_front",
+      placeName: "ひだまりストア前",
+      order: 0
+    });
+  </script>
   <script src="scenario/v039/recollectionIndex.js?v=v039_322_calendar_restore_1"></script>
   <script src="scenario/v039/recollectionBiribiriExpressionPatch.js?v=v039_321"></script>
   <script src="scenario/v039/recollectionAiExpressionPatch.js?v=v039_312"></script>
