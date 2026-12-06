@@ -26,7 +26,10 @@
   function collectStoryUiTargets(){const list=[];const add=el=>{if(el&&el.nodeType===1&&!list.includes(el))list.push(el);};[".tenotsu-story-ui",".tenotsu-story-title",".tenotsu-story-progress",".tenotsu-story-skip",".tenotsu-story-hint","[data-story-progress]","[data-story-action='end']",".tenotsu-menu-version",".tenotsu-menu-version-main",".tenotsu-menu-version-sub"].forEach(sel=>document.querySelectorAll(sel).forEach(add));document.querySelectorAll("body *").forEach(el=>{if(isSafeBottomLeftVersionLeaf(el))add(el);});return list;}
   function hideElement(el){if(!st.hiddenUi.has(el)){st.hiddenUi.set(el,{display:el.style.display,visibility:el.style.visibility,opacity:el.style.opacity,pointerEvents:el.style.pointerEvents});}el.setAttribute("data-tenotsu-story-ui-hidden-target","1");el.style.setProperty("display","none","important");el.style.setProperty("visibility","hidden","important");el.style.setProperty("opacity","0","important");el.style.setProperty("pointer-events","none","important");}
   function restoreHiddenElements(){st.hiddenUi.forEach((old,el)=>{if(!el||!el.style)return;el.removeAttribute("data-tenotsu-story-ui-hidden-target");el.style.display=old.display||"";el.style.visibility=old.visibility||"";el.style.opacity=old.opacity||"";el.style.pointerEvents=old.pointerEvents||"";});st.hiddenUi.clear();}
-  function applyStoryUiVisibility(){document.body.classList.toggle("tenotsu-story-ui-hidden",!st.storyUiVisible);if(st.storyUiVisible){restoreHiddenElements();return;}collectStoryUiTargets().forEach(hideElement);}
+  function applyStoryUiVisibility(){const hidden = Boolean(ns.story && ns.story.active && !st.storyUiVisible);
+    document.body.classList.toggle("tenotsu-story-ui-hidden", hidden);
+    if (hidden) collectStoryUiTargets().forEach(hideElement);
+    else restoreHiddenElements();}
   function setStoryUiVisible(v){st.storyUiVisible=!!v;applyStoryUiVisibility();updateOverlay();}
   function toggleStoryUi(){setStoryUiVisible(!st.storyUiVisible);}
   function clearPending(){st.pendingTimers.forEach(id=>clearTimeout(id));st.pendingTimers.length=0;st.autoPending=false;ensureToast().hidden=true;}
