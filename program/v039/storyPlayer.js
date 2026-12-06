@@ -445,7 +445,11 @@
 
   ns.updateStoryUi = function updateStoryUi() {
     const layer = ns.layers && ns.layers.story; if (!layer) return;
-    const progress = layer.querySelector("[data-story-progress]"); if (progress) progress.textContent = ns.storyProgressText();
+    const progressText = ns.storyProgressText();
+    const progress = layer.querySelector("[data-story-progress]");
+    if (progress) progress.textContent = progressText;
+    if (ns.recordingAlbumActive) delete layer.dataset.mobileProgress;
+    else layer.dataset.mobileProgress = progressText;
     const steps = (ns.story.data && ns.story.data.steps) ? ns.story.data.steps : [];
     layer.dataset.storyIndex = String(ns.story.index); layer.dataset.storyTotal = String(steps.length);
   };

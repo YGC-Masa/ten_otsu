@@ -76,3 +76,20 @@ body.tenotsu-story-ending-blackfade .tenotsu-click-wait {
     line-height: 1.48 !important;
   }
 }
+
+@media (pointer: coarse) {
+  body.tenotsu-story-active.tenotsu-story-ui-hidden .tenotsu-story-layer[data-mobile-progress]::after {
+    content: attr(data-mobile-progress);
+    position: absolute;
+    top: max(6px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 10;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, .66);
+    color: white;
+    font: 12px/1.4 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+}
