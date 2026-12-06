@@ -39,8 +39,7 @@
       ["回想アルバム", "storyMenu"],
       ["チューニング", "tuning"],
       ["ショップ", "shop"],
-      ["設定", "settings"],
-      [window.TENOTSU_TEST_VERSION ? "公開版に戻る" : "テスト版に行く", "switchVersion"]
+      ["設定", "settings"]
     ];
 
     layers.menu.innerHTML = "";
@@ -292,10 +291,6 @@
   };
 
   ns.handleOfficeMenu = function handleOfficeMenu(action) {
-    if (action === "switchVersion") {
-      location.assign(new URL(window.TENOTSU_TEST_VERSION ? "./" : "test-version/", document.baseURI));
-      return;
-    }
     if (ns.transitionState && ns.transitionState.running) return;
     if (action !== "settings" && typeof ns.hideSettingsPanel === "function") ns.hideSettingsPanel();
     if (action !== "members" && typeof ns.hideMembersPanel === "function") ns.hideMembersPanel();

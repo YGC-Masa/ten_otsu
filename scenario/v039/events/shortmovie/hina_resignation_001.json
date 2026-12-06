@@ -1,0 +1,967 @@
+{
+  "id": "hina_resignation_001",
+  "title": "緋奈、辞めます！",
+  "character": "星野 緋奈",
+  "status": "draft",
+  "qc_status": "pending",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "閉店後の事務所。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "いつもなら誰よりも賑やかな緋奈と店長が、今日は机を挟んで睨み合っていた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_20.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "……緋奈が、そんなやつだとは思わなかった"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしだって！　店長がそんな人だとは思いませんでした！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺は、間違ったことを言ったつもりはない"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしだって間違ってません！"
+    },
+    {
+      "speaker": "店長",
+      "text": "そうか"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "そうです！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "会話が途切れ、重苦しい沈黙が落ちる。"
+    },
+    {
+      "speaker": "",
+      "text": "少し離れた場所では、残業中の夜空と桃が、書類の陰から二人の様子をうかがっていた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "ね、ねえ……これ、止めた方がよくない？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "夜空",
+      "text": "今入ったら、こちらまで巻き込まれるわよ",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "でも、緋奈ちゃん、あんな顔して……",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は唇を噛み、拳を握る。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_16.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "そこまで言うなら、好きにすればいい"
+    },
+    {
+      "speaker": "",
+      "text": "その一言で、緋奈の感情が弾けた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "分かりました！"
+    },
+    {
+      "speaker": "",
+      "text": "椅子を勢いよく引いて立ち上がる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "だったら、あたし……こんな店、辞めてやります！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "緋奈ちゃん！？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_09_surprise.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_09_surprise.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "夜空",
+      "text": "ちょっと、星野さん！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_09_surprise.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_09_surprise.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "店長は表情を変えず、緋奈を見つめていた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "……そうか"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "そうです！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "引くに引けなくなった緋奈は、涙が浮かびそうになるのを堪えて、店長から顔を背けた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "翌朝。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈が出勤すると、店長は淡々と書類を用意していた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "退職するなら、まず退職願を提出してくれ。雛形はこれだ",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_07.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……はい",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_17.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "デスクとロッカーは、退職日までに空にすること。業務書類、制服、社員証、ロッカーの鍵、その他の貸与品は、まとめてホールディングスの人事部へ返却する"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……分かりました"
+    },
+    {
+      "speaker": "店長",
+      "text": "私物と会社の備品を混ぜないようにな"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "分かってます！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "そうか"
+    },
+    {
+      "speaker": "",
+      "text": "店長の声は、いつもと変わらない。"
+    },
+    {
+      "speaker": "",
+      "text": "怒っているようにも、引き止めたいようにも聞こえない。"
+    },
+    {
+      "speaker": "",
+      "text": "それが、緋奈には余計につらかった。"
+    },
+    {
+      "speaker": "",
+      "text": "昼休み。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は自分のデスクの引き出しを開け、私物を段ボール箱へ移していく。"
+    },
+    {
+      "speaker": "",
+      "text": "食べ歩きでもらった店のカード。"
+    },
+    {
+      "speaker": "",
+      "text": "ゲームのキャラクターが描かれたメモ帳。"
+    },
+    {
+      "speaker": "",
+      "text": "店長にもらったペン。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "一つ手に取るたび、ここで過ごした時間が浮かんでくる。"
+    },
+    {
+      "speaker": "桃",
+      "text": "緋奈ちゃん、本当に辞めちゃうの？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_07_worry.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "辞めるって言ったもん",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_07_worry.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "でも……店長とちゃんと話したの？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_07_worry.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "もう話すことなんかないよ"
+    },
+    {
+      "speaker": "夜空",
+      "text": "そんな顔で言っても、説得力がないわ",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_18.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "そんな顔って、どんな顔ですか！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "夜空",
+      "text": "今にも泣きそうな顔",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_07.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "泣きません！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_08.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "緋奈ちゃん……",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_08.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_06_sadness.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "もう決めたの！　あたし、辞めるから！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_16.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "その大声は、事務所にいる店長にも届いていた。"
+    },
+    {
+      "speaker": "",
+      "text": "けれど、店長は何も言わなかった。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈はまた、箱の中へ私物を詰め始める。"
+    },
+    {
+      "speaker": "",
+      "text": "もう誰にも、引き下がるきっかけを作れなかった。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_17.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "数日後。"
+    },
+    {
+      "speaker": "",
+      "text": "デスクもロッカーも空になった。"
+    },
+    {
+      "speaker": "",
+      "text": "貸与品は返却用の箱に収め、必要な書類もまとめた。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は、店長から渡された退職願の雛形を手に、事務所の出口に立つ。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_16.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……店長"
+    },
+    {
+      "speaker": "店長",
+      "text": "なんだ"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は振り返らない。"
+    },
+    {
+      "speaker": "",
+      "text": "振り返ったら、決心が崩れてしまいそうだった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "今まで、お世話になりました！"
+    },
+    {
+      "speaker": "",
+      "text": "深く頭を下げ、そのまま扉へ手を伸ばす。"
+    },
+    {
+      "speaker": "店長",
+      "text": "待て、緋奈",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_09.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈の手が止まる。"
+    },
+    {
+      "speaker": "店長",
+      "text": "本当に、考え直すつもりはないのか"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺は、どっちでもいいと思ってる"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……どっちでも？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_08.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "辞めるなら、その意思を尊重する。残るなら、それも受け入れる"
+    },
+    {
+      "speaker": "",
+      "text": "店長は椅子から立ち上がり、緋奈の背中へ向き合う。"
+    },
+    {
+      "speaker": "店長",
+      "text": "意地で辞める必要はない。自分で決めろ"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈の肩が震える。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈は、本当はどうしたい？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_07.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈の手から、退職願の雛形が滑り落ちた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……辞めたく、ない",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "聞こえない"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "辞めたくないです……！"
+    },
+    {
+      "speaker": "",
+      "text": "振り返った緋奈の顔は、もう涙でぐしゃぐしゃだった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ごめんなさい、店長……！　あたし、辞めたくない……！"
+    },
+    {
+      "speaker": "",
+      "text": "店長の胸へ飛び込み、子どものように泣き崩れる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "わあぁぁん！　店長ぉ……！"
+    },
+    {
+      "speaker": "",
+      "text": "店長は、泣きじゃくる緋奈の頭を黙って撫でていた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ごめんなさい……あたし、意地張って……！"
+    },
+    {
+      "speaker": "店長",
+      "text": "分かったから。もう泣くな"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "だってぇ……！"
+    },
+    {
+      "speaker": "",
+      "text": "少し離れた場所では、桃と夜空が呆然と二人を見ていた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_09_surprise.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_09_surprise.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "よ、よかったぁ……。緋奈ちゃん、辞めないんだね",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_22_relieved.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_09_surprise.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "夜空",
+      "text": "それはいいけれど……",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_22_relieved.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "夜空は床に落ちた退職願の雛形を拾う。"
+    },
+    {
+      "speaker": "夜空",
+      "text": "そもそも、何が原因でここまで揉めたの？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_22_relieved.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "私も気になる。何があったの？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "あ、うん……あのな"
+    },
+    {
+      "speaker": "",
+      "text": "店長は、泣いている緋奈の頭を撫でながら、少し言いにくそうに目をそらす。"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈が、カレーは最初から全部混ぜて食べる以外にないと、強情を張るのでな",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_08.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "だって、混ぜた方が全部おいしいんだもん！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_04.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺は少しずつ混ぜた方が、味の変化を楽しめると言っただけだ"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "それじゃルーとご飯の配分が最後におかしくなるでしょ！"
+    },
+    {
+      "speaker": "店長",
+      "text": "ならない。計算して食べればいい"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしが暗算苦手なの知ってるくせにぃ！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_08.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_07_worry.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃・夜空",
+      "text": "どうでもいいわ！！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_08.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_04_anger.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_04_anger.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "事務所に二人分のツッコミが響く。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は店長の胸元で涙を拭いながら、ようやくいつもの笑顔を見せた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_19.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_04_anger.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_04_anger.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……えへへっ。じゃあ今度、一緒にカレー食べながら決着つけましょうね、店長！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_04_anger.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_04_anger.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "まだやるのか？"
+    },
+    {
+      "speaker": "夜空",
+      "text": "次は退職願を用意する前に、店を出て食べてきてください",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_04_anger.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "桃",
+      "text": "私、絶対ついていかないからね！",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "left": "50%"
+        },
+        {
+          "src": "images/assets/char/aj_momo/standing/aj_momo_expression_04_anger.webp",
+          "left": "20%"
+        },
+        {
+          "src": "images/assets/char/ai_yozora/standing/ai_yozora_expression_01_composed.webp",
+          "left": "80%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "ひだまりストアを揺るがした退職騒動は、こうして幕を閉じた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "原因は、カレーだった。"
+    }
+  ]
+}

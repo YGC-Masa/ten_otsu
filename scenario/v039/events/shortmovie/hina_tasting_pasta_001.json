@@ -1,0 +1,576 @@
+{
+  "id": "hina_tasting_pasta_001",
+  "title": "ふたりぶんの、ひとくち",
+  "format": "tenotsu-v039-story-v2",
+  "return": {
+    "mode": "town"
+  },
+  "renderPolicy": {
+    "forceCenterSprites": true,
+    "skipSameBackground": true,
+    "skipSameSprites": true,
+    "noDebugFlash": true,
+    "spritesBehindText": true
+  },
+  "character_ids": [
+    "aa"
+  ],
+  "summary": "パスタ店でいろいろな味を楽しみにしていた緋奈と店長が、注文の行き違いをきっかけに、違う好みを分け合う楽しさを見つける。",
+  "characterIds": [
+    "aa"
+  ],
+  "sourceAdaptation": {
+    "sourceWorkId": "SM-MANAKA-001",
+    "sourceTitle": "ふたりで、ミートソース",
+    "sourceApprovalState": "再生QC／画像QC中／総合QC待ち／QC限定公開",
+    "reference": "◆50 ショートムービー制作管理・作品管理 Row 25、およびQC限定プレビュー（2026-12-02参照）",
+    "note": "元作品の本文・台詞・固有の小道具は流用せず、『食事の期待が言葉にならず行き違い、料理を分け合うことで本音を伝える』という構造のみを参照した新作案。"
+  },
+  "proposalFacts": [
+    "舞台となるパスタ店、食べ比べプレート、ポイントカード、各メニュー名は本作の新規案であり公式設定未反映。",
+    "店長と緋奈の関係段階は、親密で互いに好意を言葉にできる時期を想定。"
+  ],
+  "structure": {
+    "起": "緋奈が食べ比べを楽しみにパスタ店へ。店長が大盛りナポリタンを選び、緋奈は計画を無視されたと思う。",
+    "承": "三種プレートと大盛りが到着。緋奈は自分だけで食べ比べようとするが、店長の皿も気になって仕方がない。",
+    "転": "店長が大盛りを選んだのは緋奈と分けるためだったと判明。緋奈も期待を説明せず拗ねたことを認め、四種類の交換会が始まる。",
+    "結": "違うものを選ぶから二人の味が増えると気づく。次回は注文前に作戦会議をする約束を交わす。"
+  },
+  "cgPlan": [
+    {
+      "id": "CG-01",
+      "file": "assets/shortmovie/hina_tasting_pasta_001/cg01_menu_excitement.webp",
+      "scene": "窓際席でメニューを広げ、食べ比べプレートを指さして目を輝かせる緋奈",
+      "status": "制作済・目視QC待ち"
+    },
+    {
+      "id": "CG-02",
+      "file": "assets/shortmovie/hina_tasting_pasta_001/cg02_order_sulk.webp",
+      "scene": "店長の大盛り注文を聞き、頬を少し膨らませる緋奈",
+      "status": "制作済・目視QC待ち"
+    },
+    {
+      "id": "CG-03",
+      "file": "assets/shortmovie/hina_tasting_pasta_001/cg03_four_flavors_qc002.webp",
+      "scene": "三種プレートと鉄板ナポリタンが並び、驚く緋奈",
+      "status": "制作済・目視QC待ち"
+    },
+    {
+      "id": "CG-04",
+      "file": "assets/shortmovie/hina_tasting_pasta_001/cg04_exchange_laugh_qc002.webp",
+      "scene": "小皿へパスタを取り分け、笑い合う緋奈。視点人物の身体は映さない",
+      "status": "制作済・目視QC待ち"
+    },
+    {
+      "id": "CG-05",
+      "file": "assets/shortmovie/hina_tasting_pasta_001/cg05_last_bite.webp",
+      "scene": "最後の一口を半分こしようと提案する緋奈の照れ笑い",
+      "status": "制作済・目視QC待ち"
+    },
+    {
+      "id": "CG-06",
+      "file": "assets/shortmovie/hina_tasting_pasta_001/cg06_shop_exit.webp",
+      "scene": "店先でポイントカードを掲げ、次の約束をする緋奈",
+      "status": "制作済・目視QC待ち"
+    }
+  ],
+  "steps": [
+    {
+      "speaker": "",
+      "text": "休日の昼。店長と緋奈は、駅前にできた小さなパスタ店を訪れていた。",
+      "bg": "images/assets/shortmovie/hina_tasting_pasta_001/cg01_menu_excitement.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、見てください！　三種のミニパスタ食べ比べプレートですって！"
+    },
+    {
+      "speaker": "店長",
+      "text": "入って三十秒で、もう決まったのか？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "だって三種類ですよ？　一回のお昼で三回おいしいんですよ？"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈らしい計算だな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "暗算は苦手でも、お得の計算は速いんですっ。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈はメニューをこちらへ向け、三つの写真を順番に指さした。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "きのこクリーム、ジェノベーゼ、辛口トマト。店長はどれから食べたいですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺は、この鉄板ナポリタンの大盛りかな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……大盛り？"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。ウインナーも二倍だって。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "そ、そうですか。店長は一種類をどーんといく派なんですね。"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈は食べ比べプレートだろ？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "はい。あたしは、ですけど。"
+    },
+    {
+      "speaker": "",
+      "text": "さっきまで弾んでいた声が、ほんの少しだけ低くなった。",
+      "bg": "images/assets/shortmovie/hina_tasting_pasta_001/cg02_order_sulk.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "店長",
+      "text": "ほかにサラダも頼む？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、大盛りなんでしょう。無理しなくていいですよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "なんか怒ってる？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "怒ってません。食べ比べを楽しみにしてるだけです。ひとりで。"
+    },
+    {
+      "speaker": "店長",
+      "text": "最後の三文字に全部出てるぞ。"
+    },
+    {
+      "speaker": "",
+      "text": "注文を取りに来た店員が、二人の間で伝票をそっと構えた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "三種の食べ比べプレートと、鉄板ナポリタン大盛り。取り皿を二枚お願いします。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "取り皿？"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……サラダ用ですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "サラダ、頼んでないだろ。"
+    },
+    {
+      "speaker": "",
+      "text": "店員が去る。緋奈は水を一口飲み、窓の外を見た。"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈、この店を見つけたとき、なんて言ってた？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "『いろんな味を少しずつ食べられる、夢のお店です』です。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それで？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "『店長と来たら、もっと種類を食べられますね』って……あ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "まだ答え合わせには早い。料理を待とう。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "もぉ〜。気になる言い方して、待たせるんですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "さっき一人で楽しむって言ってなかった？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "それとこれとは別ですっ。"
+    },
+    {
+      "speaker": "",
+      "text": "厨房から、熱した鉄板の音とバターの香りが届いた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……いい匂い。"
+    },
+    {
+      "speaker": "店長",
+      "text": "機嫌、戻った？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "食欲と機嫌は別会計です。"
+    },
+    {
+      "speaker": "",
+      "text": "まず、三つに仕切られた白い皿が緋奈の前へ置かれた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "わぁ……緑、白、赤！　信号みたい！"
+    },
+    {
+      "speaker": "店長",
+      "text": "全部進め、だな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "食べ物の前では常に青信号ですっ。"
+    },
+    {
+      "speaker": "",
+      "text": "続いて、湯気を上げる大きな鉄板が運ばれてきた。",
+      "bg": "images/assets/shortmovie/hina_tasting_pasta_001/cg03_four_flavors_qc002.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "えーっ！？　写真より大きくないですか！？"
+    },
+    {
+      "speaker": "店長",
+      "text": "大盛りだからな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ウインナー、本当にいっぱい……焦げ目までおいしそう。"
+    },
+    {
+      "speaker": "店長",
+      "text": "見すぎだぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "見てません。視界に入ってるだけです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、この取り皿は要らないか。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "要るか要らないかで言えば……用途を聞いてから判断します。"
+    },
+    {
+      "speaker": "店長",
+      "text": "この大盛り、半分は緋奈の分。三種を少しずつもらえば、二人で四種類になるだろ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……最初から、そのつもりで？"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈が『いろいろ食べたい』って言ってたから。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長ぉ〜……！"
+    },
+    {
+      "speaker": "店長",
+      "text": "なんだよ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたし、店長が全然こっちの計画に乗ってくれないって、勝手に拗ねてました。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。分かりやすかった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "分かってたなら、早く言ってくださいよぉ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈も『一緒に食べ比べたい』って言えばよかっただろ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……はい。そのとおりです。ごめんなさい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、仲直りの交換会を始めるか。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "やったぁ！　四種類制覇ですっ！"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は取り皿を二枚並べ、手際よく四つの味を分け始めた。",
+      "bg": "images/assets/shortmovie/hina_tasting_pasta_001/cg04_exchange_laugh_qc002.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長にはクリームを多めに。辛いの、大丈夫でしたっけ？"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈よりは強い。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "むっ。じゃあ辛口トマトも同じ量です。勝負です。"
+    },
+    {
+      "speaker": "店長",
+      "text": "食事がすぐ勝負になるな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "一緒に盛り上がった方がおいしいですから。"
+    },
+    {
+      "speaker": "",
+      "text": "二人で辛口トマトを口に運ぶ。緋奈の動きが一瞬止まった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "辛い？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "か、辛くないです。ちょっと舌がびっくりしただけで。"
+    },
+    {
+      "speaker": "店長",
+      "text": "水、どうぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ありがとうございます……店長、平気な顔してる。ずるい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "勝負って言ったのは緋奈だぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "次、クリーム！　これはあたしが勝ちます！"
+    },
+    {
+      "speaker": "店長",
+      "text": "何を競うんだよ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "幸せそうな顔です。"
+    },
+    {
+      "speaker": "",
+      "text": "きのこのクリームを食べた緋奈の頬が、すぐにゆるんだ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それは緋奈の勝ちだな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "えへへ。店長も、いい顔してますよ。"
+    },
+    {
+      "speaker": "",
+      "text": "ジェノベーゼ、クリーム、辛口トマト、ナポリタン。小皿の上を味が行き来する。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "不思議ですね。あたし、同じものを選んでほしかったわけじゃなかったみたい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、何がほしかった？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長と『これおいしいね』って、いっぱい言いたかったんです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今、四回言えるな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "はい。違うものを選んだから、二人の味が増えました。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ただし、次からは注文前に説明してくれ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長も、作戦があるなら共有してください。食いしん坊は待たされると弱いんです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "了解。次回は注文会議だ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "議長はあたしでお願いしますっ。"
+    },
+    {
+      "speaker": "",
+      "text": "皿に残った最後の一口は、焦げ目のついたウインナーとナポリタンだった。",
+      "bg": "images/assets/shortmovie/hina_tasting_pasta_001/cg05_last_bite.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、最後のひと口……半分こしません？"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈が食べていいぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "だめです。これは『ふたりでおいしい』の締めですから。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、きれいに半分。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "はい。焦げ目も平等にしてくださいね。"
+    },
+    {
+      "speaker": "",
+      "text": "半分になった最後の一口を、二人は同時に食べた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ん〜っ。やっぱり、これが一番おいしいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ナポリタンが？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "違います。店長と半分こした最後のひと口が、です。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それ、ずるい言い方だな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "にひひっ。店長から習いました。"
+    },
+    {
+      "speaker": "",
+      "text": "会計を終えると、店員が小さなポイントカードを渡してくれた。",
+      "bg": "images/assets/shortmovie/hina_tasting_pasta_001/cg06_shop_exit.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "五回来たら、季節のミニパスタ一皿サービスですって！"
+    },
+    {
+      "speaker": "店長",
+      "text": "もう五回通う気だな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "もちろん。次は店長の食べたいものを先に聞きます。"
+    },
+    {
+      "speaker": "店長",
+      "text": "緋奈は？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしは店長と違うものを選びます。そうしたら、また二人で味を増やせるでしょう？"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、次も交換会だ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "約束ですよ。今度は最初から、ふたりぶんの作戦会議ですっ！"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈はポイントカードを大事そうに財布へしまい、店長の隣へ駆け寄った。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長。次のお店まで、手をつないでもいいですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "もちろん。"
+    },
+    {
+      "speaker": "",
+      "text": "好きなものが違うから、二人の楽しみは増えていく。緋奈はつないだ手を弾ませながら、次の一口の話を始めた。"
+    }
+  ],
+  "qcHandoff": {
+    "scenarioStatus": "新規横展開案・未登録",
+    "assetStatus": "CG6枚同梱・工房素材登録待ち",
+    "requiredChecks": [
+      "公式の店舗・メニュー設定として採用するか確認",
+      "全Stepの話者・欠番・重複・文字量確認",
+      "素材登録後にHTTP参照確認",
+      "PC・スマホ横向きで全編通し再生",
+      "元作品SM-MANAKA-001とは別作品ID・別素材フォルダで登録"
+    ]
+  },
+  "status": "draft",
+  "qc_status": "pending"
+}
