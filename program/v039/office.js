@@ -312,14 +312,14 @@
         break;
       case "members":
         if (typeof ns.enterMembers === "function") {
-          ns.transitionTo ? ns.transitionTo(() => ns.enterMembers({ noTransition: true })) : ns.enterMembers();
+          ns.enterMembers({ noTransition: true });
         } else {
           ns.setText("店長", "メンバー機能を読み込めませんでした。members.js の読み込みを確認してください。");
         }
         break;
       case "sales":
         if (typeof ns.enterSales === "function") {
-          ns.transitionTo ? ns.transitionTo(() => ns.enterSales({ noTransition: true })) : ns.enterSales();
+          ns.enterSales({ noTransition: true });
         } else {
           ns.setText("店長", "店舗営業機能を読み込めませんでした。sales.js の読み込みを確認してください。");
         }

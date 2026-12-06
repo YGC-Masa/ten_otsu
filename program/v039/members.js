@@ -149,7 +149,7 @@
     if (back) {
       back.addEventListener("click", () => {
         ns.hideMembersPanel();
-        ns.enterOffice({ speaker: "店長", message: "事務所に戻りました。" });
+        ns.enterOffice({ noTransition: true, speaker: "店長", message: "事務所に戻りました。" });
       });
     }
 

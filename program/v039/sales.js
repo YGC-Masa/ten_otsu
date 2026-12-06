@@ -198,7 +198,7 @@
     if (ns.mountMenuColumns) {
       const footer = document.createElement("div"); footer.className = "tenotsu-menu-footer";
       const back = document.createElement("button"); back.type = "button"; back.textContent = "事務所に戻る";
-      back.dataset.salesMenuBack = "office"; back.addEventListener("click", () => ns.enterOffice()); footer.append(back);
+      back.dataset.salesMenuBack = "office"; back.addEventListener("click", () => ns.enterOffice({ noTransition: true })); footer.append(back);
       ns.mountMenuColumns(panel, {key:"sales", title:"店舗営業", footer, groups:[{id:"modes", label:"営業モード", items:
         modes.map(mode => ({id:mode.id, label:mode.label, button:panel.querySelector(`[data-sales-mode="${mode.id}"]`), node:detail, onSelect:() => selectMode(mode.id)}))}]});
     }
