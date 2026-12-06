@@ -4,6 +4,8 @@
   const ns = window.TENOTSU_V039;
   const STORAGE_KEY = "tenotsu_town_encounter_v1";
 
+  let glassesOn = false;
+
   function esc(value){ return String(value == null ? "" : value).replace(/[&<>\"]/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
   function cfg(){ return window.TENOTSU_TOWN_ENCOUNTER_CONFIG || { seasons:[], places:[], staminaCost:10, defaultSeason:"summer" }; }
   function allStories(){ return Array.isArray(window.TENOTSU_STORY_INDEX) ? window.TENOTSU_STORY_INDEX : []; }
@@ -83,7 +85,17 @@
         else ns.setText("外回り", "気配を確認する場所を選んでください。");
       }
     });
-    bar.append(heading, select);
+    const glasses = document.createElement("button");
+    glasses.type = "button";
+    glasses.dataset.townGlasses = "";
+    glasses.setAttribute("aria-pressed", String(glassesOn));
+    glasses.textContent = "丸見えメガネ " + (glassesOn ? "ON" : "OFF");
+    glasses.addEventListener("click", () => {
+      glassesOn = !glassesOn;
+      ns.renderTownSeasonTop({ showPlaces: true });
+      panel.querySelector("[data-town-glasses]")?.focus({ preventScroll: true });
+    });
+    bar.append(heading, glasses, select);
   }
   function placeCard(place, data){
     const currentSeason = data.currentSeason;
@@ -103,10 +115,14 @@
     `;
   }
 
-  ns.renderTownSeasonTop = function renderTownSeasonTop(){
+  ns.renderTownSeasonTop = function renderTownSeasonTop(options = {}){
     const data = load();
     const season = getSeason(data.currentSeason);
-    const places = (cfg().places || []);
+    const allPlaces = cfg().places || [];
+    const places = glassesOn ? allPlaces.filter(place =>
+      getUnreadEncounterStories(place.id, data.currentSeason).length > 0 ||
+      (window.TENOTSU_DEBUG_ALL_STORIES && getAllEncounterStories(place.id, data.currentSeason).length > 0)
+    ) : allPlaces;
     const html = `
       <div class="tenotsu-town-title">外回り</div>
       <div class="tenotsu-town-subtitle">未読の通常ストーリーを、スタミナ消費でキャラとエンカウントして見るモードです。</div>
@@ -147,7 +163,11 @@
       const items = places.map(place => ({ id:place.id, label:place.name,
         button:panel.querySelector(`[data-town-place="${place.id}"]`), node:detail,
         onSelect:() => ns.renderTownPlaceDetail(place.id) }));
-      const groups = [{id:"places", label:"すべての場所", items},
+      if (glassesOn && !items.length) {
+        detail.textContent = "今は出会える場所がありません。丸見えメガネをOFFにすると全場所に戻ります。";
+        items.push({id:"empty", label:"該当なし", node:detail});
+      }
+      const groups = [{id:"places", label:glassesOn ? "出会える場所" : "すべての場所", items},
         ...Array.from(new Set(places.map(place => place.type || "場所"))).map(type => ({
           id:"type:" + type, label:type, items:items.filter(item => (getPlace(item.id).type || "場所") === type)
         }))];
@@ -155,7 +175,7 @@
       tools.append(panel.querySelector('.tenotsu-town-encounter-status'));
       groups.push({id:"tools", label:"時間・季節", items:[{id:"tools", label:"アイテム試用", node:tools}]});
       const footer = document.createElement("div"); footer.className = "tenotsu-menu-footer"; footer.append(back);
-      ns.mountMenuColumns(panel, {key:"town", title:"外回り", groups, footer});
+      ns.mountMenuColumns(panel, {key:"town", initialGroup:options.showPlaces ? "places" : undefined, title:"外回り", groups, footer});
       mountQuickItems(panel);
     }
 

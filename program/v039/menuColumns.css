@@ -93,3 +93,6 @@ body .tenotsu-menu-finder .tenotsu-town-heading select {
   width: 10em;
   max-width: 65%;
 }
+
+.tenotsu-town-heading [data-town-glasses] { margin-left: auto; }
+.tenotsu-town-heading [data-town-glasses][aria-pressed="true"] { background: #355f82; }
