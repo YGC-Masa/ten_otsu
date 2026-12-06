@@ -82,3 +82,14 @@ body .tenotsu-menu-finder .tenotsu-member-story-block-nav { display:flex !import
 body .tenotsu-menu-finder .tenotsu-member-story-block-nav > div { width:100%; order:-1; }
 body .tenotsu-menu-finder .tenotsu-member-story-block-nav button { flex:1; }
 .tenotsu-menu-finder .tenotsu-menu-feedback { flex-basis:100%; width:100%; max-height:4.5em; overflow-y:auto; font-size:11px; line-height:1.5; color:#d9e3eb; overflow-wrap:anywhere; }
+
+.tenotsu-town-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tenotsu-town-heading select {
+  width: 10em;
+  max-width: 65%;
+}

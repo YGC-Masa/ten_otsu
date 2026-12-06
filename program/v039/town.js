@@ -46,6 +46,45 @@
       <button type="button" class="tenotsu-town-season-pill ${s.id===currentSeason?"active":""}" data-town-season="${esc(s.id)}">${esc(s.label)}</button>
     `).join("");
   }
+  function mountQuickItems(panel) {
+    const heading = panel.querySelector(".tenotsu-menu-heading");
+    const bar = document.createElement("header");
+    bar.className = "tenotsu-town-heading";
+    heading.replaceWith(bar);
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "外回りアイテムを使う");
+    select.add(new Option("アイテムを使う", ""));
+    function addChoices(label, source, key) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const option of source.options) {
+        group.append(new Option(option.text, key + ":" + option.value));
+      }
+      group.append(new Option("現実に戻す", key + ":reset"));
+      select.append(group);
+    }
+    if (ns.calendar) {
+      addChoices("タイムタイム", panel.querySelector("[data-time-thymus-period]"), "period");
+      addChoices("シーズンレーズン", panel.querySelector("[data-season-raisin-season]"), "season");
+    }
+    select.add(new Option("選択した場所の気配確認", "reveal"));
+    select.addEventListener("change", () => {
+      const [item, value] = select.value.split(":");
+      select.value = "";
+      if (item === "period") {
+        if (value === "reset") ns.calendar.returnTimeToReality();
+        else ns.calendar.usePeriod(value);
+      } else if (item === "season") {
+        if (value === "reset") ns.calendar.returnToReality();
+        else ns.calendar.useSeason(value);
+      } else if (item === "reveal") {
+        const place = panel.querySelector('[data-town-place][aria-current="true"]');
+        if (place) ns.useRevealItem(place.dataset.townPlace);
+        else ns.setText("外回り", "気配を確認する場所を選んでください。");
+      }
+    });
+    bar.append(heading, select);
+  }
   function placeCard(place, data){
     const currentSeason = data.currentSeason;
     const enabledSeason = !place.seasons || !place.seasons.length || place.seasons.includes(currentSeason);
@@ -117,6 +156,7 @@
       groups.push({id:"tools", label:"時間・季節", items:[{id:"tools", label:"アイテム試用", node:tools}]});
       const footer = document.createElement("div"); footer.className = "tenotsu-menu-footer"; footer.append(back);
       ns.mountMenuColumns(panel, {key:"town", title:"外回り", groups, footer});
+      mountQuickItems(panel);
     }
 
   };
