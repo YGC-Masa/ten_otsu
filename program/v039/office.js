@@ -29,6 +29,40 @@
     if (picks[0]) ns.setText(picks[0][0], picks[0][2]);
   };
 
+  let cacheReloadPending = false;
+  async function clearAndRefresh(button, result) {
+    if (cacheReloadPending) return;
+    cacheReloadPending = true;
+    if (button) button.disabled = true;
+    if (result) result.textContent = "キャッシュを削除しています……";
+    const lines = await ns.clearCacheAndReload();
+    if (result) result.textContent = lines.join(" / ") + " / 再読み込みします";
+    ns.setText("設定", "キャッシュクリアを実行しました。再読み込みします。");
+    setTimeout(() => {
+      const url = new URL(location.href);
+      url.searchParams.set("cachebust", Date.now().toString());
+      location.replace(url.toString());
+    }, 900);
+  }
+
+  function bindVersionShortcut(element) {
+    let previousTap = null;
+    element.title = "ダブルクリック・ダブルタップでキャッシュクリアして再読み込み";
+    element.ondblclick = () => {
+      if (ns.state.mode === "office") clearAndRefresh();
+    };
+    element.onclick = event => {
+      if (ns.state.mode !== "office" || event.button !== 0) return;
+      const now = event.timeStamp;
+      if (previousTap !== null && now - previousTap < 400) {
+        previousTap = null;
+        clearAndRefresh();
+      } else {
+        previousTap = now;
+      }
+    };
+  }
+
   ns.renderOfficeMenu = function renderOfficeMenu() {
     const layers = ns.layers || ns.ensureLayers();
     const items = [
@@ -55,6 +89,8 @@
     version.appendChild(versionMain);
     version.appendChild(versionSub);
     layers.menu.appendChild(version);
+    bindVersionShortcut(versionMain);
+    bindVersionShortcut(layers.version);
     if (ns.calendar) {
       const clock = document.createElement("div");
       clock.className = "tenotsu-calendar-status";
@@ -268,18 +304,7 @@
     }
 
     if (clearButton) {
-      clearButton.addEventListener("click", async () => {
-        clearButton.disabled = true;
-        if (result) result.textContent = "キャッシュを削除しています……";
-        const lines = await ns.clearCacheAndReload();
-        if (result) result.textContent = lines.join(" / ") + " / 再読み込みします";
-        ns.setText("設定", "キャッシュクリアを実行しました。再読み込みします。");
-        setTimeout(() => {
-          const url = new URL(location.href);
-          url.searchParams.set("cachebust", Date.now().toString());
-          location.replace(url.toString());
-        }, 900);
-      });
+      clearButton.addEventListener("click", () => clearAndRefresh(clearButton, result));
     }
 
     if (closeButton) {

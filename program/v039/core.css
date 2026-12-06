@@ -4440,3 +4440,10 @@ body[data-v039-mode="shop"] .tenotsu-shop-info-panel {
   color: rgba(255,255,255,.58);
   text-align: right;
 }
+
+body[data-v039-mode="office"] :is(.tenotsu-menu-version-main, .tenotsu-version-badge) {
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
