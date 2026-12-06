@@ -44,6 +44,18 @@
 }
 
 /* 高さが足りない時は中央寄せをやめ、上から収めて内部スクロールにする */
+@media (orientation: landscape) and (pointer: coarse) {
+  body[data-v039-mode="office"] {
+    --office-left-gutter: max(52px, calc(env(safe-area-inset-left, 0px) + 8px));
+  }
+  body[data-v039-mode="office"] .tenotsu-stamina-hud,
+  body[data-v039-mode="office"] .tenotsu-text-layer {
+    left: var(--office-left-gutter) !important;
+  }
+  body[data-v039-mode="office"] .tenotsu-office-menu {
+    right: 8px !important;
+  }
+}
 body.tenotsu-right-menu-top-pinned .tenotsu-viewport-guarded-right-menu {
   top: var(--tenotsu-right-menu-margin) !important;
   transform: none !important;

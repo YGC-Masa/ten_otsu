@@ -98,13 +98,4 @@
       if (bg) ns.setBackground(bg);
     }
   };
-  const enterTown = ns.enterTown;
-  ns.enterTown = async function(options = {}) {
-    const result = await enterTown.apply(this, arguments);
-    if (options.noTransition || typeof ns.transitionTo !== "function") {
-      const id = saved().currentPlaceId;
-      if (id && ns.resolveTownBackground(id)) await ns.moveTownPlace(id, {persist:false});
-    }
-    return result;
-  };
 })();
