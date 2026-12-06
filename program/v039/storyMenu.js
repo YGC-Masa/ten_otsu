@@ -113,8 +113,9 @@
   ns.getStoriesForTab = function getStoriesForTab(tab){
     const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "other";
     return allStories().filter((s) => {
+      if (s.requiresClearForAlbum && !ns.recordingAlbumActive && !ns.isStoryCleared?.(s.id)) return false;
       if (isExcludedFromRecollection(s)) return false;
-      if (typeof ns.canShowInRecollection === "function" && !ns.canShowInRecollection(s)) return false;
+      if (!s.requiresClearForAlbum && typeof ns.canShowInRecollection === "function" && !ns.canShowInRecollection(s)) return false;
       return tabForStory(s) === activeTab;
     });
   };

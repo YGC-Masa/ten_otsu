@@ -27,6 +27,7 @@
       { id: "hiyorizaka_station_front", name: "日和坂駅前", type: "駅前", seasons: ["spring", "summer", "autumn", "winter"], description: "日和坂駅の駅前。待ち合わせ・帰り道・街イベント向き。時間帯別背景を追加済み。", bg: "images/assets/bg/bg_hiyorizaka_station_day.webp" },
       { id: "minato_event_plaza", name: "みなと公園・イベント広場", type: "公園", seasons: ["spring", "summer", "autumn"], description: "みなと公園のイベント広場。通常イベント・地域フェス・ステージイベント向き。", bg: "images/assets/bg/bg_minato_event_plaza.webp" },
       { id: "minato_seaside_fence", name: "みなと公園・海の見える柵", type: "公園", seasons: ["spring", "summer", "autumn"], description: "海が見える柵沿いの散策ポイント。写真・会話・海辺イベント向き。", bg: "images/assets/bg/bg_minato_seaside_fence_day.webp" },
+      { id: "landmark_lm_114", landmarkId: "LM-114", name: "パンカフェ スターベイカーズコーヒー", type: "カフェ", description: "翠の短編イベントの遭遇場所。" },
     ]
   };
 })();
