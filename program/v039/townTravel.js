@@ -37,7 +37,8 @@
   function back() { request++; ns.hideTownPanel(); ns.enterOffice({speaker:"店長",message:"事務所に戻りました。"}); }
   function arrival(target) {
     ns.state.townView = "arrival";
-    ns.showTownPanel(`<div data-town-arrival="${esc(target.place.id)}"><b>${esc(target.place.name)}</b><small>代表背景：${esc(target.asset.name || target.place.name)}</small><small>背景訪問です。入場・サービス利用とは別です。</small><div class="tenotsu-town-arrival-actions"><button type="button" data-town-action="locations">場所一覧</button><button type="button" data-town-action="back-office">事務所に戻る</button></div></div>`);
+    ns.showTownPanel(`<div data-town-arrival="${esc(target.place.id)}"><b>${esc(target.place.name)}</b><small>代表背景：${esc(target.asset.name || target.place.name)}</small><small>背景訪問です。入場・サービス利用とは別です。</small><div class="tenotsu-town-arrival-actions" data-arrival-stories></div><div class="tenotsu-town-arrival-actions"><button type="button" data-town-action="locations">場所一覧</button><button type="button" data-town-action="back-office">事務所に戻る</button></div></div>`);
+    ns.renderTownArrivalStories(ns.layers.town.querySelector("[data-arrival-stories]"), target.place.id);
     ns.layers.town.querySelector('[data-town-action="locations"]').addEventListener("click", () => ns.renderTownSeasonTop());
     ns.layers.town.querySelector('[data-town-action="back-office"]').addEventListener("click", back);
     ns.setText("外回り", `${target.place.name}へ移動しました。`);

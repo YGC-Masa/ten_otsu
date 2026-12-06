@@ -431,3 +431,12 @@ body[data-v039-mode="town"] .tenotsu-town-panel:has([data-town-arrival]) {
 .tenotsu-town-arrival-actions { display:flex; flex-wrap:wrap; gap:5px; }
 .tenotsu-town-arrival-actions button { min-width:44px; min-height:44px; font-size:11px; border:1px solid #687989; border-radius:5px; padding:6px; background:#253444; color:#fff; }
 @media(max-width:620px) { body[data-v039-mode="town"]:has([data-town-arrival]) .tenotsu-office-menu { display:none !important; } }
+
+[data-arrival-stories] { margin: 6px 0; font-size: 12px; }
+[data-arrival-stories] button { width: 100%; text-align: left; }
+@media (orientation: landscape) and (pointer: coarse) {
+  body[data-v039-mode="town"] .tenotsu-town-panel:has([data-town-arrival]) {
+    left: max(52px, calc(env(safe-area-inset-left, 0px) + 8px)) !important;
+    transform: none !important;
+  }
+}

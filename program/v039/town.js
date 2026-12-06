@@ -39,6 +39,28 @@
     if (place?.seasons?.length && !place.seasons.includes(seasonId)) return [];
     return allStories().filter((story) => story && story.type === "normal" && story.scenario && story.placeId === placeId && (!story.season || story.season === seasonId));
   }
+  function encounterChoices(placeId, season) {
+    const unread = getUnreadEncounterStories(placeId, season);
+    return unread.length || !window.TENOTSU_DEBUG_ALL_STORIES ? unread : getAllEncounterStories(placeId, season);
+  }
+
+  ns.renderTownArrivalStories = function(container, placeId) {
+    const choices = encounterChoices(placeId, load().currentSeason);
+    container.replaceChildren();
+    if (!choices.length) container.textContent = "今ここで出会えるキャラはいません。";
+    for (const story of choices) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.encounterStory = story.id;
+      button.textContent = (story.characterNames || []).join("・") + "「" + story.title + "」 ST" + (cfg().staminaCost || 10);
+      button.onclick = () => {
+        if (ns.state.mode !== "town" || ns.state.townView !== "arrival" || ns.state.currentTownPlaceId !== placeId) return;
+        ns.startTownEncounter(placeId, story.id);
+        if (container.isConnected) ns.renderTownArrivalStories(container, placeId);
+      };
+      container.append(button);
+    }
+  };
   function seasonOptionsHtml(currentSeason){
     if (ns.calendar) {
       const snapshot = ns.calendar.getSnapshot();
@@ -69,7 +91,7 @@
       addChoices("タイムタイム", panel.querySelector("[data-time-thymus-period]"), "period");
       addChoices("シーズンレーズン", panel.querySelector("[data-season-raisin-season]"), "season");
     }
-    select.add(new Option("選択した場所の気配確認", "reveal"));
+
     select.addEventListener("change", () => {
       const [item, value] = select.value.split(":");
       select.value = "";
@@ -79,10 +101,7 @@
       } else if (item === "season") {
         if (value === "reset") ns.calendar.returnToReality();
         else ns.calendar.useSeason(value);
-      } else if (item === "reveal") {
-        const place = panel.querySelector('[data-town-place][aria-current="true"]');
-        if (place) ns.useRevealItem(place.dataset.townPlace);
-        else ns.setText("外回り", "気配を確認する場所を選んでください。");
+
       }
     });
     const glasses = document.createElement("button");
@@ -209,67 +228,33 @@
     const place = getPlace(placeId);
     const detail = ns.layers.town && ns.layers.town.querySelector("[data-town-encounter-detail]");
     if (!detail || !place) return;
-    const key = `${data.currentSeason}:${place.id}`;
-    const revealed = !!data.revealedPlaces[key];
-    const unread = getUnreadEncounterStories(place.id, data.currentSeason);
-    const all = getAllEncounterStories(place.id, data.currentSeason);
-    const cost = cfg().staminaCost || 10;
-    const debugReplay = !!window.TENOTSU_DEBUG_ALL_STORIES;
-    const canStart = unread.length > 0 || (debugReplay && all.length > 0);
-    const candidates = revealed ? (unread.length ? unread : all) : (canStart ? (unread.length ? unread : all).slice(0, 1) : []);
-    const list = candidates.length ? candidates.map((story)=>`
-      <div class="tenotsu-town-candidate ${typeof ns.isStoryCleared === "function" && ns.isStoryCleared(story.id) ? "cleared" : ""}">
-        <b>${esc(story.title)}</b>
-        <span>${esc((story.characterNames || story.characters || []).join(" / "))}</span>
-        <small>${esc(story.summary || "")}</small>
-      </div>
-    `).join("") : `<div class="tenotsu-town-candidate empty">${revealed ? "この場所で今見つかる未読ストーリーはありません。" : "キャラの気配確認前です。候補がある場合はエンカウント開始も押せます。"}</div>`;
-
+    const names = glassesOn ? [...new Set(encounterChoices(placeId, data.currentSeason)
+      .flatMap(story => story.characterNames || []))] : [];
     detail.innerHTML = `
       <div class="tenotsu-town-detail-title">${esc(place.name)}</div>
-      <div class="tenotsu-town-detail-meta">${esc(place.type || "場所")} / 現在の季節：${esc(getSeason(data.currentSeason).label)}</div>
       <div class="tenotsu-town-detail-summary">${esc(place.description || "")}</div>
-      <div class="tenotsu-town-tool-row">
-        <button type="button" class="tenotsu-town-tool" data-town-tool="reveal" data-place-id="${esc(place.id)}">${esc((cfg().items && cfg().items.reveal && cfg().items.reveal.label) || "気配確認")}</button>
-        <button type="button" class="tenotsu-event-start" data-town-encounter-start="${esc(place.id)}" ${canStart ? "" : "disabled"}>${unread.length ? "エンカウント開始" : (canStart ? "再会テスト" : "エンカウントなし")} ST${esc(cost)}</button>
-      </div>
-      <div class="tenotsu-town-candidate-list">${list}</div>
-      <div class="tenotsu-town-start-note">通常ストーリーは外回りで未読に出会い、読了後は右メニューの回想アルバムから確認します。開発表示中は読了済みも再会テストできます。</div>
-    `;
-    const reveal = detail.querySelector('[data-town-tool="reveal"]');
-    if (reveal) reveal.addEventListener("click",()=>ns.useRevealItem(place.id));
-    const start = detail.querySelector("[data-town-encounter-start]");
-    if (start) start.addEventListener("click",()=>ns.startTownEncounter(place.id));
+      <div>${glassesOn ? "出会えるキャラ：" + esc(names.join("・") || "なし") : "移動すると、その場にいるキャラを確認できます。"}</div>`;
   };
 
-  ns.useRevealItem = function useRevealItem(placeId){
+  let launching = false;
+  ns.startTownEncounter = async function startTownEncounter(placeId, storyId) {
+    if (launching || ns.story?.active) return;
     const data = load();
-    const key = `${data.currentSeason}:${placeId}`;
-    data.revealedPlaces[key] = true;
-    save(data);
-    ns.renderTownSeasonTop();
-    ns.renderTownPlaceDetail(placeId);
-    const unread = getUnreadEncounterStories(placeId, data.currentSeason);
-    ns.setText("外回り", unread.length ? `キャラの気配があります。未読ストーリー候補：${unread.length}件。` : "今は新しいキャラの気配はないようです。");
-  };
-
-  ns.startTownEncounter = function startTownEncounter(placeId){
-    const data = load();
-    const unread = getUnreadEncounterStories(placeId, data.currentSeason);
-    const all = getAllEncounterStories(placeId, data.currentSeason);
-    const story = unread[0] || (window.TENOTSU_DEBUG_ALL_STORIES ? all[0] : null);
-    if (story) {
-      data.revealedPlaces[`${data.currentSeason}:${placeId}`] = true;
-      save(data);
-    }
-    const cost = cfg().staminaCost || 10;
+    const choices = encounterChoices(placeId, data.currentSeason);
+    const story = storyId ? choices.find(candidate => candidate.id === storyId) : choices[0];
     if (!story) { ns.setText("外回り", "この場所で開始できる未読ストーリーはありません。"); return; }
-    if (window.TenotsuStamina && typeof window.TenotsuStamina.consume === "function") {
-      const result = window.TenotsuStamina.consume(cost, "外回りエンカウント");
-      if (!result || !result.ok) { ns.setText("外回り", `スタミナが足りません。ST${cost}必要です。`); return; }
+    if (typeof ns.startStory !== "function") return;
+    const cost = cfg().staminaCost || 10;
+    if (window.TenotsuStamina && !window.TenotsuStamina.consume(cost, "外回りエンカウント")?.ok) {
+      ns.setText("外回り", "スタミナが足りません。ST" + cost + "必要です。"); return;
     }
-    if (typeof ns.markStoryRead === "function") ns.markStoryRead(story.id);
-    if (typeof ns.startStory === "function") ns.startStory(story.scenario, { mode:"town", placeId, season:data.currentSeason, storyId:story.id });
+    launching = true;
+    try {
+      data.revealedPlaces[data.currentSeason + ":" + placeId] = true;
+      save(data);
+      ns.markStoryRead?.(story.id);
+      await ns.startStory(story.scenario, {mode:"town", placeId, season:data.currentSeason, storyId:story.id});
+    } finally { launching = false; }
   };
 
   ns.enterTown = async function enterTown(options = {}) {
@@ -294,6 +279,6 @@
     }
     ns.renderOfficeMenu();
     ns.renderTownSeasonTop();
-    ns.setText("店長", "外回りへ出ます。場所を選び、必要ならアイテムでキャラの気配を確認しましょう。");
+    ns.setText("店長", "外回りへ出ます。場所を選び、移動先で作品を選びましょう。");
   };
 })();
