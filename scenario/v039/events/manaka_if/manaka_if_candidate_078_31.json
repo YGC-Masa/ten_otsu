@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第31話　無駄だ",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bg/bg_minato_park_night.webp"
     },
     {
       "speaker": "",
@@ -25,7 +27,14 @@
     },
     {
       "speaker": "男",
-      "text": "「なんだぁ？」\n「女一人で何ができる──」"
+      "text": "「なんだぁ？」\n「女一人で何ができる──」",
+      "storySprites": [
+        {
+          "id": "manaka_if_man",
+          "src": "images/assets/manaka_if/man.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -33,7 +42,14 @@
     },
     {
       "speaker": "男",
-      "text": "「……っ？」"
+      "text": "「……っ？」",
+      "storySprites": [
+        {
+          "id": "manaka_if_man",
+          "src": "images/assets/manaka_if/man.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -93,7 +109,13 @@
     {
       "speaker": "皇牙",
       "text": "「な……。」\n「なんだって？」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -101,7 +123,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「お、おい！」\n「もっと行け！」\n「早くしろ！」"
+      "text": "「お、おい！」\n「もっと行け！」\n「早くしろ！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -113,7 +142,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「無駄だ。」"
+      "text": "「無駄だ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -129,7 +165,14 @@
     },
     {
       "speaker": "男",
-      "text": "「ま、待っ……。」"
+      "text": "「ま、待っ……。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_man",
+          "src": "images/assets/manaka_if/man.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -169,7 +212,13 @@
     {
       "speaker": "月陰",
       "text": "「……それ以上は。」\n「お気持ちは、お察しいたします。」\n「ですが、お嬢様のお手を汚すほどの相手ではございません。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -177,11 +226,25 @@
     },
     {
       "speaker": "月陰",
-      "text": "「何卒。」"
+      "text": "「何卒。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "皇牙",
-      "text": "「ひ、ひぃぃっ！」"
+      "text": "「ひ、ひぃぃっ！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -189,7 +252,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「残る者は。」\n「事態の収拾に当たれ。」"
+      "text": "「残る者は。」\n「事態の収拾に当たれ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -197,7 +267,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「他の乱波が、事態の収拾に当たります。」\n「お嬢様は。」"
+      "text": "「他の乱波が、事態の収拾に当たります。」\n「お嬢様は。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -205,7 +282,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「大切な方を。」"
+      "text": "「大切な方を。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -213,7 +297,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「では、御免。」"
+      "text": "「では、御免。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

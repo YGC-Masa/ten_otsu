@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第21話　金色の迷惑客",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp"
     },
     {
       "speaker": "",
@@ -56,7 +58,13 @@
     {
       "speaker": "皇牙",
       "text": "「僕ちゃんの！」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -64,7 +72,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「愛しの真花ちゅわーん！」"
+      "text": "「愛しの真花ちゅわーん！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -72,7 +87,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「会いに来たよぉぉぉ！」"
+      "text": "「会いに来たよぉぉぉ！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -108,7 +130,13 @@
     {
       "speaker": "皇牙",
       "text": "「もう。」\n「つれないなぁ、真花ちゅわん。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -116,7 +144,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「何かな、店員君。」"
+      "text": "「何かな、店員君。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -163,7 +198,13 @@
     {
       "speaker": "皇牙",
       "text": "「ふん。」\n「君たちは、僕ちゃんが誰か知らないようだね。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -171,7 +212,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「金剛寺皇牙。」\n「真花の未来の夫だよ。」"
+      "text": "「金剛寺皇牙。」\n「真花の未来の夫だよ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -195,7 +243,13 @@
     {
       "speaker": "皇牙",
       "text": "「女の子は恥ずかしがり屋だからね。」\n「本心と反対のことを言っちゃうんだよ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -234,11 +288,24 @@
     {
       "speaker": "皇牙",
       "text": "「こんな貧乏くさい店で働く必要なんてないんだよ？」\n「僕ちゃんと結婚すれば。」\n「毎日、好きな服を着て。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "皇牙",
-      "text": "「僕ちゃんの隣で笑っているだけでいい。」"
+      "text": "「僕ちゃんの隣で笑っているだけでいい。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -246,7 +313,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「君は働く必要なんてない。」\n「だって。」"
+      "text": "「君は働く必要なんてない。」\n「だって。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -254,7 +328,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「真花ちゅわんに、できることなんて。」\n「そのくらいだろう？」"
+      "text": "「真花ちゅわんに、できることなんて。」\n「そのくらいだろう？」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -293,7 +374,13 @@
     {
       "speaker": "皇牙",
       "text": "「君が店長？」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -301,7 +388,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「へえ。」\n「真花ちゅわんが、こんなのの下で働いてるんだ。」"
+      "text": "「へえ。」\n「真花ちゅわんが、こんなのの下で働いてるんだ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -309,11 +403,25 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「この店の商品。」\n「全部買ってあげようか？」\n「そうしたら、今日の仕事は終わりだろ？」"
+      "text": "「この店の商品。」\n「全部買ってあげようか？」\n「そうしたら、今日の仕事は終わりだろ？」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "皇牙",
-      "text": "「真花ちゅわんを連れて帰れる。」"
+      "text": "「真花ちゅわんを連れて帰れる。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -329,11 +437,25 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「あーっはっはっは！」\n「社員！」\n「真花ちゅわんを、社員だって！」"
+      "text": "「あーっはっはっは！」\n「社員！」\n「真花ちゅわんを、社員だって！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "皇牙",
-      "text": "「身の程を知らない人間って。」\n「見ていて面白いねぇ！」"
+      "text": "「身の程を知らない人間って。」\n「見ていて面白いねぇ！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -357,7 +479,13 @@
     {
       "speaker": "皇牙",
       "text": "「今日は帰ってあげるよ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -365,7 +493,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「でも。」\n「遊びは、そろそろ終わりにしようね。」"
+      "text": "「でも。」\n「遊びは、そろそろ終わりにしようね。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -373,7 +508,14 @@
     },
     {
       "speaker": "皇牙",
-      "text": "「真花ちゅわんは。」\n「最初から僕ちゃんのものなんだから。」"
+      "text": "「真花ちゅわんは。」\n「最初から僕ちゃんのものなんだから。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

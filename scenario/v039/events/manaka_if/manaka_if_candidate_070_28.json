@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第28話　小さなプリンの心遣い",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/manaka_if/family.webp"
     },
     {
       "speaker": "",
@@ -25,7 +27,14 @@
     },
     {
       "speaker": "女将",
-      "text": "「いらっしゃいませ。」"
+      "text": "「いらっしゃいませ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -33,7 +42,14 @@
     },
     {
       "speaker": "女将",
-      "text": "「あら、真花ちゃん。」\n「こんばんは。」"
+      "text": "「あら、真花ちゃん。」\n「こんばんは。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -57,7 +73,13 @@
     {
       "speaker": "女将",
       "text": "「今日はお二人ですね。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -77,7 +99,13 @@
     {
       "speaker": "女将",
       "text": "「こちらこそ。」\n「どうぞ。奥のお席が空いておりますよ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -137,7 +165,13 @@
     {
       "speaker": "女将",
       "text": "「こちらのラグーは、主人が朝からじっくり煮込んでいるんですよ。」\n「真花ちゃんのお気に入りです。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -208,7 +242,13 @@
     {
       "speaker": "女将",
       "text": "「お待たせしました。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -379,7 +419,13 @@
     {
       "speaker": "女将",
       "text": "「はい、こちら。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -399,7 +445,14 @@
     },
     {
       "speaker": "女将",
-      "text": "「私たちからの、サービスのデザートよ。」\n「どうぞ、ごゆっくり。」"
+      "text": "「私たちからの、サービスのデザートよ。」\n「どうぞ、ごゆっくり。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_proprietor",
+          "src": "images/assets/manaka_if/proprietor.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

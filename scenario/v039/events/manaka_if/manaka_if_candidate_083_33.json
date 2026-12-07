@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第33話　あの方と生きたい",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bg/bg_ayame98_father_room_dusk.webp"
     },
     {
       "speaker": "",
@@ -49,7 +51,13 @@
     {
       "speaker": "父",
       "text": "「ふん。」\n「嫁入り前の娘が。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -57,7 +65,14 @@
     },
     {
       "speaker": "父",
-      "text": "「男など連れ込みおって。」"
+      "text": "「男など連れ込みおって。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -81,7 +96,13 @@
     {
       "speaker": "父",
       "text": "「同じことだ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "真花",
@@ -101,7 +122,13 @@
     {
       "speaker": "父",
       "text": "「……ほう。」\n「口答えをするようになったか。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -125,7 +152,13 @@
     {
       "speaker": "父",
       "text": "「……あの男は何者だ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "真花",
@@ -141,7 +174,13 @@
     {
       "speaker": "父",
       "text": "「それだけか。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -181,11 +220,24 @@
     {
       "speaker": "父",
       "text": "「大道寺の名を失う。」\n「庇護も失う。」\n「地位も。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "父",
-      "text": "「財も。」\n「すべて失う。」"
+      "text": "「財も。」\n「すべて失う。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -193,7 +245,14 @@
     },
     {
       "speaker": "父",
-      "text": "「それでもか。」"
+      "text": "「それでもか。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -241,7 +300,13 @@
     {
       "speaker": "父",
       "text": "「ならば。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -249,7 +314,14 @@
     },
     {
       "speaker": "父",
-      "text": "「良い。」"
+      "text": "「良い。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -257,11 +329,25 @@
     },
     {
       "speaker": "父",
-      "text": "「もう。」\n「お家柄の時代ではない。」\n「お前は。」"
+      "text": "「もう。」\n「お家柄の時代ではない。」\n「お前は。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "父",
-      "text": "「お前の人生を。」\n「生きるのだ。」"
+      "text": "「お前の人生を。」\n「生きるのだ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -285,7 +371,13 @@
     {
       "speaker": "父",
       "text": "「幸せになれ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -317,7 +409,13 @@
     {
       "speaker": "父",
       "text": "「月陰。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -325,7 +423,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「お呼びでしょうか。」"
+      "text": "「お呼びでしょうか。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -333,7 +438,14 @@
     },
     {
       "speaker": "父",
-      "text": "「あの者を。」\n「どう思う。」"
+      "text": "「あの者を。」\n「どう思う。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -341,7 +453,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「未熟。」\n「弱い。」\n「武も知りませぬ。」"
+      "text": "「未熟。」\n「弱い。」\n「武も知りませぬ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -349,11 +468,25 @@
     },
     {
       "speaker": "月陰",
-      "text": "「ですが。」\n「命を賭して。」\n「お嬢様を守ろうといたしました。」"
+      "text": "「ですが。」\n「命を賭して。」\n「お嬢様を守ろうといたしました。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "月陰",
-      "text": "「……。」\n「それほど真っ直ぐな者は。」\n「久しく見ておりませぬ。」"
+      "text": "「……。」\n「それほど真っ直ぐな者は。」\n「久しく見ておりませぬ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -361,11 +494,25 @@
     },
     {
       "speaker": "父",
-      "text": "「そうか。」\n「ならば。」\n「娘が選んだ男を。」"
+      "text": "「そうか。」\n「ならば。」\n「娘が選んだ男を。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "父",
-      "text": "「信じるとしよう。」"
+      "text": "「信じるとしよう。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_father",
+          "src": "images/assets/manaka_if/father.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -373,7 +520,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「御意。」"
+      "text": "「御意。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

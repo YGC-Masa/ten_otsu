@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第08話　海老の旨味を教えて",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/manaka_if/car.webp"
     },
     {
       "speaker": "",
@@ -203,7 +205,8 @@
     },
     {
       "speaker": "",
-      "text": "あなたは車を降りながら、店を見渡す。"
+      "text": "あなたは車を降りながら、店を見渡す。",
+      "bg": "images/assets/bg/bg_residential_area_night.webp"
     },
     {
       "speaker": "店長",
@@ -279,7 +282,8 @@
     },
     {
       "speaker": "",
-      "text": "そう言って、真花はあなたを優しく店内へ案内した。\n真花は、あなたが店内を見回している様子を見て、ほっとしたように微笑んだ。"
+      "text": "そう言って、真花はあなたを優しく店内へ案内した。\n真花は、あなたが店内を見回している様子を見て、ほっとしたように微笑んだ。",
+      "bg": "images/assets/manaka_if/family.webp"
     },
     {
       "speaker": "真花",
@@ -531,7 +535,13 @@
     {
       "speaker": "店員",
       "text": "「ご注文はお決まりでしょうか。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

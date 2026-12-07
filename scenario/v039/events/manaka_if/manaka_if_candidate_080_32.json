@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第32話　大道寺家の客間へ",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bg/bg_ayame98_guestroom_night.webp"
     },
     {
       "speaker": "",
@@ -53,7 +55,13 @@
     {
       "speaker": "月陰",
       "text": "「お嬢様。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -77,7 +85,13 @@
     {
       "speaker": "月陰",
       "text": "「お父様がお呼びです。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

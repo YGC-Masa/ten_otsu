@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第13話　二番目だけど、僅差",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/manaka_if/rear.webp"
     },
     {
       "speaker": "",
@@ -133,7 +135,8 @@
     },
     {
       "speaker": "",
-      "text": "並んで歩き始める。\n夜風が二人の間を静かに通り抜ける。\n真花は少しだけ照れながら、"
+      "text": "並んで歩き始める。\n夜風が二人の間を静かに通り抜ける。\n真花は少しだけ照れながら、",
+      "bg": "images/assets/bg/bg_residential_area_night.webp"
     },
     {
       "speaker": "",
@@ -266,7 +269,8 @@
     },
     {
       "speaker": "",
-      "text": "二人は並んで店内へ入っていった。\n店内へ入ると、焼きたてのパンとガーリック、オリーブオイルの香りがふわりと迎えてくれた。\n白い漆喰の壁。"
+      "text": "二人は並んで店内へ入っていった。\n店内へ入ると、焼きたてのパンとガーリック、オリーブオイルの香りがふわりと迎えてくれた。\n白い漆喰の壁。",
+      "bg": "images/assets/manaka_if/dining.webp"
     },
     {
       "speaker": "",
@@ -463,7 +467,13 @@
     {
       "speaker": "店員",
       "text": "「ご注文はお決まりでしょうか。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

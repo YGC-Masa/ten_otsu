@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第02話　冷製パスタとミートソース",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/manaka_if/rear.webp"
     },
     {
       "speaker": "",
@@ -149,7 +151,8 @@
     },
     {
       "speaker": "",
-      "text": "と小さく頭を下げ、裾を整えて助手席へ腰掛ける。\nシートベルトを締めながら窓の外を眺め、"
+      "text": "と小さく頭を下げ、裾を整えて助手席へ腰掛ける。\nシートベルトを締めながら窓の外を眺め、",
+      "bg": "images/assets/manaka_if/car.webp"
     },
     {
       "speaker": "真花",
@@ -216,7 +219,8 @@
     },
     {
       "speaker": "",
-      "text": "派手な看板はない。\n暖色の照明が窓から優しく漏れ、季節の花が入口を彩っている。\n夕暮れの静けさに溶け込むような、趣のある佇まいだった。"
+      "text": "派手な看板はない。\n暖色の照明が窓から優しく漏れ、季節の花が入口を彩っている。\n夕暮れの静けさに溶け込むような、趣のある佇まいだった。",
+      "bg": "images/assets/manaka_if/brick_front.webp"
     },
     {
       "speaker": "",
@@ -259,12 +263,19 @@
     },
     {
       "speaker": "",
-      "text": "二人は並んで店の扉を開ける。\nカラン、と控えめなベルが鳴る。\n店員が穏やかな笑顔で迎える。"
+      "text": "二人は並んで店の扉を開ける。\nカラン、と控えめなベルが鳴る。\n店員が穏やかな笑顔で迎える。",
+      "bg": "images/assets/manaka_if/brick_inside.webp"
     },
     {
       "speaker": "店員",
       "text": "「いらっしゃいませ。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -280,7 +291,14 @@
     },
     {
       "speaker": "店員",
-      "text": "「こちらへどうぞ。」"
+      "text": "「こちらへどうぞ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -308,11 +326,24 @@
     {
       "speaker": "店員",
       "text": "「かしこまりました。」\n「冷製トマトパスタがお一つ、ミートソースがお一つ、プレーンチーズピザのSSサイズですね。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店員",
-      "text": "「少々お時間をいただきます。」"
+      "text": "「少々お時間をいただきます。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

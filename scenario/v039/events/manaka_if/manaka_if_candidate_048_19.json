@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第19話　海老は、大きい方を",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/manaka_if/dining.webp"
     },
     {
       "speaker": "",
@@ -350,7 +352,13 @@
     {
       "speaker": "店員",
       "text": "「ご注文はお決まりでしょうか？」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -473,7 +481,13 @@
     {
       "speaker": "店員",
       "text": "「かしこまりました。」\n「お料理がそろいましたら、お取り皿もお持ちいたします。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -501,7 +515,13 @@
     {
       "speaker": "店員",
       "text": "「お待たせいたしました。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

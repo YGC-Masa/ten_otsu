@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第01話　お客様の声から",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp"
     },
     {
       "speaker": "",
@@ -449,11 +451,14 @@
     },
     {
       "speaker": "",
-      "text": "店内には「本日もありがとうございました」のアナウンスが流れ、シャッターを下ろす音が聞こえ始める。"
+      "text": "店内には「本日もありがとうございました」のアナウンスが流れ、シャッターを下ろす音が聞こえ始める。",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
-      "text": "あなたはエプロンを外しながら、裏口へ向かった。\nカチャリ。\n裏口を開けると、少しだけ涼しい風が頬を撫でる。"
+      "text": "あなたはエプロンを外しながら、裏口へ向かった。\nカチャリ。\n裏口を開けると、少しだけ涼しい風が頬を撫でる。",
+      "bg": "images/assets/manaka_if/rear.webp"
     },
     {
       "speaker": "",
@@ -461,7 +466,11 @@
     },
     {
       "speaker": "",
-      "text": "制服姿のまま、小さなバッグを両手で持ち、自動販売機の商品を静かに眺めている。\nあなたに気付くと、ぱっと表情が明るくなる。"
+      "text": "制服姿のまま、小さなバッグを両手で持ち、自動販売機の商品を静かに眺めている。\nあなたに気付くと、ぱっと表情が明るくなる。",
+      "showEventCg": true,
+      "eventCg": "images/assets/manaka_if/waiting.webp",
+      "cgFit": "contain",
+      "clearStorySprites": true
     },
     {
       "speaker": "真花",
@@ -473,14 +482,7 @@
     },
     {
       "speaker": "真花",
-      "text": "「お疲れさまでした。」",
-      "storySprites": [
-        {
-          "id": "af",
-          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_03_smile.webp",
-          "opacity": 1
-        }
-      ]
+      "text": "「お疲れさまでした。」"
     },
     {
       "speaker": "",
@@ -496,14 +498,7 @@
     },
     {
       "speaker": "真花",
-      "text": "「待っている間、どれにしようか迷っていたのですが……。」\n「結局、決められませんでした。」",
-      "storySprites": [
-        {
-          "id": "af",
-          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_22_relieved.webp",
-          "opacity": 1
-        }
-      ]
+      "text": "「待っている間、どれにしようか迷っていたのですが……。」\n「結局、決められませんでした。」"
     },
     {
       "speaker": "",
@@ -511,14 +506,7 @@
     },
     {
       "speaker": "真花",
-      "text": "「店長は、何をお飲みになりますか？」",
-      "storySprites": [
-        {
-          "id": "af",
-          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_10_shy.webp",
-          "opacity": 1
-        }
-      ]
+      "text": "「店長は、何をお飲みになりますか？」"
     },
     {
       "speaker": "",

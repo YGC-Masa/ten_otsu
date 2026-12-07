@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第18話　エスコート、お願いします",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp"
     },
     {
       "speaker": "",
@@ -25,7 +27,8 @@
     },
     {
       "speaker": "",
-      "text": "小さく伸びをしてバッグを肩へ掛けた。\n裏口を開ける。\nカタン。"
+      "text": "小さく伸びをしてバッグを肩へ掛けた。\n裏口を開ける。\nカタン。",
+      "bg": "images/assets/manaka_if/rear.webp"
     },
     {
       "speaker": "",
@@ -577,7 +580,8 @@
     },
     {
       "speaker": "",
-      "text": "ふわりと髪を揺らしながら助手席へ腰を下ろす。\nドアを静かに閉め、\nシートベルトを締める。"
+      "text": "ふわりと髪を揺らしながら助手席へ腰を下ろす。\nドアを静かに閉め、\nシートベルトを締める。",
+      "bg": "images/assets/manaka_if/car.webp"
     },
     {
       "speaker": "",
@@ -773,7 +777,8 @@
     },
     {
       "speaker": "",
-      "text": "そう言って助手席のドアを開けると、\n夕暮れの涼しい風が、二人を優しく迎えた。\nあなたは車を降りると、店の外観をゆっくり見渡した。"
+      "text": "そう言って助手席のドアを開けると、\n夕暮れの涼しい風が、二人を優しく迎えた。\nあなたは車を降りると、店の外観をゆっくり見渡した。",
+      "bg": "images/assets/bg/bg_residential_area_night.webp"
     },
     {
       "speaker": "",
@@ -1033,7 +1038,8 @@
     },
     {
       "speaker": "",
-      "text": "カラン。\nベルが優しく鳴る。\n店内は落ち着いた照明に包まれ、"
+      "text": "カラン。\nベルが優しく鳴る。\n店内は落ち着いた照明に包まれ、",
+      "bg": "images/assets/manaka_if/dining.webp"
     },
     {
       "speaker": "",
@@ -1042,7 +1048,13 @@
     {
       "speaker": "店員",
       "text": "「あっ。」\n「真花ちゃん。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -1062,7 +1074,14 @@
     },
     {
       "speaker": "店員",
-      "text": "「ふふ。」\n「お待ちしてました。」\n「ちょうど窓際のお席が空いてますよ。」"
+      "text": "「ふふ。」\n「お待ちしてました。」\n「ちょうど窓際のお席が空いてますよ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_waiter",
+          "src": "images/assets/manaka_if/waiter.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

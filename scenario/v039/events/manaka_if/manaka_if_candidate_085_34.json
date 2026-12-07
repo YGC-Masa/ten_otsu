@@ -9,7 +9,9 @@
     {
       "speaker": "",
       "text": "【真花IF】第34話　月陰へのお願い",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bg/bg_ayame98_guestroom_night.webp"
     },
     {
       "speaker": "",
@@ -108,7 +110,13 @@
     {
       "speaker": "月陰",
       "text": "「ここに。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -136,7 +144,13 @@
     {
       "speaker": "月陰",
       "text": "「何故。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -187,7 +201,13 @@
     {
       "speaker": "月陰",
       "text": "「……任務です。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -219,7 +239,13 @@
     {
       "speaker": "月陰",
       "text": "「……わかりました。」\n「お嬢様。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -247,7 +273,13 @@
     {
       "speaker": "月陰",
       "text": "「……俺だって。」\n「お嬢様の幸せを。」\n「願ってますから。」",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -255,7 +287,14 @@
     },
     {
       "speaker": "月陰",
-      "text": "「……それでは。」\n「某は、これにて。」\n「御免。」"
+      "text": "「……それでは。」\n「某は、これにて。」\n「御免。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_tsukikage",
+          "src": "images/assets/manaka_if/tsukikage.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
