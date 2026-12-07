@@ -9,55 +9,566 @@
     {
       "speaker": "",
       "text": "【真花IF】第21話　金色の迷惑客",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "hideEventCg": true,
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp"
     },
     {
       "speaker": "",
-      "text": "自動ドアが開く。\n\n店内へ入ってきた男を見て、最初に反応したのはこがねだった。\n\n金色。\n\n頭の先から靴の先まで、ほとんど金色。\n\n照明を反射する金ピカのスーツ。  \n胸元には太いチェーン。  \n腕には、時間を見る気があるのか疑わしいほど大きな金時計。\n\nこがねが、半歩引く。\n\n「……うわ。」"
+      "text": "自動ドアが開く。\n店内へ入ってきた男を見て、最初に反応したのはこがねだった。\n金色。"
     },
     {
       "speaker": "",
-      "text": "琥珀も眉を寄せた。\n\n「目が痛ぇ。」\n\n男は店内を見回し、両腕を大きく広げる。\n\n「僕ちゃんの！」\n\n一拍。\n\n「愛しの真花ちゅわーん！」\n\n店内中に響き渡る声。\n\n「会いに来たよぉぉぉ！」\n\n奥で商品を整えていた真花の手が止まる。\n\nほんの一瞬。\n\n笑顔が消えた。"
+      "text": "頭の先から靴の先まで、ほとんど金色。\n照明を反射する金ピカのスーツ。\n胸元には太いチェーン。"
     },
     {
       "speaker": "",
-      "text": "しかし、すぐに営業用の表情へ戻る。\n\n「……金剛寺様。」\n\n一礼。\n\n「現在、勤務中です。」\n\n「お引き取りください。」\n\n皇牙は口を尖らせる。\n\n「もう。」\n\n「つれないなぁ、真花ちゅわん。」\n\n真花へ近づこうとする。\n\nその進路へ、琥珀が無言で入った。\n\n皇牙は琥珀を見上げる。"
+      "text": "腕には、時間を見る気があるのか疑わしいほど大きな金時計。\nこがねが、半歩引く。"
+    },
+    {
+      "speaker": "こがね",
+      "text": "「……うわ。」",
+      "storySprites": [
+        {
+          "id": "ad",
+          "src": "images/assets/char/ad_kogane/standing/ad_kogane_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "「何かな、店員君。」\n\n琥珀は腕を組む。\n\n「仕事中だって聞こえなかったのか？」\n\n「耳まで金で詰まってんのか？」\n\nこがねが吹き出す。\n\n「こは、それ言いすぎ。」\n\n一拍。\n\n「でも、あーしも思った。」\n\n皇牙の眉が動く。\n\n「ふん。」\n\n「君たちは、僕ちゃんが誰か知らないようだね。」"
+      "text": "琥珀も眉を寄せた。"
+    },
+    {
+      "speaker": "琥珀",
+      "text": "「目が痛ぇ。」",
+      "storySprites": [
+        {
+          "id": "ae",
+          "src": "images/assets/char/ae_kohaku/standing/ae_kohaku_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "胸元を張る。\n\n「金剛寺皇牙。」\n\n「真花の未来の夫だよ。」\n\n真花の表情が凍る。\n\n「そのような事実はございません。」\n\n「またまたぁ。」\n\n皇牙は笑いながら手を振る。\n\n「女の子は恥ずかしがり屋だからね。」\n\n「本心と反対のことを言っちゃうんだよ。」\n\nこがねの笑顔が消える。\n\n「いや。」"
+      "text": "男は店内を見回し、両腕を大きく広げる。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「僕ちゃんの！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "「あーしら女の子だけど。」\n\n「嫌なもんは嫌って言うよ。」\n\n琥珀も低く続ける。\n\n「本人が違うって言ってんだろ。」\n\n皇牙は二人を無視し、真花だけを見る。\n\n「こんな貧乏くさい店で働く必要なんてないんだよ？」\n\n「僕ちゃんと結婚すれば。」\n\n「毎日、好きな服を着て。」"
+      "text": "一拍。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「愛しの真花ちゅわーん！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "「僕ちゃんの隣で笑っているだけでいい。」\n\n真花の指先が、わずかに震える。\n\n皇牙は気づかない。\n\n「君は働く必要なんてない。」\n\n「だって。」\n\nにやりと笑う。\n\n「真花ちゅわんに、できることなんて。」\n\n「そのくらいだろう？」\n\n店内の空気が止まる。\n\nこがねが真顔になる。\n\n「……最低。」"
+      "text": "店内中に響き渡る声。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「会いに来たよぉぉぉ！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "琥珀の拳が、ぎしりと鳴る。\n\n「旦那。」\n\n「こいつ、客扱いしなくていいよな？」\n\nここで店長が出る。\n\n皇牙は店長を上から下まで眺める。\n\n「君が店長？」\n\n鼻で笑う。\n\n「へえ。」\n\n「真花ちゅわんが、こんなのの下で働いてるんだ。」\n\nそして財布を取り出す。\n\n「この店の商品。」"
+      "text": "奥で商品を整えていた真花の手が止まる。\nほんの一瞬。\n笑顔が消えた。"
     },
     {
       "speaker": "",
-      "text": "「全部買ってあげようか？」\n\n「そうしたら、今日の仕事は終わりだろ？」\n\n「真花ちゅわんを連れて帰れる。」\n\n店長が静かに答える。\n\n「うちの商品は売れても。」\n\n「社員は売りません。」\n\n皇牙は数秒きょとんとし、\n\nやがて腹を抱えて笑う。\n\n「あーっはっはっは！」\n\n「社員！」"
+      "text": "しかし、すぐに営業用の表情へ戻る。"
+    },
+    {
+      "speaker": "真花",
+      "text": "「……金剛寺様。」",
+      "storySprites": [
+        {
+          "id": "af",
+          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_07_worry.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "「真花ちゅわんを、社員だって！」\n\n「身の程を知らない人間って。」\n\n「見ていて面白いねぇ！」\n\n真花が一歩前へ出る。\n\n「お帰りください。」\n\n今度は営業スマイルではない。\n\n皇牙は一瞬だけ不満そうな顔をする。\n\nしかし、すぐに笑った。\n\n「今日は帰ってあげるよ。」\n\n出口へ歩きながら振り返る。"
+      "text": "一礼。"
+    },
+    {
+      "speaker": "真花",
+      "text": "「現在、勤務中です。」\n「お引き取りください。」"
     },
     {
       "speaker": "",
-      "text": "「でも。」\n\n「遊びは、そろそろ終わりにしようね。」\n\n笑顔のまま。\n\n「真花ちゅわんは。」\n\n「最初から僕ちゃんのものなんだから。」\n\n自動ドアが閉じる。\n\n静寂。\n\n数秒後。\n\nこがね。\n\n「……なに、あれ。」\n\n琥珀。\n\n「金メッキした生ゴミ。」\n\n真花は俯き、深く頭を下げる。\n\n「皆さん。」"
+      "text": "皇牙は口を尖らせる。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「もう。」\n「つれないなぁ、真花ちゅわん。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "「申し訳ありません……。」\n\nその声だけが、かすかに震えていた。"
+      "text": "真花へ近づこうとする。\nその進路へ、琥珀が無言で入った。\n皇牙は琥珀を見上げる。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「何かな、店員君。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "琥珀は腕を組む。"
+    },
+    {
+      "speaker": "琥珀",
+      "text": "「仕事中だって聞こえなかったのか？」\n「耳まで金で詰まってんのか？」",
+      "storySprites": [
+        {
+          "id": "ae",
+          "src": "images/assets/char/ae_kohaku/standing/ae_kohaku_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "こがねが吹き出す。"
+    },
+    {
+      "speaker": "こがね",
+      "text": "「こは、それ言いすぎ。」",
+      "storySprites": [
+        {
+          "id": "ad",
+          "src": "images/assets/char/ad_kogane/standing/ad_kogane_expression_01.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "一拍。"
+    },
+    {
+      "speaker": "こがね",
+      "text": "「でも、あーしも思った。」"
+    },
+    {
+      "speaker": "",
+      "text": "皇牙の眉が動く。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「ふん。」\n「君たちは、僕ちゃんが誰か知らないようだね。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "胸元を張る。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「金剛寺皇牙。」\n「真花の未来の夫だよ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "真花の表情が凍る。"
+    },
+    {
+      "speaker": "真花",
+      "text": "「そのような事実はございません。」\n「またまたぁ。」",
+      "storySprites": [
+        {
+          "id": "af",
+          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "皇牙は笑いながら手を振る。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「女の子は恥ずかしがり屋だからね。」\n「本心と反対のことを言っちゃうんだよ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "こがねの笑顔が消える。"
+    },
+    {
+      "speaker": "こがね",
+      "text": "「いや。」\n「あーしら女の子だけど。」\n「嫌なもんは嫌って言うよ。」",
+      "storySprites": [
+        {
+          "id": "ad",
+          "src": "images/assets/char/ad_kogane/standing/ad_kogane_expression_01.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "琥珀も低く続ける。"
+    },
+    {
+      "speaker": "琥珀",
+      "text": "「本人が違うって言ってんだろ。」",
+      "storySprites": [
+        {
+          "id": "ae",
+          "src": "images/assets/char/ae_kohaku/standing/ae_kohaku_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "皇牙は二人を無視し、真花だけを見る。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「こんな貧乏くさい店で働く必要なんてないんだよ？」\n「僕ちゃんと結婚すれば。」\n「毎日、好きな服を着て。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「僕ちゃんの隣で笑っているだけでいい。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "真花の指先が、わずかに震える。\n皇牙は気づかない。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「君は働く必要なんてない。」\n「だって。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "にやりと笑う。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「真花ちゅわんに、できることなんて。」\n「そのくらいだろう？」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "店内の空気が止まる。\nこがねが真顔になる。"
+    },
+    {
+      "speaker": "こがね",
+      "text": "「……最低。」",
+      "storySprites": [
+        {
+          "id": "ad",
+          "src": "images/assets/char/ad_kogane/standing/ad_kogane_expression_01.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "琥珀の拳が、ぎしりと鳴る。"
+    },
+    {
+      "speaker": "琥珀",
+      "text": "「旦那。」\n「こいつ、客扱いしなくていいよな？」",
+      "storySprites": [
+        {
+          "id": "ae",
+          "src": "images/assets/char/ae_kohaku/standing/ae_kohaku_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "ここで店長が出る。\n皇牙は店長を上から下まで眺める。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「君が店長？」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "鼻で笑う。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「へえ。」\n「真花ちゅわんが、こんなのの下で働いてるんだ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "そして財布を取り出す。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「この店の商品。」\n「全部買ってあげようか？」\n「そうしたら、今日の仕事は終わりだろ？」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「真花ちゅわんを連れて帰れる。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "店長が静かに答える。"
+    },
+    {
+      "speaker": "店長",
+      "text": "「うちの商品は売れても。」\n「社員は売りません。」"
+    },
+    {
+      "speaker": "",
+      "text": "皇牙は数秒きょとんとし、\nやがて腹を抱えて笑う。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「あーっはっはっは！」\n「社員！」\n「真花ちゅわんを、社員だって！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「身の程を知らない人間って。」\n「見ていて面白いねぇ！」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "真花が一歩前へ出る。"
+    },
+    {
+      "speaker": "真花",
+      "text": "「お帰りください。」",
+      "storySprites": [
+        {
+          "id": "af",
+          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "今度は営業スマイルではない。\n皇牙は一瞬だけ不満そうな顔をする。\nしかし、すぐに笑った。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「今日は帰ってあげるよ。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "出口へ歩きながら振り返る。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「でも。」\n「遊びは、そろそろ終わりにしようね。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "笑顔のまま。"
+    },
+    {
+      "speaker": "皇牙",
+      "text": "「真花ちゅわんは。」\n「最初から僕ちゃんのものなんだから。」",
+      "storySprites": [
+        {
+          "id": "manaka_if_oga",
+          "src": "images/assets/manaka_if/oga.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "自動ドアが閉じる。\n静寂。\n数秒後。"
+    },
+    {
+      "speaker": "",
+      "text": "こがね。"
+    },
+    {
+      "speaker": "こがね",
+      "text": "「……なに、あれ。」",
+      "storySprites": [
+        {
+          "id": "ad",
+          "src": "images/assets/char/ad_kogane/standing/ad_kogane_expression_01.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "琥珀。"
+    },
+    {
+      "speaker": "琥珀",
+      "text": "「金メッキした生ゴミ。」",
+      "storySprites": [
+        {
+          "id": "ae",
+          "src": "images/assets/char/ae_kohaku/standing/ae_kohaku_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "真花は俯き、深く頭を下げる。"
+    },
+    {
+      "speaker": "真花",
+      "text": "「皆さん。」\n「申し訳ありません……。」",
+      "storySprites": [
+        {
+          "id": "af",
+          "src": "images/assets/char/af_manaka/standing/af_manaka_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "その声だけが、かすかに震えていた。"
     }
   ],
   "episode": 21,
