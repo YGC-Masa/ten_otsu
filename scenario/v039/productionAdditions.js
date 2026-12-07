@@ -32,7 +32,7 @@
   });
   const levels=[3,5,8,10,13,15,18,20,23,25,28,30,33,35,38,40,43,45,48,50,53,55,58,60,63,65,68,70,73,75,78,80,83,85,88,90,93,95,98,100];
   const files=['003_01','005_02','008_03','010_04','013_05','015_06','018_07','020_08','023_09','025_10','028_11','030_12','033_13','035_14','038_15','040_16','043_17','045_18','048_19','050_20','053_21','055_22','058_23','060_24','063_25','065_26','068_27','070_28','073_29','075_30','078_31','080_32','083_33','085_34','088_35','090_36','093_37','095_38','098_39','100_40'];
-  const manaka=files.map((file,i)=>({id:'manaka_if_candidate_'+file,title:'真花IF候補 第'+(i+1)+'話（好感度Lv'+levels[i]+'）',type:'normal',category:'if',character:'af',characters:['af'],characterNames:['大道寺 真花'],order:14000+i,scenario:'scenario/v039/events/manaka_if/manaka_if_candidate_'+file+'.json',summary:'真花IF本文候補（未承認・CG未制作）',status:'本文候補・未承認',cgStatus:'未制作',encounter:false}));
+  const manaka=files.map((file,i)=>({id:'manaka_if_candidate_'+file,title:'真花IF候補 第'+(i+1)+'話（好感度Lv'+levels[i]+'）',type:'normal',category:'if',character:'af',characters:['af'],characterNames:['大道寺 真花'],order:14000+i,scenario:'scenario/v039/events/manaka_if/manaka_if_candidate_'+file+'.json',summary:i===0?'真花IF本文候補（未承認・待ち合わせCG実装済）':'真花IF本文候補（未承認・CG未制作）',status:'本文候補・未承認',cgStatus:i===0?'実装済':'未制作',encounter:false}));
   manaka.forEach((story, index) => {
     story.affectionBlock = Math.ceil(levels[index] / 10);
     story.affectionSlot = ['key1', 'key2', 'key3', 'main'][index % 4];
