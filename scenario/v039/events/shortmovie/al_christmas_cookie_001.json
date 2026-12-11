@@ -1,0 +1,512 @@
+{
+  "id": "al_christmas_cookie_001",
+  "title": "里美と、ふたりぶんのクリスマス",
+  "format": "tenotsu-v039-story-v2",
+  "version": "draft_001",
+  "return": {
+    "mode": "town",
+    "season": "winter"
+  },
+  "renderPolicy": {
+    "forceCenterSprites": true,
+    "skipSameBackground": true,
+    "skipSameSprites": true,
+    "noDebugFlash": true,
+    "spritesBehindText": true
+  },
+  "character_ids": [
+    "al"
+  ],
+  "steps": [
+    {
+      "speaker": "",
+      "text": "十二月二十四日。ひだまりストアの入口で、里美が最後の買い物かごを重ねた。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/al_christmas_cookie_001/261207_al_01_cg01_store.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "里美",
+      "text": "お疲れさまでした～。てんちょ～、鍵お願いしますねぇ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。……里美、今日って、このあと空いてる？"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日ですか～？　家でひとり、お菓子パーティーをしようと思ってました～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お菓子パーティー？　招待状、俺には来てないぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ええと、招待客の名簿ですが……自分がひとり。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。あとは？"
+    },
+    {
+      "speaker": "里美",
+      "text": "以上です～。"
+    },
+    {
+      "speaker": "",
+      "text": "里美がひとりぶんの指を立てた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ひとりで過ごすんだったら、俺も誘ってよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お客さんのぶんまでお菓子が足りるか、心配してくれます？"
+    },
+    {
+      "speaker": "店長",
+      "text": "足りなきゃ買う。んじゃ、今から里美んち行こう。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ふふ、もう行き先が決まってる。……は～い。ご招待しま～す。"
+    },
+    {
+      "speaker": "",
+      "text": "鍵を回す店長のポケットで、かさっと紙が鳴った。"
+    },
+    {
+      "speaker": "里美",
+      "text": "何か落としました？"
+    },
+    {
+      "speaker": "店長",
+      "text": "大丈夫。ちょっと寄り道してもいい？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ご招待したばかりの幹事さんを、どちらへ～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "駅前。まだあの店、灯りついてるかな。"
+    },
+    {
+      "speaker": "",
+      "text": "角を曲がると、洋菓子屋のガラスに白い息が映った。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/al_christmas_cookie_001/261207_al_01_cg02.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "里美",
+      "text": "あ、ちっちゃいケーキ。いちごが一粒、てっぺんに。"
+    },
+    {
+      "speaker": "店長",
+      "text": "これなら、お菓子がどんなに待ってても入るだろ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい。これは……お菓子の仲間ですから～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "別腹の仲間も増える一方だな。"
+    },
+    {
+      "speaker": "",
+      "text": "店長が手のひらほどの箱を受け取る。里美が下からそっと支えた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "傾けると、いちごが滑り台です。自分が持ちます～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "頼んだ。俺はこっち、熱いほう持つよ。"
+    },
+    {
+      "speaker": "",
+      "text": "隣の総菜屋で、小さなローストチキンを二本包んでもらった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あとは乾杯の一本ですねぇ。自分、今日はスパークリング日本酒がいいです～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お、いいじゃん。俺もそれがいい。いちばん小さい瓶にしよう。"
+    },
+    {
+      "speaker": "里美",
+      "text": "は～い。お菓子の入るところ、ちゃんと空けときましょ。"
+    },
+    {
+      "speaker": "",
+      "text": "酒屋で冷えた小瓶を一本買い、二人で住宅街へ折れる。歩く速さは、ケーキの箱に合わせた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ここです～。あ、ドアを開けるあいだだけ、いちごの警備を。"
+    },
+    {
+      "speaker": "店長",
+      "text": "引き継ぎました。水平よし。"
+    },
+    {
+      "speaker": "",
+      "text": "里美の部屋に入ると、窓辺の小さなツリーだけが先に光っていた。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/al_christmas_cookie_001/261207_al_01_cg03.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "里美",
+      "text": "どうぞどうぞ。そこのテーブル、ちょっと空けますね。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……ちょっとで空くか、これ？"
+    },
+    {
+      "speaker": "",
+      "text": "袋入りのあられに、チョコがけの棒菓子。金平糖の瓶の後ろにも、まだ何かある。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分、お菓子パーティーしようと思ってましたから～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "何から食べるつもりだったの？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ポテトチップスです。開けたての一枚は、曲がり具合がいいんですよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、その一枚は幹事さんに。"
+    },
+    {
+      "speaker": "里美",
+      "text": "二枚くっついてるのを探しましょ。それならふたりとも一枚目です～。"
+    },
+    {
+      "speaker": "",
+      "text": "ぱり、と袋が開く。里美がくっついた二枚を見つけて、得意そうに割ってくれた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ほんとだ。まだ同じ形してる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "こちらが本日の前菜でございます～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "テーブルが全部前菜に見えてきた。"
+    },
+    {
+      "speaker": "",
+      "text": "チキンを温める間に、里美は小袋をかごへ移して、真ん中に丸い場所を空けた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "おっ、ぴったり。"
+    },
+    {
+      "speaker": "",
+      "text": "箱を外すと、いちごは白いクリームのてっぺんで踏みとどまっていた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "警備、ご苦労さまでした～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ありがとうございます。で、乾杯のグラスは？"
+    },
+    {
+      "speaker": "里美",
+      "text": "食器棚の上から二段目。奥にもうひとつあります。"
+    },
+    {
+      "speaker": "店長",
+      "text": "同じグラス、ふたつあるんだ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ひとつは普段使いで、ひとつはお客さん用。今日が初仕事です～。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が酒屋の袋から、よく冷えた小瓶を出した。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/al_christmas_cookie_001/261207_al_01_cg04.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～、グラスちょっと斜めに。これ、泡が元気なんですよ～。"
+    },
+    {
+      "speaker": "",
+      "text": "栓がぽんと鳴った。泡の線が二本、同じ高さまでのぼる。"
+    },
+    {
+      "speaker": "店長",
+      "text": "幹事さん、ひと言お願いします。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ええと……一枚目のポテトチップスを分けてくれたお客さまに。"
+    },
+    {
+      "speaker": "店長",
+      "text": "水平にいちごを運んでくれた幹事さんに。"
+    },
+    {
+      "speaker": "里美",
+      "text": "メリークリスマス、てんちょ～。"
+    },
+    {
+      "speaker": "",
+      "text": "薄いグラスが触れた。お米の甘い香りに続いて、細かな泡が里美の鼻先ではじけた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……ふふ。ちょっとくすぐったいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "グラスいっぱいに注ぎすぎたか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "もう一口飲めば大丈夫です～。あ、チキンも今が食べ頃。"
+    },
+    {
+      "speaker": "",
+      "text": "皮がぱりっと鳴る。店長が骨を持ち上げると、里美も同じ格好で二口目をかじった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ひとりだったら、袋を開けて、好きな順に食べて、それでおしまいの予定でした。"
+    },
+    {
+      "speaker": "店長",
+      "text": "予定、だいぶ変えちゃったな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ええ。乾杯の音まで聞けるなんて。……こんな素敵なクリスマスになるなら、変更大歓迎です～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "よかった。実はもうひとつ、テーブルに置かせてほしいものがある。"
+    },
+    {
+      "speaker": "",
+      "text": "店長が上着から小さな包みを出す。帰り際に聞こえたのと同じ、かさっという音。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あ、それ。鍵を閉めたときから持ってたんですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。ケーキの下にしなくてよかったよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分、開けても？"
+    },
+    {
+      "speaker": "",
+      "text": "薄紙の中の小箱には、金色の小さな流れ星のブローチが入っていた。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/al_christmas_cookie_001/261207_al_01_cg05.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "里美",
+      "text": "あ……小さいのに、ちゃんとしっぽがある。"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美がつけたら、星がゆっくり流れそうだなって。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ふふ、お願い事を三回言うの、間に合いますねぇ。"
+    },
+    {
+      "speaker": "",
+      "text": "里美がベストの襟元にそっと留めた。息をするたび、星が少しだけ光る。"
+    },
+    {
+      "speaker": "里美",
+      "text": "でも、てんちょ～。今日急に誘ってくれたのに、どうして自分へのプレゼントがあるんですか～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "そりゃ、最初から里美を誘おうと思ってたからだよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……最初から？"
+    },
+    {
+      "speaker": "店長",
+      "text": "ばれちゃった。閉店までに三回くらい、言いそびれた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "それなら流れ星、いらなかったですねぇ。三回とも、自分ここにいたのに。"
+    },
+    {
+      "speaker": "店長",
+      "text": "四回目で間に合ったから、よしとして。"
+    },
+    {
+      "speaker": "里美",
+      "text": "じゃあ自分も……間に合わせていいですか。"
+    },
+    {
+      "speaker": "",
+      "text": "里美は棚の引き出しから、茶色のリボンを掛けた平たい缶を取り出した。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/al_christmas_cookie_001/261207_al_01_cg06.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～に渡したくて買ったクッキー缶です。中の星は自分で焼いたんですよ～。"
+    },
+    {
+      "speaker": "里美",
+      "text": "朝、鞄に入れかけたんですけど……お店で渡す勇気が出なくて。ここに置いていったんです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ありがとう。里美も用意してくれてたんだ。嬉しいよ。"
+    },
+    {
+      "speaker": "",
+      "text": "そっと受け取ると、リボンの下に小さな紙が挟まっていた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "「割れた星は先に食べました」……味見したな？"
+    },
+    {
+      "speaker": "里美",
+      "text": "品質には責任がありますから～。"
+    },
+    {
+      "speaker": "",
+      "text": "店長がふたを開ける。丸いクッキーの輪の真ん中に、きれいな星がふたつ並んでいた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "一個、里美に。せっかくだから、いちばんいいやつを一緒に食べたい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……どうして、自分なんですか～？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ひだまりには可愛い子がいっぱいいるのに。今日、ほんとに自分を誘うつもりだったんだなぁって。"
+    },
+    {
+      "speaker": "店長",
+      "text": "店に並んでたこの小さい星を見てさ。里美がどんな顔で襟につけるかなって、そこまで想像したんだよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "だから今夜は、その顔を見に来た。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……じゃあ、ちゃんと見えました？"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。今もよく見えてる。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が星のクッキーをひとつかじる。さくっと小さな音がして、店長ももうひとつに手を伸ばした。"
+    },
+    {
+      "speaker": "",
+      "text": "しばらく、ふたりで窓辺のツリーを眺めた。先に口を開いたのは里美だった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの、てんちょ～。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分、来年もこうやって、てんちょ～と一緒に過ごしたいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。来年のイブも、ふたりで過ごそう。"
+    },
+    {
+      "speaker": "里美",
+      "text": "は～い。ふたりぶん、たしかに承りました。"
+    },
+    {
+      "speaker": "",
+      "text": "小さなツリーの灯りが、里美の襟の星に映った。里美はそのまま店長と目を合わせた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ありがとう、里美。"
+    }
+  ],
+  "production": {
+    "cg_plan": [
+      {
+        "step": 1,
+        "file": "261207_al_01_cg01.webp"
+      },
+      {
+        "step": 19,
+        "file": "261207_al_01_cg02.webp"
+      },
+      {
+        "step": 34,
+        "file": "261207_al_01_cg03.webp"
+      },
+      {
+        "step": 55,
+        "file": "261207_al_01_cg04.webp"
+      },
+      {
+        "step": 75,
+        "file": "261207_al_01_cg05.webp"
+      },
+      {
+        "step": 87,
+        "file": "261207_al_01_cg06.webp"
+      }
+    ]
+  },
+  "status": "再生QC",
+  "qc_status": "QC中"
+}

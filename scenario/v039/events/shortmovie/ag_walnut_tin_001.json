@@ -1,0 +1,315 @@
+{
+  "id": "ag_walnut_tin_001",
+  "title": "雪乃と、音のする缶",
+  "character": "氷神 雪乃",
+  "status": "draft",
+  "qc_status": "pending",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "閉店後、店長が事務所に戻ると、雪乃がお茶を二つ淹れていた。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_11_expectation.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "貴方様、まだ少しお時間あります？　お茶が冷めないうちに。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "あるよ。お、その缶、今日は何が入ってるの？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_11_expectation.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "くるみのサブレです。遅番の皆様の分と、手前の一枚は貴方様に。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_12_proud.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "今日は五人でしょう？　売り場に戻る方の分は、一枚ずつ紙に包んであります。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "雪乃が白い缶を開ける。手前の薄紙の上で、半月形のかけらが、ちん、と缶の縁に当たった。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_09_surprise.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "……あら。詰めたときは、きれいだったのに。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_09_surprise.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "丸いはずの一枚に、指を一本置けるほどの隙間ができていた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_07_worry.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "すぐ替えます！　もう一枚ありますから。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_08_agitated.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "鞄から小さな包みを取り出して、折り目を丁寧に開く。こちらも、真ん中から二つに割れていた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_16_determined.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "……まあ。こちらまで。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_09_surprise.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "薄紙を両手に広げたまま、雪乃は二枚を見比べた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_07_worry.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "どうしましょう……。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_07_worry.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺、いいよ、これで。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_07_worry.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "店長は缶の手前から半月をつまんだ。ひと口かじると、くるみがこりっと鳴った。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_01_composed.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "うん、おいしい。割れても味は変わらないよ。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_22_relieved.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "雪乃が一生懸命作ってくれたサブレだろ。見た目だけでがっかりなんてしないよ。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_10_shy.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "もう半分も自分の受け皿に取って、店長は笑った。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ふふ、ありがとう。雪乃。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_10_shy.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "……貴方様、そういうところが……。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_10_shy.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ん？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_10_shy.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "ふふ、なんでもありませんわ。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "事務所の扉が開いた。遅番を終えた五人が順に戻ってくる。雪乃は白い缶を机の端へすべらせた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "お疲れさまでした。よろしければ、おひとつどうぞ。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "「わ、くるみだ」「私の、あとでお茶と食べよう」。薄紙がかさかさ鳴る。最後の一人が、空いた缶の底をのぞいた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "同僚の声",
+      "text": "雪乃さんの分、ある？",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "雪乃",
+      "text": "ええ。ちゃんと、ここに。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_02_gentle_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "雪乃が自分の包みから半分を取ってかじる。こりっ、といい音がした。「よかった」と扉のところで手が振られた。",
+      "storySprites": [
+        {
+          "src": "images/assets/char/ag_yukino/standing/ag_yukino_expression_03_smile.webp",
+          "left": "50%"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "雪乃も小さく手を振って、俺の方を向いた。目尻がきゅっと下がって、白い歯がこぼれる。今日いちばんの笑顔だった。",
+      "bg": "https://raw.githubusercontent.com/YGC-Masa/hidamari-miniplay/ca41b3aa24ca7099c49cb4745145c5fa978e5027/assets/shortmovie/ag_walnut_tin_001/ag_walnut_tin_smile_03.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true,
+      "spriteMode": "cg-clear"
+    },
+    {
+      "speaker": "",
+      "text": "雪乃のお菓子は、みんなを幸せにする味だ。"
+    },
+    {
+      "speaker": "",
+      "text": "席で食べる俺にはお茶を。あとで食べる人には、持って帰れる薄紙を。焼く前から、雪乃は俺たちのことを考えてくれていたんだろう。"
+    },
+    {
+      "speaker": "",
+      "text": "いつもお菓子を作ってくれる、その心が、幸せの味のはじまりなのかもしれない。"
+    },
+    {
+      "speaker": "",
+      "text": "そんなことを思いながら、俺は残しておいたもう半分を口に運んだ。"
+    }
+  ]
+}
