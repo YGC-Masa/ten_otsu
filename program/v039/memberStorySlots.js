@@ -41,9 +41,10 @@
     const slots = p && p.makeSlotsForBlock ? p.makeSlotsForBlock(targetBlock) : [];
     return slots.map((slot) => {
       const story = ns.findMemberStoryForSlot(characterId, slot);
-      const unlocked = affection >= slot.unlockLevel && (!story || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story));
+      const unlockLevel = story?.memberUnlockLevel ?? slot.unlockLevel;
+      const unlocked = affection >= unlockLevel && (!story || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story));
       const cleared = story && typeof ns.isStoryCleared === "function" ? ns.isStoryCleared(story.id) : false;
-      return Object.assign({}, slot, { story, unlocked, cleared, affectionLevel: affection, block: targetBlock });
+      return Object.assign({}, slot, { story, unlockLevel, unlocked, cleared, affectionLevel: affection, block: targetBlock });
     });
   };
 

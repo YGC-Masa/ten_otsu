@@ -86,6 +86,61 @@
     story.affectionSlot = ['key1', 'key2', 'key3', 'main'][index % 4];
     story.unlock = {type: 'affection_level', character: 'af', level: levels[index]};
   });
-  window.TENOTSU_STORY_INDEX=(window.TENOTSU_STORY_INDEX||[]).concat(short,manaka);
+  const midoriTitles = [
+    "好きだ。結ばれたい",
+    "迎えに来て",
+    "笑って帰ってきて",
+    "赤いバラと小さなブーケ",
+    "エスコートコース",
+    "間接ちゅー",
+    "ショーウインドーの中の私",
+    "自分の計算を外すな",
+    "私が、そうしたいから",
+    "歩幅ひとつ",
+    "次の台詞を知っている",
+    "遠回りした王子様",
+    "ただの草壁翠でいい",
+    "遠回りしたけど迎えに来た",
+    "しおりを二枚",
+    "合理的ではない。でも必要だった",
+    "三十回目の挑戦",
+    "二人で取れた",
+    "予定外だけど、楽しかった",
+    "翠の石",
+    "聞こえたよ",
+    "好きです。翠。愛してる",
+    "角まででいい",
+    "笑って帰ってきたね",
+    "花瓶の背くらべ",
+    "お姉ちゃんの分",
+    "二脚の椅子",
+    "窓の向こうの二人",
+    "冷めないうちに",
+    "妹に貸した鏡",
+    "ファイルを届けるだけ",
+    "見えたものと事実",
+    "私を愛しているって言ったのに",
+    "何してるの？　お姉ちゃん",
+    "怖かったんだよな",
+    "助けて、店長",
+    "怖かったことまで消さなくていい",
+    "悲しみ半分、喜び二倍",
+    "翠はどうしたい？",
+    "私が選んだ人"
+];
+  const midori = midoriTitles.map((title, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    const id = 'midori_if_' + number;
+    const level = levels[index];
+    return {
+      id, title: '翠IF『今度は、私が』第' + (index + 1) + '話　' + title,
+      type: 'normal', category: 'if', character: 'ac', characters: ['ac'], characterNames: ['草壁 翠'],
+      order: 15000 + index, scenario: 'scenario/v039/events/midori_if/' + id + '.json',
+      summary: '翠一人称の連作短編・第一稿', status: '仮稿', encounter: false,
+      affectionBlock: Math.ceil(level / 10), affectionSlot: ['key1', 'key2', 'key3', 'main'][index % 4],
+      memberUnlockLevel: level, unlock: {type: 'affection_level', character: 'ac', level}
+    };
+  });
+  window.TENOTSU_STORY_INDEX=(window.TENOTSU_STORY_INDEX||[]).concat(short,manaka,midori);
   window.TENOTSU_RECOLLECTION_STORY_INDEX=(window.TENOTSU_RECOLLECTION_STORY_INDEX||[]).concat(short);
 })();
