@@ -231,3 +231,37 @@ test('same-season and simultaneous trials remain clearly labeled and return inde
   assert.equal(f.nodes['[data-calendar-stay]'][0].textContent, '現実の11月・季節：冬');
   assert.equal(f.storage.get('tenotsu_time_thymus_period_v1'), timeSaved);
 });
+
+test('annual follow periods and memorial days use JST including overlapping birthdays', () => {
+  const { cal } = fixture('2026-01-01T00:00:00Z');
+  for (const [start, end, id, firstDay] of [
+    ['12-01','12-25','christmas',24], ['12-26','12-31','year_end',31],
+    ['01-01','01-05','new_year',1], ['02-01','02-14','valentine',14], ['03-01','03-14','white_day',14]
+  ]) {
+    const from = Date.parse('2026-' + start + 'T00:00:00+09:00');
+    const until = Date.parse('2026-' + end + 'T23:59:59.999+09:00');
+    for (const at of [from - 1, from, until, until + 1]) {
+      assert.equal(cal.getSnapshot(at).events.some(e => e.id === id), at >= from && at <= until);
+    }
+    assert.match(cal.getSnapshot(Date.parse('2026-' + start.slice(0,3) + String(firstDay).padStart(2,'0') + 'T12:00:00Z')).labels[0], /メモリアルデー/);
+  }
+  assert.match(cal.getSnapshot().labels.join(), /真花/);
+});
+
+test('memorial trial overwrites only its own deadline and survives reload until exactly two hours', () => {
+  const f = fixture('2026-07-01T01:00:00Z');
+  f.cal.usePeriod('night');
+  f.cal.useSeason('spring');
+  f.cal.useMemorial('1231');
+  f.setTime('2026-07-01T02:00:00Z');
+  f.cal.useMemorial('214');
+  const s = f.cal.getSnapshot();
+  assert.equal(s.period,'night');
+  assert.equal(s.season,'spring');
+  assert.match(s.labels.join(), /藍/);
+  const restored = fixture('2026-07-01T03:59:59.999Z', f.storage);
+  assert.equal(restored.cal.getSnapshot().memorialDate,214);
+  restored.setTime('2026-07-01T04:00:00Z');
+  restored.events.pageshow();
+  assert.equal(restored.cal.getSnapshot().memorialDate,701);
+});

@@ -21,6 +21,10 @@
   function save(data){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {} return data; }
   function getSeason(id){ return (cfg().seasons || []).find((s) => s.id === id) || (cfg().seasons || [])[0] || { id:"summer", label:"夏" }; }
   function getPlace(id){ return (cfg().places || []).find((p) => p.id === id) || null; }
+  function availableToday(story, seasonId) {
+    if (story.memorial) return ns.calendar?.getSnapshot().events.some(event => event.id === story.memorial);
+    return !story.season || story.season === seasonId;
+  }
   function getUnreadEncounterStories(placeId, seasonId){
     const place = getPlace(placeId);
     if (place?.seasons?.length && !place.seasons.includes(seasonId)) return [];
@@ -28,7 +32,7 @@
       if (!story || story.type !== "normal" || !story.scenario) return false;
       if (story.encounter && story.encounter.enabled === false) return false;
       if (story.placeId !== placeId) return false;
-      if (story.season && story.season !== seasonId) return false;
+      if (!availableToday(story, seasonId)) return false;
       if (typeof ns.isStoryUnlocked === "function" && !ns.isStoryUnlocked(story)) return false;
       if (typeof ns.isStoryCleared === "function" && ns.isStoryCleared(story.id)) return false;
       return true;
@@ -37,7 +41,7 @@
   function getAllEncounterStories(placeId, seasonId){
     const place = getPlace(placeId);
     if (place?.seasons?.length && !place.seasons.includes(seasonId)) return [];
-    return allStories().filter((story) => story && story.type === "normal" && story.scenario && story.placeId === placeId && (!story.season || story.season === seasonId));
+    return allStories().filter((story) => story && story.type === "normal" && story.scenario && story.placeId === placeId && availableToday(story, seasonId));
   }
   function encounterChoices(placeId, season) {
     const unread = getUnreadEncounterStories(placeId, season);
@@ -88,6 +92,7 @@
       select.append(group);
     }
     if (ns.calendar) {
+      addChoices("ジャストミートカルパス（無料・2時間）", {options: ns.calendar.choices}, "memorial");
       addChoices("タイムタイム", panel.querySelector("[data-time-thymus-period]"), "period");
       addChoices("シーズンレーズン", panel.querySelector("[data-season-raisin-season]"), "season");
     }
@@ -95,7 +100,10 @@
     select.addEventListener("change", () => {
       const [item, value] = select.value.split(":");
       select.value = "";
-      if (item === "period") {
+      if (item === "memorial") {
+        if (value === "reset") ns.calendar.returnMemorialToReality();
+        else if (!ns.calendar.useMemorial(value).ok) ns.setText("外回り", "記念日を保存できませんでした。");
+      } else if (item === "period") {
         if (value === "reset") ns.calendar.returnTimeToReality();
         else ns.calendar.usePeriod(value);
       } else if (item === "season") {
@@ -114,7 +122,11 @@
       ns.renderTownSeasonTop({ showPlaces: true });
       panel.querySelector("[data-town-glasses]")?.focus({ preventScroll: true });
     });
-    bar.append(heading, glasses, select);
+    const status = document.createElement("small");
+    status.dataset.memorialStatus = "";
+    status.style.cssText = "min-width:0;overflow:auto;white-space:nowrap;font-size:12px";
+    bar.append(heading, status, glasses, select);
+    ns.calendar?.updateClock();
   }
   function placeCard(place, data){
     const currentSeason = data.currentSeason;

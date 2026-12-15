@@ -3,6 +3,20 @@
   "use strict";
   const ns = window.TENOTSU_V039 = window.TENOTSU_V039 || {};
   const KEY = "tenotsu_season_raisin_v1";
+  const MEMORIAL_KEY = "tenotsu_just_meat_v1";
+  const { memorials = [], birthdays = [] } = window.TENOTSU_CALENDAR_CONFIG || {};
+  const dates = new Map();
+  function addDate(date, label) {
+    if (!dates.has(date)) dates.set(date, []);
+    dates.get(date).push(label);
+  }
+  for (const event of memorials) {
+    for (const date of event.days) addDate(date, event.name);
+  }
+  for (const person of birthdays) addDate(person.date, person.name + "の誕生日");
+  const choices = Array.from(dates, ([date, names]) => ({
+    value: String(date), text: Math.floor(date / 100) + "/" + date % 100 + " " + names.join("・")
+  }));
   const PERIOD_KEY = "tenotsu_time_thymus_period_v1";
   const PERIODS = { early_morning: "早朝", morning: "朝", day: "昼", evening: "夕方", night: "夜", late_night: "深夜" };
   const TOWN_KEY = "tenotsu_town_encounter_v1";
@@ -66,7 +80,13 @@
     const month = real.month;
     const timeTrial = trial(PERIOD_KEY, "time_thymus", "period", Object.keys(PERIODS), now);
     const actualPeriod = realPeriod(real.hour);
-    return { real, month, season: active?.season || season(month), seasonTrial: active, period: timeTrial?.period || actualPeriod, realPeriod: actualPeriod, timeTrial };
+    const memorialTrial = trial(MEMORIAL_KEY, "just_meat", "date", choices.map(option => option.value), now);
+    const date = memorialTrial ? Number(memorialTrial.date) : real.month * 100 + real.day;
+    const events = memorials.filter(event => date >= event.start && date <= event.end);
+    const today = birthdays.filter(person => person.date === date);
+    const labels = events.map(event => event.name + (event.days.includes(date) ? "・メモリアルデー" : "・フォロー期間"));
+    labels.push(...today.map(person => person.name + "の誕生日"));
+    return { memorialTrial, memorialDate:date, events, labels, real, month, season: active?.season || season(month), seasonTrial: active, period: timeTrial?.period || actualPeriod, realPeriod: actualPeriod, timeTrial };
   }
   function monthConfig(month = getSnapshot().month) {
     return (window.TENOTSU_CALENDAR_CONFIG?.months || {})[String(month).padStart(2, "0")] || {};
@@ -127,11 +147,16 @@
       stay += ` ／ 試用中の季節：${seasonNames[snapshot.season]}（シーズンレーズン・無料試用2時間／残り${duration}／${deadline}に失効・現実の季節へ戻ります）`;
     }
     document.querySelectorAll("[data-calendar-stay]").forEach(node => { node.textContent = stay; });
+    document.querySelectorAll("[data-memorial-status]").forEach(node => {
+      const expiry = snapshot.memorialTrial?.expiresAt;
+      const minutes = expiry ? Math.ceil((Date.parse(expiry) - now) / 60000) : 0;
+      node.textContent = snapshot.labels.join(" ／ ") + (expiry ? "（カルパス 残り" + minutes + "分）" : "");
+    });
     document.querySelectorAll("[data-calendar-period]").forEach(node => { node.textContent = snapshot.timeTrial ? `時間帯：${PERIODS[snapshot.period]}（無料試用・2時間／${formatReal(realDate(Date.parse(snapshot.timeTrial.expiresAt)))}に失効）` : `時間帯：${PERIODS[snapshot.realPeriod]}（実時刻）`; });
   }
   function tick(render = true) {
     const snapshot = getSnapshot();
-    const signature = `${snapshot.real.year}-${snapshot.real.month}-${snapshot.real.day}:${snapshot.month}:${snapshot.season}:${!!snapshot.seasonTrial}:${!!snapshot.timeTrial}:${snapshot.period || ""}`;
+    const signature = `${snapshot.memorialDate}:${snapshot.memorialTrial?.selectedAt || ""}:${snapshot.real.year}-${snapshot.real.month}-${snapshot.real.day}:${snapshot.month}:${snapshot.season}:${!!snapshot.seasonTrial}:${!!snapshot.timeTrial}:${snapshot.period || ""}`;
     const changed = signature !== previous;
     previous = signature;
     const stored = read(TOWN_KEY);
@@ -175,7 +200,17 @@
     return { ok: true, timeTrial: record };
   }
   function returnTimeToReality() { clearTrial(PERIOD_KEY); tick(); }
-  ns.calendar = { getSnapshot, useSeason, usePeriod, returnTimeToReality, returnToReality, tick, resolveContent, freezeStoryAssets,
+  function useMemorial(date) {
+    if (!choices.some(option => option.value === date)) return {ok:false};
+    const now = Date.now();
+    const record = {version:2, itemId:"just_meat", date, selectedAt:new Date(now).toISOString(),
+      expiresAt:new Date(now + TRIAL_DURATION_MS).toISOString()};
+    try { localStorage.setItem(MEMORIAL_KEY, JSON.stringify(record)); } catch (_) { return {ok:false}; }
+    tick();
+    return {ok:true};
+  }
+  function returnMemorialToReality() { clearTrial(MEMORIAL_KEY); tick(); }
+  ns.calendar = { choices, useMemorial, returnMemorialToReality, getSnapshot, useSeason, usePeriod, returnTimeToReality, returnToReality, tick, resolveContent, freezeStoryAssets,
     officeBackground, officeOutfit, statusHtml, updateClock };
   tick(false);
   if (typeof document !== "undefined") {
