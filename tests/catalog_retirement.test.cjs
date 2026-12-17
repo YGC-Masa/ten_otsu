@@ -5,6 +5,7 @@ const vm = require('node:vm');
 const test = require('node:test');
 const root = path.resolve(__dirname, '..');
 const retired = [
+  'kogane_natsumi_marinpia', 'kogane_natsu_marinpia',
   'satomi_kubo_farewell_20260915', 'kohaku_sato_earphone_special_20260916',
   'kogane_maki_cheer_special_20260916', 'chako_kanai_cheer_special_20260916',
   'misora_nozomi_cheer_special_20260916', 'misora_sudo_camp_special_20260917',
@@ -19,7 +20,7 @@ function catalogs() {
   }
   return context.window;
 }
-test('explicit recipient-message group is absent from loaded registrations and source paths', () => {
+test('retired stories is absent from loaded registrations and source paths', () => {
   const w = catalogs();
   for (const id of retired) {
     assert(!w.TENOTSU_STORY_INDEX.some(s => s.id === id));
@@ -32,8 +33,8 @@ test('main/affection stories and unrelated recollections remain available', () =
   const w = catalogs();
   assert.equal(w.TENOTSU_STORY_INDEX.filter(s => s.type === 'key').length, 69);
   assert.equal(w.TENOTSU_STORY_INDEX.filter(s => s.type === 'main').length, 23);
-  assert.equal(w.TENOTSU_RECOLLECTION_STORY_INDEX.length,28);
-  for (const id of ['ai_spring_book_bread','hina_spring_bento','kogane_natsumi_marinpia','c10002']) {
+  assert.equal(w.TENOTSU_RECOLLECTION_STORY_INDEX.length,27);
+  for (const id of ['ai_spring_book_bread','hina_spring_bento','c10002']) {
     assert(w.TENOTSU_RECOLLECTION_STORY_INDEX.some(s => s.id === id));
   }
   assert.equal(w.TENOTSU_RECOLLECTION_STORY_INDEX.filter(s => s.category === 'test').length,19);

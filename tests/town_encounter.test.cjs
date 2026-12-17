@@ -79,17 +79,21 @@ test('spring encounters launch in order, consume ST10 and persist season/read/co
   assert.equal(f.stamina.getState().current, 80);
 });
 
-test('summer encounter and insufficient-stamina guard remain intact', async () => {
+test('summer tunnel has no retired encounter and insufficient-stamina guard remains intact', async () => {
   const f = fixture();
   await f.ns.setTownSeason('summer');
-  f.stamina.consume(95, 'test setup');
   f.ns.startTownEncounter('marinpia_aqua_tunnel');
   assert.equal(f.launches.length, 0);
+  assert.equal(f.stamina.getState().current, 100);
+  await f.ns.setTownSeason('spring');
+  f.stamina.consume(95, 'test setup');
+  f.ns.startTownEncounter(park);
+  assert.equal(f.launches.length, 0);
   assert.equal(f.stamina.getState().current, 5);
-  assert(!f.ns.isStoryRead('kogane_natsumi_marinpia'));
+  assert(!f.ns.isStoryRead(springIds[0]));
   assert(f.messages.at(-1)[1].includes('スタミナが足りません'));
   f.stamina.recoverAll();
-  f.ns.startTownEncounter('marinpia_aqua_tunnel');
-  assert.equal(f.launches[0].info.storyId, 'kogane_natsumi_marinpia');
+  f.ns.startTownEncounter(park);
+  assert.equal(f.launches[0].info.storyId, springIds[0]);
   assert.equal(f.stamina.getState().current, 90);
 });

@@ -47,36 +47,7 @@ window.TENOTSU_STORY_INDEX = [
     "rawTitle": "春の公園でのお弁当タイム",
     "locationName": "春の公園"
   },
-  {
-    "id": "kogane_natsumi_marinpia",
-    "title": "マリンピアの海中トンネル",
-    "type": "normal",
-    "category": "town_encounter",
-    "season": "summer",
-    "placeId": "marinpia_aqua_tunnel",
-    "placeName": "マリンピア・海中トンネル",
-    "characters": [
-      "ad",
-      "bc"
-    ],
-    "characterNames": [
-      "小麦沢 こがね",
-      "日向 夏海"
-    ],
-    "scenario": "scenario/v039/events/kogane_natsumi_marinpia.json",
-    "version": "v039_105",
-    "unlock": {
-      "type": "always"
-    },
-    "encounter": {
-      "enabled": true,
-      "staminaCost": 10,
-      "revealItem": "visitor_scope",
-      "seasonItem": "season_raisin"
-    },
-    "order": 105,
-    "summary": "こがねと夏海と一緒に、マリンピアの海中トンネルを見に行く夏の外回りイベント。"
-  },
+
   {
     "id": "sample_hina_kogane_new_juice_002",
     "title": "事務所にて緋奈＆こがね：新作ジュースは何の味？",
