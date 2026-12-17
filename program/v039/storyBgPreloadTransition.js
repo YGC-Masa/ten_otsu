@@ -41,10 +41,21 @@
     });
   }
 
+  // Only pinned miniplay CGs have matching same-origin previews.
+  function shortmovieFallback(src) {
+    const match = /^https:\/\/raw\.githubusercontent\.com\/YGC-Masa\/hidamari-miniplay\/[a-f0-9]{40}\/assets\/shortmovie\/((?:[\w-]+\/)+[\w-]+\.webp)$/.exec(src);
+    return match ? "images/assets/cg/fallback/" + match[1] : null;
+  }
+
   ns.prepareStoryBackgroundTransition = async function prepareStoryBackgroundTransition(src) {
     if (!src) return null;
     if (ns.__storyBgPrepared && ns.__storyBgPrepared.src === src) return ns.__storyBgPrepared;
     const prepared = await preloadAndDecode(src);
+    const fallback = shortmovieFallback(src);
+    if (!prepared.ok && fallback) {
+      const preview = await preloadAndDecode(fallback);
+      if (preview.ok) return ns.__storyBgPrepared = { ...preview, src, displaySrc: fallback };
+    }
     ns.__storyBgPrepared = prepared;
     return prepared;
   };
@@ -69,17 +80,24 @@
     if (!ns.__storyBgTransitionKeepEventCg && typeof ns.hideEventCgSurface === "function") ns.hideEventCgSurface();
     if (typeof ns.suppressStoryFadeLayer === "function") ns.suppressStoryFadeLayer();
 
+    const displaySrc = prepared.displaySrc || bgPath;
     layers.bg.hidden = false;
     layers.bg.style.setProperty("display", "block", "important");
     layers.bg.style.setProperty("visibility", "visible", "important");
     layers.bg.style.setProperty("opacity", "1", "important");
     layers.bg.style.setProperty("z-index", "100", "important");
-    layers.bg.style.setProperty("background-image", `url("${bgPath}")`, "important");
+    layers.bg.style.setProperty("background-image", `url("${displaySrc}")`, "important");
     layers.bg.style.setProperty("background-size", "cover", "important");
     layers.bg.style.setProperty("background-position", "center", "important");
     layers.bg.style.setProperty("background-repeat", "no-repeat", "important");
 
-    layers.bgImg.onerror = null;
+    const fallback = shortmovieFallback(displaySrc);
+    layers.bgImg.onerror = fallback ? function () {
+      if (this.src !== displaySrc) return;
+      this.onerror = null;
+      layers.bg.style.setProperty("background-image", `url("${fallback}")`, "important");
+      this.src = fallback;
+    } : null;
     layers.bgImg.removeAttribute("hidden");
     layers.bgImg.style.setProperty("display", "block", "important");
     layers.bgImg.style.setProperty("visibility", "visible", "important");
@@ -87,11 +105,11 @@
     layers.bgImg.style.setProperty("width", "100%", "important");
     layers.bgImg.style.setProperty("height", "100%", "important");
     layers.bgImg.style.setProperty("object-fit", "cover", "important");
-    layers.bgImg.src = bgPath;
+    layers.bgImg.src = displaySrc;
 
     ns.storyCurrentBackground = bgPath;
     if (ns.story) ns.story.lastBg = bgPath;
-    markBgLoaded(bgPath);
+    markBgLoaded(displaySrc);
     ns.__storyBgPrepared = null;
     if (typeof ns.suppressStoryFadeLayer === "function") ns.suppressStoryFadeLayer();
     return bgPath;
