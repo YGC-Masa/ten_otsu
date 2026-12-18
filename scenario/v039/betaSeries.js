@@ -62,6 +62,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_unspoken_013",
       title: "まだ言ってない、おかえり",
       scenario: "scenario/v039/events/shortmovie/beta_unspoken_013.json"
+    },
+    {
+      id: "beta_olympus_014",
+      title: "オリュンポスの記憶",
+      scenario: "scenario/v039/events/shortmovie/beta_olympus_014.json"
     }
   ]
 };
