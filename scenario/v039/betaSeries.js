@@ -47,6 +47,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_reply_010",
       title: "一秒じゃ、足りない",
       scenario: "scenario/v039/events/shortmovie/beta_reply_010.json"
+    },
+    {
+      id: "beta_sendoff_011",
+      title: "いってらっしゃいの練習",
+      scenario: "scenario/v039/events/shortmovie/beta_sendoff_011.json"
     }
   ]
 };
