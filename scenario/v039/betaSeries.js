@@ -42,6 +42,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_seconds_009",
       title: "いま、何秒あいてる？",
       scenario: "scenario/v039/events/shortmovie/beta_seconds_009.json"
+    },
+    {
+      id: "beta_reply_010",
+      title: "一秒じゃ、足りない",
+      scenario: "scenario/v039/events/shortmovie/beta_reply_010.json"
     }
   ]
 };
