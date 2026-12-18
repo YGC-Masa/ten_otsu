@@ -423,13 +423,15 @@
       const endButton = layer.querySelector('[data-story-action="end"]');
       if (nextButton) nextButton.onclick = () => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); ns.suppressStoryFadeLayer(); ns.nextStoryStep(); };
       if (endButton) endButton.onclick = () => ns.beginStoryEnd();
+      ns.installStoryControls();
       document.body.classList.add("tenotsu-story-active");
       await ns.nextStoryStep({ initial:true });
       await ns.fadeInForStoryStart();
       ns.suppressStoryFadeLayer();
     } catch (err) {
       console.error(err);
-      document.body.classList.remove("tenotsu-story-start-blackfade");
+      ns.removeReaderFade();
+      document.body.classList.remove("tenotsu-story-start-blackfade","tenotsu-story-start-hold-black");
       ns.setText("システム", "シナリオを読み込めませんでした: " + err.message);
       const layers = ns.layers || ns.ensureLayers();
       if (layers.fade) { layers.fade.style.opacity = "0"; layers.fade.style.display = "none"; layers.fade.style.pointerEvents = "none"; layers.fade.style.transition = ""; }
@@ -445,6 +447,7 @@
 
   ns.updateStoryUi = function updateStoryUi() {
     const layer = ns.layers && ns.layers.story; if (!layer) return;
+    ns.syncStoryControls();
     const progressText = ns.storyProgressText();
     const progress = layer.querySelector("[data-story-progress]");
     if (progress) progress.textContent = progressText;

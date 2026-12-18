@@ -7,8 +7,7 @@
 
   let ending = false;
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const END_FADE_OUT_MS = 500;
-  const END_BLACK_HOLD_MS = 2000;
+
 
   function getLayers(){
     try { return ns.layers || (typeof ns.ensureLayers === "function" ? ns.ensureLayers() : {}); }
@@ -180,11 +179,12 @@
         if (dbg && typeof dbg.stopAutoplay === "function") dbg.stopAutoplay();
       } catch (_) {}
       document.body.classList.add("tenotsu-story-ending-blackfade");
-      await fadeOutToBlackAlways(END_FADE_OUT_MS);
-      await delay(END_BLACK_HOLD_MS);
+      await ns.readerFade(true);
       await bootStoryReturnTarget(returnInfo);
-      await releaseBlackAlways(1600);
+      await releaseBlackAlways(0);
+      await ns.readerFade(false);
     } finally {
+      ns.removeReaderFade();
       ending = false;
       await releaseBlackAlways(0);
     }
