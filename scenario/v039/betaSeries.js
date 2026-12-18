@@ -32,6 +32,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_report_007",
       title: "報告書には書かないよ",
       scenario: "scenario/v039/events/shortmovie/beta_report_007.json"
+    },
+    {
+      id: "beta_last_step_008",
+      title: "最後の一段",
+      scenario: "scenario/v039/events/shortmovie/beta_last_step_008.json"
     }
   ]
 };
