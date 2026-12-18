@@ -7,6 +7,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_iced_chai_002",
       title: "二度目のアイスチャイ",
       scenario: "scenario/v039/events/shortmovie/beta_iced_chai_002.json"
+    },
+    {
+      id: "beta_music_box_003",
+      title: "「ベタ」と「ちゃん」のあいだ",
+      scenario: "scenario/v039/events/shortmovie/beta_music_box_003.json"
     }
   ]
 };
