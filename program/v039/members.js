@@ -116,11 +116,33 @@
     ]};
   }
 
+  function betaEncounterLink(container, series) {
+    const story = ns.getStoryById(series.encounterId);
+    const visit = document.createElement("button");
+    visit.type = "button";
+    visit.className = "menu-selected";
+    Object.assign(visit.style, {position:"sticky", top:"0", width:"100%"});
+    visit.textContent = "第1話へ｜日和坂ブックカフェ通りに移動";
+    visit.onclick = async () => {
+      if (visit.disabled || ns.story?.active) return;
+      visit.disabled = true;
+      try {
+        await ns.enterTown({noTransition:true});
+        await ns.moveTownPlace(story.placeId);
+      } finally {
+        visit.disabled = false;
+      }
+    };
+    const note = document.createElement("p");
+    note.textContent = "移動先で「またね、を二回」を最後まで読むと第2話が開きます。読了記録はブラウザごとに保存されます。";
+    container.append(visit, note);
+  }
+
   function betaChapters(series) {
     const list = document.createElement("section");
     const firstCleared = ns.isStoryCleared(series.encounterId);
     if (!firstCleared) {
-      list.textContent = "外回りの「日和坂ブックカフェ通り」で第1話を読み終えると、親愛ストーリーへ続きます。";
+      betaEncounterLink(list, series);
     } else if (!series.continuations.length) {
       list.textContent = "第1話 読了 ／ 第2話は準備中です。";
     }
@@ -130,7 +152,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.disabled = !unlocked();
-      const status = button.disabled ? "前話の読了後に解放" : ns.isStoryCleared(chapter.id) ? "読了" : "未読";
+      const status = button.disabled ? (firstCleared ? "前話の読了後に解放" : "第1話から順に解放") : ns.isStoryCleared(chapter.id) ? "読了" : "未読";
       button.textContent = `第${i + 2}話　${chapter.title}（${status}）`;
       button.onclick = () => {
         if (!unlocked() || ns.story?.active) return;
@@ -158,7 +180,7 @@
       replay.onclick = () => ns.startStory(story.scenario, {mode:"members", memberId:"beta", storyId:story.id});
       episodes.append(replay);
     } else {
-      episodes.textContent = "外回りで「日和坂ブックカフェ通り」を訪れ、第1話を読み終えると、ここからもう一度読めます。";
+      betaEncounterLink(episodes, series);
     }
     const select = () => {
       lastGuestId = ns.state.lastSelectedMemberId = "beta";
