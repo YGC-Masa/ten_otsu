@@ -99,6 +99,36 @@
     }
   }
 
+  // Guest profiles are separate from the store roster used for sales and growth.
+  let lastStoreId;
+  function betaGroup() {
+    const profile = document.createElement("section");
+    profile.innerHTML = `
+      <h3>ベータ</h3>
+      <p>日和坂データセンター ／ ナンバーズ</p>
+      <p>システム担当。カフェでアイスチャイティーを飲んでいたとき、隣の席の店長と出会う。</p>
+      <img style="display:block;width:100%;height:auto;border-radius:6px" src="images/assets/cg/shortmovie/beta_matane_001/cg01.webp" alt="カフェでくつろぐベータ">`;
+    const episodes = document.createElement("section");
+    const story = window.TENOTSU_STORY_INDEX.find(s => s.id === "shortmovie_beta_matane_001");
+    if (story && ns.isStoryCleared?.(story.id)) {
+      const replay = document.createElement("button");
+      replay.type = "button";
+      replay.textContent = story.title;
+      replay.onclick = () => ns.startStory(story.scenario, {mode:"members", memberId:"beta", storyId:story.id});
+      episodes.append(replay);
+    } else {
+      episodes.textContent = "外回りで「日和坂ブックカフェ通り」を訪れ、第1話を読み終えると、ここからもう一度読めます。";
+    }
+    const select = () => {
+      ns.state.lastSelectedMemberId = "beta";
+      ns.setText("ベータ", "ナンバーズ ／ システム担当");
+    };
+    return {id:"beta", label:"ベータ", items:[
+      {id:"profile", label:"プロフィール", node:profile, onSelect:select},
+      {id:"events", label:"イベント", node:episodes, onSelect:select}
+    ]};
+  }
+
   ns.renderMembersPanel = function renderMembersPanel(options = {}) {
     const members = ns.memberProfiles || [];
     const cards = members.map((m, index) => `
@@ -158,6 +188,7 @@
       footer.append(panel.querySelector('[data-members-action="back-office"]'));
       const groups = members.map((member, index) => {
         const selectMember = () => {
+          lastStoreId = member.id;
           ns.state.lastSelectedMemberId = member.id;
           const rerender = next => { renderMemberDetail(detail, next); renderMemberStoryArea(storyArea, next, rerender); };
           rerender(member); ns.setText(member.name, member.comment);
@@ -167,7 +198,24 @@
           {id:"stories", label:"親愛ストーリー", node:storyArea, onSelect:selectMember}
         ]};
       });
-      ns.mountMenuColumns(panel, {key:"members", title:"メンバー", headings:["人物", "項目", "詳細・作品"], initialGroup:options.selectedMemberId || ns.state.lastSelectedMemberId, groups, footer});
+      const selected = options.selectedMemberId || ns.state.lastSelectedMemberId;
+      const other = selected === "beta";
+      ns.mountMenuColumns(panel, {
+        key:"members", title:"メンバー", headings:["人物", "項目", "詳細・作品"],
+        initialGroup:selected, groups:other ? [betaGroup()] : groups, footer
+      });
+      const caption = document.createElement("select");
+      caption.className = "member-category";
+      caption.setAttribute("aria-label", "メンバーの分類");
+      caption.add(new Option("ひだまりストア", "store"));
+      caption.add(new Option("その他", "others"));
+      caption.value = other ? "others" : "store";
+      caption.onchange = () => {
+        ns.renderMembersPanel({selectedMemberId:caption.value === "others" ? "beta" : lastStoreId || members[0].id});
+        panel.querySelector(".member-category").focus({preventScroll:true});
+      };
+      panel.querySelector(".tenotsu-menu-column h2").replaceWith(caption);
+      panel.querySelector('[data-menu-group][aria-current="true"]')?.scrollIntoView({block:"nearest"});
       return;
     }
 

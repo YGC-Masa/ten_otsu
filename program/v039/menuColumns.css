@@ -105,3 +105,14 @@ body .tenotsu-menu-finder .tenotsu-town-heading select {
     min-width: 0 !important;
   }
 }
+
+body .tenotsu-members-panel.tenotsu-menu-finder .member-category {
+  width:100%; flex:none; box-sizing:border-box; padding:0 3px;
+  background:#253444; color:#ffe2a3; font-weight:700;
+  border:1px solid #687989; border-radius:5px;
+}
+@media (max-width:740px) {
+  body .tenotsu-members-panel.tenotsu-menu-finder .tenotsu-menu-columns {
+    grid-template-columns:minmax(118px,1fr) minmax(0,1fr) minmax(0,2fr);
+  }
+}
