@@ -67,6 +67,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_olympus_014",
       title: "オリュンポスの記憶",
       scenario: "scenario/v039/events/shortmovie/beta_olympus_014.json"
+    },
+    {
+      id: "beta_myself_015",
+      title: "私が私でいられる理由",
+      scenario: "scenario/v039/events/shortmovie/beta_myself_015.json"
     }
   ]
 };
