@@ -72,6 +72,12 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_myself_015",
       title: "私が私でいられる理由",
       scenario: "scenario/v039/events/shortmovie/beta_myself_015.json"
+    },
+    {
+      id: "beta_matane_016",
+      requiredAffection: 100,
+      title: "最終話「またね、を二回」",
+      scenario: "scenario/v039/events/shortmovie/beta_matane_016.json"
     }
   ]
 };

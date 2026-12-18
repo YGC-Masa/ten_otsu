@@ -147,12 +147,13 @@
       list.textContent = "第1話 読了 ／ 第2話は準備中です。";
     }
     series.continuations.forEach((chapter, i) => {
-      const unlocked = () => ns.isStoryCleared(series.encounterId) &&
+      const ready = () => ns.isStoryCleared(series.encounterId) &&
         series.continuations.slice(0, i).every(previous => ns.isStoryCleared(previous.id));
+      const unlocked = () => ready() && (!chapter.requiredAffection || ns.getAffectionLevel("beta") >= chapter.requiredAffection);
       const button = document.createElement("button");
       button.type = "button";
       button.disabled = !unlocked();
-      const status = button.disabled ? (firstCleared ? "前話の読了後に解放" : "第1話から順に解放") : ns.isStoryCleared(chapter.id) ? "読了" : "未読";
+      const status = button.disabled ? (ready() ? "親愛" + chapter.requiredAffection + "で解放" : firstCleared ? "前話の読了後に解放" : "第1話から順に解放") : ns.isStoryCleared(chapter.id) ? "読了" : "未読";
       button.textContent = `第${i + 2}話　${chapter.title}（${status}）`;
       button.onclick = () => {
         if (!unlocked() || ns.story?.active) return;
