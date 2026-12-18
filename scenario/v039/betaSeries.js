@@ -22,6 +22,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_sunday_005",
       title: "そこは数えないの！",
       scenario: "scenario/v039/events/shortmovie/beta_sunday_005.json"
+    },
+    {
+      id: "beta_seven_006",
+      title: "十一時四十六分七秒",
+      scenario: "scenario/v039/events/shortmovie/beta_seven_006.json"
     }
   ]
 };
