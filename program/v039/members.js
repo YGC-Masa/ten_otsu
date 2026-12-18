@@ -121,7 +121,7 @@
     const visit = document.createElement("button");
     visit.type = "button";
     visit.className = "menu-selected";
-    Object.assign(visit.style, {position:"sticky", top:"0", width:"100%"});
+    visit.style.width = "100%";
     visit.textContent = "第1話へ｜日和坂ブックカフェ通りに移動";
     visit.onclick = async () => {
       if (visit.disabled || ns.story?.active) return;
