@@ -12,6 +12,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_music_box_003",
       title: "「ベタ」と「ちゃん」のあいだ",
       scenario: "scenario/v039/events/shortmovie/beta_music_box_003.json"
+    },
+    {
+      id: "beta_fridge_song_004",
+      title: "冷蔵庫のうた、二番まで",
+      scenario: "scenario/v039/events/shortmovie/beta_fridge_song_004.json"
     }
   ]
 };
