@@ -52,6 +52,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_sendoff_011",
       title: "いってらっしゃいの練習",
       scenario: "scenario/v039/events/shortmovie/beta_sendoff_011.json"
+    },
+    {
+      id: "beta_homecoming_012",
+      title: "五時十分の、おかえり",
+      scenario: "scenario/v039/events/shortmovie/beta_homecoming_012.json"
     }
   ]
 };
