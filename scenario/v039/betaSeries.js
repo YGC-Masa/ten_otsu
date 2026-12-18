@@ -37,6 +37,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_last_step_008",
       title: "最後の一段",
       scenario: "scenario/v039/events/shortmovie/beta_last_step_008.json"
+    },
+    {
+      id: "beta_seconds_009",
+      title: "いま、何秒あいてる？",
+      scenario: "scenario/v039/events/shortmovie/beta_seconds_009.json"
     }
   ]
 };
