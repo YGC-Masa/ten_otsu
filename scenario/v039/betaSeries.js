@@ -17,6 +17,11 @@ window.TENOTSU_BETA_SERIES = {
       id: "beta_fridge_song_004",
       title: "冷蔵庫のうた、二番まで",
       scenario: "scenario/v039/events/shortmovie/beta_fridge_song_004.json"
+    },
+    {
+      id: "beta_sunday_005",
+      title: "そこは数えないの！",
+      scenario: "scenario/v039/events/shortmovie/beta_sunday_005.json"
     }
   ]
 };
