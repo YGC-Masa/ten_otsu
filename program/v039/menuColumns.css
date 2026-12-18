@@ -108,7 +108,9 @@ body .tenotsu-menu-finder .tenotsu-town-heading select {
 
 body .tenotsu-members-panel.tenotsu-menu-finder .member-category {
   width:100%; flex:none; box-sizing:border-box; padding:0 3px;
-  background:#253444; color:#ffe2a3; font-weight:700;
+  -webkit-appearance:none; appearance:none; padding-right:22px;
+  background:#253444 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Cpath fill='white' d='M0 0H12L6 9Z'/%3E%3C/svg%3E") no-repeat right 6px center / 11px 9px;
+  color:#ffe2a3; font-weight:700;
   border:1px solid #687989; border-radius:5px;
 }
 @media (max-width:740px) {
