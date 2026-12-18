@@ -241,10 +241,12 @@
         ]};
       });
       const selected = options.selectedMemberId || ns.state.lastSelectedMemberId;
-      const other = selected === "alpha" || selected === "beta";
+      const guests = [alphaGroup(), betaGroup()];
+      const isGuest = id => guests.some(group => group.id === id);
+      const other = isGuest(selected);
       ns.mountMenuColumns(panel, {
         key:"members", title:"メンバー", headings:["人物", "項目", "詳細・作品"],
-        initialGroup:selected, groups:other ? [alphaGroup(), betaGroup()] : groups, footer
+        initialGroup:selected, groups:[...groups, ...guests], footer
       });
       const caption = document.createElement("select");
       caption.className = "member-category";
@@ -252,9 +254,22 @@
       caption.add(new Option("ひだまりストア", "store"));
       caption.add(new Option("その他", "others"));
       caption.value = other ? "others" : "store";
+      // Keep the native picker mounted: refocusing a replacement can reopen it on touch devices.
+      const buttons = Array.from(panel.querySelectorAll("[data-menu-group]"));
+      function filterMembers(showGuests) {
+        buttons.forEach(button => {
+          button.hidden = isGuest(button.dataset.menuGroup) !== showGuests;
+        });
+      }
+      filterMembers(other);
       caption.onchange = () => {
-        ns.renderMembersPanel({selectedMemberId:caption.value === "others" ? lastGuestId : lastStoreId || members[0].id});
-        panel.querySelector(".member-category").focus({preventScroll:true});
+        const showGuests = caption.value === "others";
+        filterMembers(showGuests);
+        const id = showGuests ? lastGuestId : lastStoreId || members[0]?.id;
+        const target = buttons.find(button => !button.hidden && button.dataset.menuGroup === id)
+          || buttons.find(button => !button.hidden);
+        target?.click();
+        target?.scrollIntoView({block:"nearest"});
       };
       panel.querySelector(".tenotsu-menu-column h2").replaceWith(caption);
       panel.querySelector('[data-menu-group][aria-current="true"]')?.scrollIntoView({block:"nearest"});
