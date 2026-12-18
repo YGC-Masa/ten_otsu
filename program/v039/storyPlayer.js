@@ -577,7 +577,19 @@
     const nextIndex = ns.story.index + 1;
     if (nextIndex >= steps.length) { ns.beginStoryEnd(); return; }
     ns.story.index = nextIndex;
-    await ns.applyStoryStep(steps[ns.story.index], options);
+    const step = steps[nextIndex];
+    if (step.transition === "fadeBlack") {
+      ns.setStoryLoading(true);
+      try {
+        await ns.readerFade(true);
+        await ns.applyStoryStep(step, { ...options, initial: true });
+      } finally {
+        await ns.readerFade(false);
+        ns.setStoryLoading(false);
+      }
+    } else {
+      await ns.applyStoryStep(step, options);
+    }
     ns.updateStoryUi();
     document.body.classList.remove("tenotsu-story-final-line");
     ns.suppressStoryFadeLayer();

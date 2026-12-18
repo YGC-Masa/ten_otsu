@@ -154,7 +154,8 @@
       button.type = "button";
       button.disabled = !unlocked();
       const status = button.disabled ? (ready() ? "親愛" + chapter.requiredAffection + "で解放" : firstCleared ? "前話の読了後に解放" : "第1話から順に解放") : ns.isStoryCleared(chapter.id) ? "読了" : "未読";
-      button.textContent = `第${i + 2}話　${chapter.title}（${status}）`;
+      const label = chapter.ifEpisode ? `IF 第${chapter.ifEpisode}話` : `第${i + 2}話`;
+      button.textContent = `${label}　${chapter.title}（${status}）`;
       button.onclick = () => {
         if (!unlocked() || ns.story?.active) return;
         ns.startStory(chapter.scenario, { mode:"members", memberId:"beta", storyId:chapter.id });
