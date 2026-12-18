@@ -76,14 +76,13 @@ window.TENOTSU_BETA_SERIES = {
     {
       id: "beta_matane_016",
       requiredAffection: 100,
-      title: "最終話「またね、を二回」",
+      title: "またね、を二回",
       scenario: "scenario/v039/events/shortmovie/beta_matane_016.json"
     },
     {
       id: "beta_if_001",
-      ifEpisode: 1,
       requiredAffection: 100,
-      title: "ベタちゃんがいい",
+      title: "最終話「ベタちゃんがいい」",
       scenario: "scenario/v039/events/shortmovie/beta_if_001.json"
     }
   ]
