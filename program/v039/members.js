@@ -101,6 +101,46 @@
 
   // Guest profiles are separate from the store roster used for sales and growth.
   let lastStoreId;
+  let lastGuestId = "alpha";
+  function alphaGroup() {
+    const profile = document.createElement("section");
+    profile.innerHTML = `
+      <h3>アルファ</h3>
+      <p>日和坂データセンター ／ ナンバーズ</p>
+      <p>ナンバーズの姉妹のひとり。買い物帰りに卵を割って困っていたところを、店長に助けられる。</p>`;
+    return {id:"alpha", label:"アルファ", items:[
+      {id:"profile", label:"プロフィール", node:profile, onSelect() {
+        lastGuestId = ns.state.lastSelectedMemberId = "alpha";
+        ns.setText("アルファ", "日和坂データセンター ／ ナンバーズ");
+      }}
+    ]};
+  }
+
+  function betaChapters(series) {
+    const list = document.createElement("section");
+    const firstCleared = ns.isStoryCleared(series.encounterId);
+    if (!firstCleared) {
+      list.textContent = "外回りの「日和坂ブックカフェ通り」で第1話を読み終えると、親愛ストーリーへ続きます。";
+    } else if (!series.continuations.length) {
+      list.textContent = "第1話 読了 ／ 第2話は準備中です。";
+    }
+    series.continuations.forEach((chapter, i) => {
+      const unlocked = () => ns.isStoryCleared(series.encounterId) &&
+        series.continuations.slice(0, i).every(previous => ns.isStoryCleared(previous.id));
+      const button = document.createElement("button");
+      button.type = "button";
+      button.disabled = !unlocked();
+      const status = button.disabled ? "前話の読了後に解放" : ns.isStoryCleared(chapter.id) ? "読了" : "未読";
+      button.textContent = `第${i + 2}話　${chapter.title}（${status}）`;
+      button.onclick = () => {
+        if (!unlocked() || ns.story?.active) return;
+        ns.startStory(chapter.scenario, { mode:"members", memberId:"beta", storyId:chapter.id });
+      };
+      list.append(button);
+    });
+    return list;
+  }
+
   function betaGroup() {
     const profile = document.createElement("section");
     profile.innerHTML = `
@@ -109,7 +149,8 @@
       <p>システム担当。カフェでアイスチャイティーを飲んでいたとき、隣の席の店長と出会う。</p>
       <img style="display:block;width:100%;height:auto;border-radius:6px" src="images/assets/cg/shortmovie/beta_matane_001/cg01.webp" alt="カフェでくつろぐベータ">`;
     const episodes = document.createElement("section");
-    const story = window.TENOTSU_STORY_INDEX.find(s => s.id === "shortmovie_beta_matane_001");
+    const series = window.TENOTSU_BETA_SERIES;
+    const story = window.TENOTSU_STORY_INDEX.find(s => s.id === series.encounterId);
     if (story && ns.isStoryCleared?.(story.id)) {
       const replay = document.createElement("button");
       replay.type = "button";
@@ -120,12 +161,13 @@
       episodes.textContent = "外回りで「日和坂ブックカフェ通り」を訪れ、第1話を読み終えると、ここからもう一度読めます。";
     }
     const select = () => {
-      ns.state.lastSelectedMemberId = "beta";
+      lastGuestId = ns.state.lastSelectedMemberId = "beta";
       ns.setText("ベータ", "ナンバーズ ／ システム担当");
     };
     return {id:"beta", label:"ベータ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect:select},
-      {id:"events", label:"イベント", node:episodes, onSelect:select}
+      {id:"events", label:"第1話（外回り）", node:episodes, onSelect:select},
+      {id:"stories", label:"親愛ストーリー", node:betaChapters(series), onSelect:select}
     ]};
   }
 
@@ -199,10 +241,10 @@
         ]};
       });
       const selected = options.selectedMemberId || ns.state.lastSelectedMemberId;
-      const other = selected === "beta";
+      const other = selected === "alpha" || selected === "beta";
       ns.mountMenuColumns(panel, {
         key:"members", title:"メンバー", headings:["人物", "項目", "詳細・作品"],
-        initialGroup:selected, groups:other ? [betaGroup()] : groups, footer
+        initialGroup:selected, groups:other ? [alphaGroup(), betaGroup()] : groups, footer
       });
       const caption = document.createElement("select");
       caption.className = "member-category";
@@ -211,7 +253,7 @@
       caption.add(new Option("その他", "others"));
       caption.value = other ? "others" : "store";
       caption.onchange = () => {
-        ns.renderMembersPanel({selectedMemberId:caption.value === "others" ? "beta" : lastStoreId || members[0].id});
+        ns.renderMembersPanel({selectedMemberId:caption.value === "others" ? lastGuestId : lastStoreId || members[0].id});
         panel.querySelector(".member-category").focus({preventScroll:true});
       };
       panel.querySelector(".tenotsu-menu-column h2").replaceWith(caption);

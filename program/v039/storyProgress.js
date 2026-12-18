@@ -36,7 +36,16 @@
   ns.isStoryCleared = function isStoryCleared(storyId){ return load().clearedStories.includes(storyId); };
   ns.isStoryRead = function isStoryRead(storyId){ const d = load(); return d.readStories.includes(storyId) || d.clearedStories.includes(storyId); };
   ns.markStoryRead = function markStoryRead(storyId){ const d = load(); uniquePush(d.readStories, storyId); return save(d); };
-  ns.markStoryCleared = function markStoryCleared(storyId){ const d = load(); uniquePush(d.readStories, storyId); uniquePush(d.clearedStories, storyId); return save(d); };
+  ns.markStoryCleared = function markStoryCleared(storyId){
+    // Leaving midway must not unlock a sequel or remove episode 1 from town.
+    const series = window.TENOTSU_BETA_SERIES;
+    const current = ns.story;
+    if (series && current?.active && current.returnInfo?.storyId === storyId &&
+        (storyId === series.encounterId || series.continuations.some(ch => ch.id === storyId))) {
+      const count = current.data?.steps?.length;
+      if (!count || current.index !== count - 1) return load();
+    }
+    const d = load(); uniquePush(d.readStories, storyId); uniquePush(d.clearedStories, storyId); return save(d); };
   ns.getStoryById = getStoryById;
 
   ns.getAffectionLevel = function getAffectionLevel(characterId){
