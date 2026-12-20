@@ -108,8 +108,21 @@
       <h3>アルファ</h3>
       <p>日和坂データセンター ／ ナンバーズ</p>
       <p>ナンバーズの姉妹のひとり。買い物帰りに卵を割って困っていたところを、店長に助けられる。</p>`;
+    const episodes = document.createElement("section");
+    const play = document.createElement("button");
+    play.type = "button";
+    play.textContent = "第1話　割れた卵と、はじめまして";
+    play.onclick = () => {
+      if (ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_eggs_001.json", {mode:"members", memberId:"alpha", storyId:"alpha_eggs_001"});
+    };
+    episodes.append(play);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
+        lastGuestId = ns.state.lastSelectedMemberId = "alpha";
+        ns.setText("アルファ", "日和坂データセンター ／ ナンバーズ");
+      }},
+      {id:"stories", label:"親愛ストーリー", node:episodes, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
         ns.setText("アルファ", "日和坂データセンター ／ ナンバーズ");
       }}
