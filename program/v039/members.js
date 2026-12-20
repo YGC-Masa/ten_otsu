@@ -117,6 +117,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_eggs_001.json", {mode:"members", memberId:"alpha", storyId:"alpha_eggs_001"});
     };
     episodes.append(play);
+    const second = document.createElement("button");
+    second.type = "button";
+    const firstCleared = ns.isStoryCleared?.("alpha_eggs_001") === true;
+    second.disabled = !firstCleared;
+    second.textContent = firstCleared ? "第2話　約束の目玉焼き" : "第2話　約束の目玉焼き（第1話読了後に解放）";
+    second.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_eggs_001") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_cooking_002.json", {mode:"members", memberId:"alpha", storyId:"alpha_cooking_002"});
+    };
+    episodes.append(second);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
