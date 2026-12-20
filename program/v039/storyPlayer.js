@@ -320,38 +320,45 @@
   };
 
   ns.fadeForStoryBgChange = async function fadeForStoryBgChange(apply) {
-    // v039_117: black-out / black-in when the story background actually changes.
+    // Keep the previous, already-decoded image visible until the next one is ready.
+    // Only ordinary background changes use this; explicitly scripted black fades
+    // and story entry/exit keep their original transitions.
     const layers = ns.layers || ns.ensureLayers();
-    const fade = layers && layers.fade ? layers.fade : document.querySelector(".tenotsu-fade-layer");
-    if (!fade) { if (typeof ns.clearStoryTextBoxForTransition === "function") ns.clearStoryTextBoxForTransition(); if (typeof apply === "function") await apply(); return; }
-    if (typeof ns.clearStoryTextBoxForTransition === "function") ns.clearStoryTextBoxForTransition();
-    document.body.classList.add("tenotsu-story-bg-blackfade");
-    fade.style.removeProperty("display");
-    fade.style.removeProperty("visibility");
-    fade.style.removeProperty("opacity");
-    fade.style.removeProperty("transition");
-    fade.style.removeProperty("animation");
-    fade.style.display = "block";
-    fade.style.visibility = "visible";
-    fade.style.pointerEvents = "auto";
-    fade.style.transition = "opacity 220ms ease";
-    fade.style.opacity = "0";
-    await new Promise((resolve) => requestAnimationFrame(() => {
-      fade.style.opacity = "1";
-      setTimeout(resolve, 240);
-    }));
-    if (typeof apply === "function") await apply();
-    fade.style.transition = "opacity 260ms ease";
-    await new Promise((resolve) => requestAnimationFrame(() => {
-      fade.style.opacity = "0";
-      setTimeout(resolve, 280);
-    }));
-    fade.style.display = "none";
-    fade.style.visibility = "hidden";
-    fade.style.pointerEvents = "none";
-    fade.style.transition = "";
-    document.body.classList.remove("tenotsu-story-bg-blackfade");
-    ns.suppressStoryFadeLayer();
+    const previous = layers && layers.bgImg;
+    const container = layers && layers.bg;
+    let overlay = null;
+    if (previous && container && previous.currentSrc && previous.complete && previous.naturalWidth) {
+      overlay = document.createElement("div");
+      overlay.setAttribute("aria-hidden", "true");
+      const previousStyle = window.getComputedStyle(previous);
+      overlay.style.backgroundImage = `url("${previous.currentSrc}")`;
+      overlay.style.backgroundSize = previousStyle.objectFit === "contain" ? "contain" : "cover";
+      overlay.style.backgroundPosition = previousStyle.objectPosition || "center";
+      overlay.style.backgroundRepeat = "no-repeat";
+      overlay.style.backgroundColor = previousStyle.objectFit === "contain" ? "#000" : "transparent";
+      overlay.style.setProperty("position", "absolute", "important");
+      overlay.style.setProperty("inset", "0", "important");
+      overlay.style.setProperty("width", "100%", "important");
+      overlay.style.setProperty("height", "100%", "important");
+      overlay.style.setProperty("opacity", "1");
+      overlay.style.setProperty("visibility", "visible", "important");
+      overlay.style.setProperty("display", "block", "important");
+      overlay.style.setProperty("z-index", "101", "important");
+      overlay.style.setProperty("pointer-events", "none", "important");
+      container.appendChild(overlay);
+    }
+    try {
+      if (typeof ns.clearStoryTextBoxForTransition === "function") ns.clearStoryTextBoxForTransition();
+      if (typeof apply === "function") await apply();
+      if (overlay && typeof overlay.animate === "function" &&
+          !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        const animation = overlay.animate([{opacity: 1}, {opacity: 0}], {duration: 300, easing: "ease-in-out", fill: "forwards"});
+        await animation.finished.catch(() => {});
+      }
+    } finally {
+      if (overlay) overlay.remove();
+      ns.suppressStoryFadeLayer();
+    }
   };
 
   ns.setStoryLoading = function setStoryLoading(isLoading) {
