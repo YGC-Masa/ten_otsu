@@ -127,6 +127,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_cooking_002.json", {mode:"members", memberId:"alpha", storyId:"alpha_cooking_002"});
     };
     episodes.append(second);
+    const third = document.createElement("button");
+    third.type = "button";
+    const secondCleared = ns.isStoryCleared?.("alpha_cooking_002") === true;
+    third.disabled = !secondCleared;
+    third.textContent = secondCleared ? "第3話　おいしいの秘密" : "第3話　おいしいの秘密（第2話読了後に解放）";
+    third.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_cooking_002") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_tamagoyaki_003.json", {mode:"members", memberId:"alpha", storyId:"alpha_tamagoyaki_003"});
+    };
+    episodes.append(third);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
