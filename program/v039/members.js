@@ -137,6 +137,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_tamagoyaki_003.json", {mode:"members", memberId:"alpha", storyId:"alpha_tamagoyaki_003"});
     };
     episodes.append(third);
+    const fourth = document.createElement("button");
+    fourth.type = "button";
+    const thirdCleared = ns.isStoryCleared?.("alpha_tamagoyaki_003") === true;
+    fourth.disabled = !thirdCleared;
+    fourth.textContent = thirdCleared ? "第4話　次に会う理由" : "第4話　次に会う理由（第3話読了後に解放）";
+    fourth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_tamagoyaki_003") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_next_004.json", {mode:"members", memberId:"alpha", storyId:"alpha_next_004"});
+    };
+    episodes.append(fourth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";

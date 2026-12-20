@@ -40,7 +40,7 @@
     // Leaving midway must not unlock a sequel or remove episode 1 from town.
     const series = window.TENOTSU_BETA_SERIES;
     const current = ns.story;
-    if ((storyId === "alpha_eggs_001" || storyId === "alpha_cooking_002" || storyId === "alpha_tamagoyaki_003") && current?.active && current.returnInfo?.storyId === storyId) {
+    if ((storyId === "alpha_eggs_001" || storyId === "alpha_cooking_002" || storyId === "alpha_tamagoyaki_003" || storyId === "alpha_next_004") && current?.active && current.returnInfo?.storyId === storyId) {
       const count = current.data?.steps?.length;
       if (!count || current.index !== count - 1) return load();
     }
