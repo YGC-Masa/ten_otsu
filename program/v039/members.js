@@ -197,6 +197,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_questions_009.json", {mode:"members", memberId:"alpha", storyId:"alpha_questions_009"});
     };
     episodes.append(ninth);
+    const tenth = document.createElement("button");
+    tenth.type = "button";
+    const ninthCleared = ns.isStoryCleared?.("alpha_questions_009") === true;
+    tenth.disabled = !ninthCleared;
+    tenth.textContent = ninthCleared ? "第10話　海の見える階段" : "第10話　海の見える階段（第9話読了後に解放）";
+    tenth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_questions_009") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_seaglass_010.json", {mode:"members", memberId:"alpha", storyId:"alpha_seaglass_010"});
+    };
+    episodes.append(tenth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
