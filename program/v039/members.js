@@ -227,6 +227,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_shrine_012.json", {mode:"members", memberId:"alpha", storyId:"alpha_shrine_012"});
     };
     episodes.append(twelfth);
+    const thirteenth = document.createElement("button");
+    thirteenth.type = "button";
+    const twelfthCleared = ns.isStoryCleared?.("alpha_shrine_012") === true;
+    thirteenth.disabled = !twelfthCleared;
+    thirteenth.textContent = twelfthCleared ? "第13話　霧の向こう" : "第13話　霧の向こう（第12話読了後に解放）";
+    thirteenth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_shrine_012") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_decision_013.json", {mode:"members", memberId:"alpha", storyId:"alpha_decision_013"});
+    };
+    episodes.append(thirteenth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
