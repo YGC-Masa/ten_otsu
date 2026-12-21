@@ -49,12 +49,7 @@
     },
     {
       "speaker": "",
-      "text": "ぽつりと、手の甲に冷たいものが落ちた。",
-      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg01.webp",
-      "bgFit": "cover",
-      "bgAlign": "top",
-      "bgMode": "replace",
-      "clearStorySprites": true
+      "text": "ぽつりと、手の甲に冷たいものが落ちた。"
     },
     {
       "speaker": "店長",
@@ -82,7 +77,12 @@
     },
     {
       "speaker": "",
-      "text": "本屋の軒に滑り込み、二人でほっと息をつく。"
+      "text": "本屋の軒に滑り込み、二人でほっと息をつく。",
+      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg01_awning_v2.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",
@@ -155,35 +155,35 @@
     },
     {
       "speaker": "",
-      "text": "アルさんは傘を見つめ、それから隣に立つ俺を見た。"
+      "text": "アルさんは小さな傘を見つめ、それから隣に立つ俺を見た。"
     },
     {
       "speaker": "アルファ",
-      "text": "「あの、一本しかありませんけど」"
+      "text": "「一本しかありませんね」"
     },
     {
       "speaker": "店長",
-      "text": "「うん」"
+      "text": "「二人で入るには、ちょっと小さいかな」"
     },
     {
       "speaker": "アルファ",
-      "text": "「よかったら、一緒に入りますか？」"
+      "text": "「どちらかが濡れてしまいそうです」"
     },
     {
       "speaker": "店長",
-      "text": "「いいの？」"
+      "text": "「じゃあ、止むまでここで待とうか」"
     },
     {
       "speaker": "アルファ",
-      "text": "「もちろんです。店長さんを雨の中に置いていけません」"
+      "text": "「はい。一緒に雨宿りですね」"
     },
     {
       "speaker": "店長",
-      "text": "「助かった。ありがとう」"
+      "text": "「それも悪くない」"
     },
     {
       "speaker": "",
-      "text": "小さな傘を開くには、もう少し雨が弱まるのを待ったほうがよさそうだ。"
+      "text": "アルさんは折りたたみ傘を鞄に戻し、隣に並んだ。"
     },
     {
       "speaker": "",
@@ -320,7 +320,7 @@
     {
       "speaker": "",
       "text": "店内で手に取った本には、星空の写真と短い言葉が並んでいた。",
-      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg04.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg04_rain_v2.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -352,16 +352,16 @@
     },
     {
       "speaker": "",
-      "text": "本を戻して店の外へ出ると、雨はさっきより細くなっていた。"
+      "text": "本を戻して店の外に出ると、雨はさっきより細くなっていた。"
     },
     {
       "speaker": "店長",
-      "text": "「そろそろ行けそうだね」"
+      "text": "「もう少しで止みそうだね」"
     },
     {
       "speaker": "アルファ",
-      "text": "「はい」",
-      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg03.webp",
+      "text": "「はい。もう少しだけ、待っていきませんか？」",
+      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg03_cloud_v2.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -369,75 +369,47 @@
     },
     {
       "speaker": "",
-      "text": "アルさんが傘袋を外して透明な折りたたみ傘を開く。小さな雨粒が傘の上で跳ねた。"
+      "text": "軒先で並ぶと、アルさんが曇り空からこちらへ目を向けた。"
     },
     {
       "speaker": "アルファ",
-      "text": "「どうぞ」"
+      "text": "「さっきの本、とてもきれいでしたね」"
     },
     {
       "speaker": "店長",
-      "text": "「お邪魔します」"
+      "text": "「海の上の星空？」"
     },
     {
       "speaker": "アルファ",
-      "text": "「ふふ。傘に入るときも言うんですね」"
+      "text": "「はい。あんな景色、いつか見てみたいです」"
     },
     {
       "speaker": "店長",
-      "text": "「アルさんの傘だから」"
+      "text": "「晴れた夜に、また海へ行こうか」"
+    },
+    {
+      "speaker": "アルファ",
+      "text": "「一緒に？」"
+    },
+    {
+      "speaker": "店長",
+      "text": "「もちろん。一緒に」"
     },
     {
       "speaker": "",
-      "text": "並んで歩き出すと、傘の端がわずかに揺れた。"
+      "text": "アルさんは少し照れたように、足元へ視線を落とした。"
     },
     {
       "speaker": "アルファ",
-      "text": "「店長さん、肩が濡れていませんか？」"
+      "text": "「楽しみが、また一つ増えました」"
     },
     {
       "speaker": "店長",
-      "text": "「大丈夫。アルさんこそ」"
+      "text": "「俺も。さっきの本も、気になってる」"
     },
     {
       "speaker": "アルファ",
-      "text": "「私は大丈夫です」"
-    },
-    {
-      "speaker": "",
-      "text": "そう言いながら、アルさんは傘をこちらへ傾ける。"
-    },
-    {
-      "speaker": "店長",
-      "text": "「あ、そっちが濡れる」"
-    },
-    {
-      "speaker": "アルファ",
-      "text": "「あ」"
-    },
-    {
-      "speaker": "",
-      "text": "今度は俺が傘を戻して、また二人で笑った。"
-    },
-    {
-      "speaker": "店長",
-      "text": "「真ん中にしよう」"
-    },
-    {
-      "speaker": "アルファ",
-      "text": "「はい。……もう少しだけ、近くに来てください」"
-    },
-    {
-      "speaker": "店長",
-      "text": "「うん」"
-    },
-    {
-      "speaker": "",
-      "text": "歩幅を合わせると、傘を傾けなくても二人とも収まった。"
-    },
-    {
-      "speaker": "アルファ",
-      "text": "「さっきの本、やっぱり買えばよかったかな」"
+      "text": "「あの……やっぱり買えばよかったかな」"
     },
     {
       "speaker": "店長",
@@ -465,12 +437,40 @@
     },
     {
       "speaker": "",
-      "text": "雲の切れ間から光が差し、濡れた道に淡く映る。"
+      "text": "降り続いていた雨が、いつの間にか止んでいた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "「あ、止んだ」"
+    },
+    {
+      "speaker": "アルファ",
+      "text": "「本当ですね。傘、出番がありませんでした」"
+    },
+    {
+      "speaker": "店長",
+      "text": "「次のために取っておこう」"
+    },
+    {
+      "speaker": "アルファ",
+      "text": "「はい。でも、また雨宿りもしたいです」"
+    },
+    {
+      "speaker": "店長",
+      "text": "「本屋さんで？」"
+    },
+    {
+      "speaker": "アルファ",
+      "text": "「店長さんと一緒なら、どこでも」"
     },
     {
       "speaker": "",
-      "text": "アルさんがこちらを向き、空いている手を差し出した。",
-      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg05.webp",
+      "text": "雲の切れ間から日が差し、濡れた道に淡く映る。"
+    },
+    {
+      "speaker": "",
+      "text": "アルさんがこちらを向き、手を差し出した。",
+      "bg": "images/assets/cg/shortmovie/alpha_rain_007/cg05_after_rain_v2.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -478,7 +478,7 @@
     },
     {
       "speaker": "アルファ",
-      "text": "「行きましょう。今度は、二人で真ん中に」"
+      "text": "「行きましょう。今度は、ゆっくり」"
     },
     {
       "speaker": "",
@@ -486,11 +486,11 @@
     },
     {
       "speaker": "",
-      "text": "さっきまで急いでいた道を、今はゆっくり歩いていく。"
+      "text": "傘を差さずに、二人で雨上がりの道を歩いていく。"
     },
     {
       "speaker": "",
-      "text": "雨の音が、小さくなっていった。"
+      "text": "濡れた石畳に、二人の足音が並んだ。"
     }
   ]
 }
