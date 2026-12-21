@@ -207,6 +207,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_seaglass_010.json", {mode:"members", memberId:"alpha", storyId:"alpha_seaglass_010"});
     };
     episodes.append(tenth);
+    const eleventh = document.createElement("button");
+    eleventh.type = "button";
+    const tenthCleared = ns.isStoryCleared?.("alpha_seaglass_010") === true;
+    eleventh.disabled = !tenthCleared;
+    eleventh.textContent = tenthCleared ? "第11話　守りたかった人" : "第11話　守りたかった人（第10話読了後に解放）";
+    eleventh.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_seaglass_010") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_crossing_011.json", {mode:"members", memberId:"alpha", storyId:"alpha_crossing_011"});
+    };
+    episodes.append(eleventh);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
