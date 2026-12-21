@@ -167,6 +167,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_sisters_006.json", {mode:"members", memberId:"alpha", storyId:"alpha_sisters_006"});
     };
     episodes.append(sixth);
+    const seventh = document.createElement("button");
+    seventh.type = "button";
+    const sixthCleared = ns.isStoryCleared?.("alpha_sisters_006") === true;
+    seventh.disabled = !sixthCleared;
+    seventh.textContent = sixthCleared ? "第7話　雨の日の真ん中" : "第7話　雨の日の真ん中（第6話読了後に解放）";
+    seventh.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_sisters_006") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_rain_007.json", {mode:"members", memberId:"alpha", storyId:"alpha_rain_007"});
+    };
+    episodes.append(seventh);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
