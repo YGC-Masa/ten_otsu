@@ -247,6 +247,17 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_fog_014.json", {mode:"members", memberId:"alpha", storyId:"alpha_fog_014"});
     };
     episodes.append(fourteenth);
+    const fifteenth = document.createElement("button");
+    fifteenth.type = "button";
+    const fourteenthCleared = ns.isStoryCleared?.("alpha_fog_014") === true;
+    fifteenth.disabled = !fourteenthCleared;
+    fifteenth.textContent = fourteenthCleared ? "第15話　もう一度、あなたに" : "第15話　もう一度、あなたに（第14話読了後に解放）";
+    fifteenth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_fog_014") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_reunion_015.json", {mode:"members", memberId:"alpha", storyId:"alpha_reunion_015"});
+    };
+    episodes.append(fifteenth);
+
 
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
