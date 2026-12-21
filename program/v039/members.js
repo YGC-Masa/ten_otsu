@@ -187,6 +187,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_memory_008.json", {mode:"members", memberId:"alpha", storyId:"alpha_memory_008"});
     };
     episodes.append(eighth);
+    const ninth = document.createElement("button");
+    ninth.type = "button";
+    const eighthCleared = ns.isStoryCleared?.("alpha_memory_008") === true;
+    ninth.disabled = !eighthCleared;
+    ninth.textContent = eighthCleared ? "第9話　知りたいのに" : "第9話　知りたいのに（第8話読了後に解放）";
+    ninth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_memory_008") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_questions_009.json", {mode:"members", memberId:"alpha", storyId:"alpha_questions_009"});
+    };
+    episodes.append(ninth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
