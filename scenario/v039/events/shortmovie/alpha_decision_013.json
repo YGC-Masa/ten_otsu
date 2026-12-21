@@ -5,7 +5,7 @@
     {
       "speaker": "",
       "text": "応接室の湯のみから、細い湯気が立ち上っている。",
-      "bg": "images/assets/cg/shortmovie/alpha_decision_013/cg01.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/gamma_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -18,7 +18,7 @@
     {
       "speaker": "ガンマ",
       "text": "「お茶、冷める前にどうぞ」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/gamma.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/gamma_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -79,7 +79,7 @@
     {
       "speaker": "",
       "text": "青白い光の中で、アルファの右肩の状態が画面に映る。",
-      "bg": "images/assets/cg/shortmovie/alpha_decision_013/cg02_original.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -100,20 +100,35 @@
     },
     {
       "speaker": "ベータ",
-      "text": "「まだ安心するのは早いよ。プライベートモードの損傷もある」"
+      "text": "「まだ安心するのは早いよ。プライベートモードの損傷もある」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "デルタ",
-      "text": "「姉さん、店長さんを守るために、そこまで使ったんだね」"
+      "text": "「姉さん、店長さんを守るために、そこまで使ったんだね」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/delta_indoor.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "ベータ",
-      "text": "「普通なら、そんな配分にはならない」"
+      "text": "「普通なら、そんな配分にはならない」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
       "text": "眠るアルファの顔を見て、ベータは操作する手を止めた。",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -125,11 +140,21 @@
     },
     {
       "speaker": "デルタ",
-      "text": "「怒ってる？」"
+      "text": "「怒ってる？」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/delta_indoor.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "ベータ",
-      "text": "「怒ってるよ」"
+      "text": "「怒ってるよ」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "ベータ",
@@ -141,11 +166,21 @@
     },
     {
       "speaker": "デルタ",
-      "text": "「私も。通信が切れたらどうしようって」"
+      "text": "「私も。通信が切れたらどうしようって」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/delta_indoor.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "ベータ",
-      "text": "「もう大丈夫。私が必ず直す」"
+      "text": "「もう大丈夫。私が必ず直す」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/beta_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -163,7 +198,7 @@
     {
       "speaker": "拓海",
       "text": "「外部への露呈は抑えています。でも、店長さんは見てしまった」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -172,7 +207,7 @@
     {
       "speaker": "イプシロン",
       "text": "「通常の手順なら、記憶のリセット対象です」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -181,7 +216,7 @@
     {
       "speaker": "七海",
       "text": "「待って。店長に何かしたら、私、拓海を嫌いになるから」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -189,16 +224,26 @@
     },
     {
       "speaker": "拓海",
-      "text": "「お姉ちゃん……」"
+      "text": "「お姉ちゃん……」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "七海",
-      "text": "「アルファも大切な子よ。二人の気持ちまで勝手に奪っていいわけがない」"
+      "text": "「アルファも大切な子よ。二人の気持ちまで勝手に奪っていいわけがない」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "イプシロン",
       "text": "「私も望んでいません。ただ、システムの存在が広まれば、他の姉妹まで危険にさらされます」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -207,7 +252,7 @@
     {
       "speaker": "",
       "text": "七海は言葉を失い、膝の上で手を握りしめた。",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -219,15 +264,30 @@
     },
     {
       "speaker": "拓海",
-      "text": "「店長さんを守る方法を探してる。でも、このまま返すこともできない」"
+      "text": "「店長さんを守る方法を探してる。でも、このまま返すこともできない」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "七海",
-      "text": "「守るために、あの人から大切なものを取り上げるの？」"
+      "text": "「守るために、あの人から大切なものを取り上げるの？」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "イプシロン",
-      "text": "「何もしなければ、より強い措置が必要になる可能性があります」"
+      "text": "「何もしなければ、より強い措置が必要になる可能性があります」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -236,7 +296,7 @@
     {
       "speaker": "拓海",
       "text": "「お姉ちゃんは、店長さんのことも好きなんだね」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -245,7 +305,7 @@
     {
       "speaker": "七海",
       "text": "「なっ……い、今はその話じゃないでしょう」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -253,11 +313,21 @@
     },
     {
       "speaker": "拓海",
-      "text": "「うん。でも、アルファのことも大好き。それも本当」"
+      "text": "「うん。でも、アルファのことも大好き。それも本当」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "七海",
-      "text": "「……どちらも、傷つけたくないの」"
+      "text": "「……どちらも、傷つけたくないの」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -269,16 +339,26 @@
     },
     {
       "speaker": "拓海",
-      "text": "「フォグ？」"
+      "text": "「フォグ？」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "七海",
-      "text": "「記録は残す。ただ、お互いのことを思い出しにくくする」"
+      "text": "「記録は残す。ただ、お互いのことを思い出しにくくする」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "イプシロン",
       "text": "「完全な消去より負担は抑えられるかもしれません。ただし、保証はできません」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/epsilon_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
@@ -286,12 +366,17 @@
     },
     {
       "speaker": "拓海",
-      "text": "「二人が積み重ねてきた時間は、どうなるの」"
+      "text": "「二人が積み重ねてきた時間は、どうなるの」",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/takumi_indoor_day.webp",
+      "bgFit": "cover",
+      "bgAlign": "top",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "七海",
       "text": "「……消えない。でも、すぐには手が届かなくなる」",
-      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami.webp",
+      "bg": "images/assets/cg/shortmovie/alpha_cast_012_013/nanami_day.webp",
       "bgFit": "cover",
       "bgAlign": "top",
       "bgMode": "replace",
