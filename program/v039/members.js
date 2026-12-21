@@ -237,6 +237,17 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_decision_013.json", {mode:"members", memberId:"alpha", storyId:"alpha_decision_013"});
     };
     episodes.append(thirteenth);
+    const fourteenth = document.createElement("button");
+    fourteenth.type = "button";
+    const thirteenthCleared = ns.isStoryCleared?.("alpha_decision_013") === true;
+    fourteenth.disabled = !thirteenthCleared;
+    fourteenth.textContent = thirteenthCleared ? "第14話　霧の向こうの約束" : "第14話　霧の向こうの約束（第13話読了後に解放）";
+    fourteenth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_decision_013") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_fog_014.json", {mode:"members", memberId:"alpha", storyId:"alpha_fog_014"});
+    };
+    episodes.append(fourteenth);
+
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
