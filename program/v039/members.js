@@ -147,6 +147,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_next_004.json", {mode:"members", memberId:"alpha", storyId:"alpha_next_004"});
     };
     episodes.append(fourth);
+    const fifth = document.createElement("button");
+    fifth.type = "button";
+    const fourthCleared = ns.isStoryCleared?.("alpha_next_004") === true;
+    fifth.disabled = !fourthCleared;
+    fifth.textContent = fourthCleared ? "第5話　海まで寄り道" : "第5話　海まで寄り道（第4話読了後に解放）";
+    fifth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_next_004") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_seaside_005.json", {mode:"members", memberId:"alpha", storyId:"alpha_seaside_005"});
+    };
+    episodes.append(fifth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
