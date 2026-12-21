@@ -157,6 +157,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_seaside_005.json", {mode:"members", memberId:"alpha", storyId:"alpha_seaside_005"});
     };
     episodes.append(fifth);
+    const sixth = document.createElement("button");
+    sixth.type = "button";
+    const fifthCleared = ns.isStoryCleared?.("alpha_seaside_005") === true;
+    sixth.disabled = !fifthCleared;
+    sixth.textContent = fifthCleared ? "第6話　妹と待ち合わせ" : "第6話　妹と待ち合わせ（第5話読了後に解放）";
+    sixth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_seaside_005") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_sisters_006.json", {mode:"members", memberId:"alpha", storyId:"alpha_sisters_006"});
+    };
+    episodes.append(sixth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
