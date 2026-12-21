@@ -177,6 +177,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_rain_007.json", {mode:"members", memberId:"alpha", storyId:"alpha_rain_007"});
     };
     episodes.append(seventh);
+    const eighth = document.createElement("button");
+    eighth.type = "button";
+    const seventhCleared = ns.isStoryCleared?.("alpha_rain_007") === true;
+    eighth.disabled = !seventhCleared;
+    eighth.textContent = seventhCleared ? "第8話　思い出せないこと" : "第8話　思い出せないこと（第7話読了後に解放）";
+    eighth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_rain_007") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_memory_008.json", {mode:"members", memberId:"alpha", storyId:"alpha_memory_008"});
+    };
+    episodes.append(eighth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
