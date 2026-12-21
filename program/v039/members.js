@@ -217,6 +217,16 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_crossing_011.json", {mode:"members", memberId:"alpha", storyId:"alpha_crossing_011"});
     };
     episodes.append(eleventh);
+    const twelfth = document.createElement("button");
+    twelfth.type = "button";
+    const eleventhCleared = ns.isStoryCleared?.("alpha_crossing_011") === true;
+    twelfth.disabled = !eleventhCleared;
+    twelfth.textContent = eleventhCleared ? "第12話　帰る場所" : "第12話　帰る場所（第11話読了後に解放）";
+    twelfth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_crossing_011") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_shrine_012.json", {mode:"members", memberId:"alpha", storyId:"alpha_shrine_012"});
+    };
+    episodes.append(twelfth);
     return {id:"alpha", label:"アルファ", items:[
       {id:"profile", label:"プロフィール", node:profile, onSelect() {
         lastGuestId = ns.state.lastSelectedMemberId = "alpha";
