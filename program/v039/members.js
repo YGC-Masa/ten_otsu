@@ -257,6 +257,17 @@
       ns.startStory("scenario/v039/events/shortmovie/alpha_reunion_015.json", {mode:"members", memberId:"alpha", storyId:"alpha_reunion_015"});
     };
     episodes.append(fifteenth);
+    const sixteenth = document.createElement("button");
+    sixteenth.type = "button";
+    const fifteenthCleared = ns.isStoryCleared?.("alpha_reunion_015") === true;
+    sixteenth.disabled = !fifteenthCleared;
+    sixteenth.textContent = fifteenthCleared ? "第16話　幸せな朝" : "第16話　幸せな朝（第15話読了後に解放）";
+    sixteenth.onclick = () => {
+      if (!ns.isStoryCleared?.("alpha_reunion_015") || ns.story?.active) return;
+      ns.startStory("scenario/v039/events/shortmovie/alpha_morning_016.json", {mode:"members", memberId:"alpha", storyId:"alpha_morning_016"});
+    };
+    episodes.append(sixteenth);
+
 
 
     return {id:"alpha", label:"アルファ", items:[
