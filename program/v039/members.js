@@ -271,7 +271,7 @@
     seventeenth.type = "button";
     const sixteenthCleared = ns.isStoryCleared?.("alpha_morning_016") === true;
     seventeenth.disabled = !sixteenthCleared;
-    seventeenth.textContent = sixteenthCleared ? "第17話 IF　二人だけの夜" : "第17話 IF　二人だけの夜（第16話読了後に解放）";
+    seventeenth.textContent = sixteenthCleared ? "第17話 IF　霧が降りる前に" : "第17話 IF　霧が降りる前に（第16話読了後に解放）";
     seventeenth.onclick = () => {
       if (!ns.isStoryCleared?.("alpha_morning_016") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_if_017.json", {mode:"members", memberId:"alpha", storyId:"alpha_if_017"});
