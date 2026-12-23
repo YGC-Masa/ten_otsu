@@ -40,7 +40,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、洗濯機売場。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -59,7 +59,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         }
       ]
@@ -254,7 +254,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんが、少しだけ目を丸くする。"
+      "text": "彩愛さんが、少しだけ目を丸くする。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_09_surprise.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -286,7 +293,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんはそう言って微笑んだ。\nいつもの上品な笑みだったが、どこか少し照れたようにも見えた。"
+      "text": "彩愛さんはそう言って微笑んだ。\nいつもの上品な笑みだったが、どこか少し照れたようにも見えた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -350,7 +364,14 @@
     },
     {
       "speaker": "",
-      "text": "売場の奥から、別のお客様が洗濯機を見比べているのが見えた。\n彩愛さんはすぐに姿勢を整える。"
+      "text": "売場の奥から、別のお客様が洗濯機を見比べているのが見えた。\n彩愛さんはすぐに姿勢を整える。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -378,7 +399,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、もう一度柔らかく微笑んで売場へ向かった。"
+      "text": "彩愛さんは、もう一度柔らかく微笑んで売場へ向かった。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

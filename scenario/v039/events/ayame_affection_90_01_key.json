@@ -189,16 +189,19 @@
     {
       "speaker": "",
       "text": "窓際の席に並んで座ると、発車のベルが鳴った。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "bg": "images/assets/bg/bg_ayame_train_suburb_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true
     },
     {
       "speaker": "",
       "text": "ゆっくりと駅を離れ、見慣れた街並みが後ろへ流れていく。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -207,7 +210,7 @@
     {
       "speaker": "",
       "text": "しばらくは無言だった。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -216,7 +219,7 @@
     {
       "speaker": "",
       "text": "彩愛さんは窓の外を見つめている。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -225,7 +228,7 @@
     {
       "speaker": "店長",
       "text": "久しぶりなんですか？",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -234,7 +237,7 @@
     {
       "speaker": "彩愛",
       "text": "実家ですか？",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -243,7 +246,7 @@
     {
       "speaker": "店長",
       "text": "はい",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -252,7 +255,7 @@
     {
       "speaker": "彩愛",
       "text": "……そうですわね",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -261,7 +264,7 @@
     {
       "speaker": "",
       "text": "彩愛さんは小さく頷いた。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -270,7 +273,7 @@
     {
       "speaker": "彩愛",
       "text": "学生の頃は、長期休暇になると帰っておりました",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -279,7 +282,7 @@
     {
       "speaker": "彩愛",
       "text": "この路線も、よく乗っていたのです",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -288,7 +291,7 @@
     {
       "speaker": "店長",
       "text": "じゃあ、懐かしいですね",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -297,7 +300,7 @@
     {
       "speaker": "彩愛",
       "text": "ええ",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -306,7 +309,7 @@
     {
       "speaker": "",
       "text": "窓の外には住宅街が広がり、その先には緑が増えていく。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -315,7 +318,7 @@
     {
       "speaker": "彩愛",
       "text": "この辺りに来ると、いつも思い出しますわ",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -324,7 +327,7 @@
     {
       "speaker": "店長",
       "text": "何をですか？",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -333,7 +336,7 @@
     {
       "speaker": "彩愛",
       "text": "子供の頃、父に連れられて街へ出た帰りです",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -342,7 +345,7 @@
     {
       "speaker": "彩愛",
       "text": "眠ってしまって、気づいたら家に着いていたことが何度もありました",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -351,7 +354,7 @@
     {
       "speaker": "彩愛",
       "text": "そのたびに父が抱えて運んでくれていたそうです",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -360,7 +363,7 @@
     {
       "speaker": "",
       "text": "そう話す彩愛さんの表情は、少しだけ柔らかかった。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -369,7 +372,7 @@
     {
       "speaker": "",
       "text": "けれど、その後すぐに視線を落とす。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -378,16 +381,19 @@
     {
       "speaker": "彩愛",
       "text": "……最近は、あまり帰れておりませんでした",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "bg": "images/assets/bg/bg_ayame_train_interior_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true
     },
     {
       "speaker": "店長",
       "text": "そうだったんですね",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -396,7 +402,7 @@
     {
       "speaker": "",
       "text": "流れていく風景を見ながら、彩愛さんは静かに目を細める。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -405,7 +411,7 @@
     {
       "speaker": "彩愛",
       "text": "……わたくしは、親不孝者かもしれませんね",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -414,7 +420,7 @@
     {
       "speaker": "",
       "text": "ーーそんなことない、と言いかけたが口をつぐむ。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -423,7 +429,7 @@
     {
       "speaker": "",
       "text": "自分が彼女の事情の何を知っているというのだ。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -432,7 +438,7 @@
     {
       "speaker": "店長",
       "text": "まずは元気な姿を見せましょう。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -441,7 +447,7 @@
     {
       "speaker": "彩愛",
       "text": "・・・はい。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -450,7 +456,7 @@
     {
       "speaker": "",
       "text": "車内に目的の駅到着のアナウンスが流れる。",
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center",
@@ -463,7 +469,7 @@
       "bg": "images/assets/bg/bg_ayame93_station_exterior_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
-      "eventCg": "images/assets/cg/cg_ayame93_train_window_down.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_train_window_down_qc.webp",
       "showEventCg": true,
       "cgFit": "cover",
       "cgAlign": "center center"
@@ -492,7 +498,10 @@
     },
     {
       "speaker": "",
-      "text": "駅前に停まっていたタクシーに乗り込む。"
+      "text": "駅前に停まっていたタクシーに乗り込む。",
+      "bg": "images/assets/bg/bg_ayame_taxi_interior_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true
     },
     {
       "speaker": "彩愛",

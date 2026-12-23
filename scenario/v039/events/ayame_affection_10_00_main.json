@@ -75,7 +75,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -90,7 +90,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは穏やかに微笑んだ。"
+      "text": "彩愛さんは穏やかに微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -194,7 +201,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -534,7 +541,11 @@
     },
     {
       "speaker": "彩愛",
-      "text": "ええ。わたくしでも、です"
+      "text": "ええ。わたくしでも、です",
+      "showEventCg": true,
+      "eventCg": "images/assets/cg/cg_ayame_main_010.webp",
+      "cgFit": "cover",
+      "cgAlign": "center center"
     },
     {
       "speaker": "",
@@ -546,7 +557,8 @@
     },
     {
       "speaker": "",
-      "text": "やがてPOPがすべて外され、売場は通常の落ち着いた姿に戻っていった。"
+      "text": "やがてPOPがすべて外され、売場は通常の落ち着いた姿に戻っていった。",
+      "hideEventCg": true
     },
     {
       "speaker": "",
@@ -730,7 +742,19 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ困ったように笑った。"
+      "text": "彩愛さんは、少しだけ困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -798,7 +822,19 @@
     },
     {
       "speaker": "",
-      "text": "そう言いながら、彩愛さんはほんの少しだけ笑っていた。"
+      "text": "そう言いながら、彩愛さんはほんの少しだけ笑っていた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

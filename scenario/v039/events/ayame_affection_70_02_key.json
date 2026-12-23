@@ -40,7 +40,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、店頭入口。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_rain_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -132,7 +132,7 @@
         },
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -251,7 +251,17 @@
     },
     {
       "speaker": "",
-      "text": "雨の中へ出ることを、ためらわなかった。"
+      "text": "雨の中へ出ることを、ためらわなかった。",
+      "bg": "images/assets/bg/bg_hidamari_store_front_rain_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -383,7 +393,17 @@
     },
     {
       "speaker": "",
-      "text": "店内の休憩スペース。"
+      "text": "店内の休憩スペース。",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_rain_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -415,11 +435,40 @@
     },
     {
       "speaker": "緋奈",
-      "text": "彩愛さん、タオルです！"
+      "text": "彩愛さん、タオルです！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "温かいお茶、置いておきますね〜"
+      "text": "温かいお茶、置いておきますね〜",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -427,7 +476,14 @@
     },
     {
       "speaker": "",
-      "text": "緋奈と里美が入口側へ戻っていくと、彩愛さんはようやく自分の姿に気づいたようだった。"
+      "text": "緋奈と里美が入口側へ戻っていくと、彩愛さんはようやく自分の姿に気づいたようだった。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -451,7 +507,14 @@
     },
     {
       "speaker": "",
-      "text": "そう言って、彩愛さんは少し照れたように笑った。"
+      "text": "そう言って、彩愛さんは少し照れたように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -515,7 +578,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、ゆっくり息を吐いた。"
+      "text": "彩愛さんは、ゆっくり息を吐いた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_22_relieved.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -603,7 +673,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、驚いたように目を丸くした。"
+      "text": "彩愛さんは、驚いたように目を丸くした。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_09_surprise.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -647,11 +724,28 @@
     },
     {
       "speaker": "",
-      "text": "二人で、少しだけ笑った。"
+      "text": "二人で、少しだけ笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "閉店前。"
+      "text": "閉店前。",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_rain_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

@@ -40,7 +40,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、開店前。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -63,7 +63,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -138,7 +138,14 @@
     },
     {
       "speaker": "",
-      "text": "その瞬間、彩愛さんの手がぴたりと止まった。"
+      "text": "その瞬間、彩愛さんの手がぴたりと止まった。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_09_surprise.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -186,7 +193,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ視線を逸らした。"
+      "text": "彩愛さんは、少しだけ視線を逸らした。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -250,7 +264,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、手元のPOPを見つめた。"
+      "text": "彩愛さんは、手元のPOPを見つめた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -286,7 +307,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは表情を整え、POPをもう一度見直した。"
+      "text": "彩愛さんは表情を整え、POPをもう一度見直した。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -346,7 +374,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんも、ほんの少しだけこちらを見る。\nそれから、いつもの上品な笑みを浮かべた。"
+      "text": "彩愛さんも、ほんの少しだけこちらを見る。\nそれから、いつもの上品な笑みを浮かべた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",

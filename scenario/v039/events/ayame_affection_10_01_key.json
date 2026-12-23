@@ -41,7 +41,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、開店前。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -72,7 +72,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -207,7 +207,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少し楽しそうに微笑んだ。"
+      "text": "彩愛さんは、少し楽しそうに微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_03_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -227,7 +234,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_03_smile.webp",
           "opacity": 1
         },
         {
@@ -395,7 +402,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_03_smile.webp",
           "opacity": 1
         },
         {
@@ -484,7 +491,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは少しだけ困ったように笑った。"
+      "text": "彩愛さんは少しだけ困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -536,7 +560,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、完成した売場を見渡した。"
+      "text": "彩愛さんは、完成した売場を見渡した。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -576,7 +617,24 @@
     },
     {
       "speaker": "",
-      "text": "そのやり取りに、二人で少し笑った。"
+      "text": "そのやり取りに、二人で少し笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

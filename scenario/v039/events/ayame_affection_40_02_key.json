@@ -71,7 +71,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -86,7 +86,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、いつものように控えめに微笑む。"
+      "text": "彩愛さんは、いつものように控えめに微笑む。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -498,7 +505,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {

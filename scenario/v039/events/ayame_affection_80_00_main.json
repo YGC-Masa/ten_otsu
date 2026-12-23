@@ -55,7 +55,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -90,7 +90,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ笑った。"
+      "text": "彩愛さんは、少しだけ笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -178,7 +185,14 @@
     },
     {
       "speaker": "",
-      "text": "そう言って、彩愛さんは困ったように笑った。"
+      "text": "そう言って、彩愛さんは困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -186,7 +200,17 @@
     },
     {
       "speaker": "",
-      "text": "駅前から少し外れた、あのビールバー。"
+      "text": "駅前から少し外れた、あのビールバー。",
+      "bg": "images/assets/bg/bg_ayame_beer_bar_night.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -302,7 +326,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ嬉しそうに笑った。"
+      "text": "彩愛さんは、少しだけ嬉しそうに笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -402,7 +433,14 @@
     },
     {
       "speaker": "",
-      "text": "そう言って、彩愛さんは楽しそうに笑った。"
+      "text": "そう言って、彩愛さんは楽しそうに笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_03_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -494,7 +532,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ照れたように微笑んだ。"
+      "text": "彩愛さんは、少しだけ照れたように微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -526,7 +571,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ姿勢を正した。"
+      "text": "彩愛さんは、少しだけ姿勢を正した。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -546,7 +598,11 @@
     },
     {
       "speaker": "",
-      "text": "白い布地。\n端には、小さな紫のアヤメの刺繍。"
+      "text": "白い布地。\n端には、小さな紫のアヤメの刺繍。",
+      "showEventCg": true,
+      "eventCg": "images/assets/cg/cg_ayame_main_080.webp",
+      "cgFit": "cover",
+      "cgAlign": "center center"
     },
     {
       "speaker": "彩愛",
@@ -606,7 +662,8 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、自分が何を言ったのかに気づいたように、ぱっと顔を赤くした。"
+      "text": "彩愛さんは、自分が何を言ったのかに気づいたように、ぱっと顔を赤くした。",
+      "hideEventCg": true
     },
     {
       "speaker": "彩愛",
@@ -634,7 +691,14 @@
     },
     {
       "speaker": "彩愛",
-      "text": "……わたくしは、ずっと怖かったのだと思います"
+      "text": "……わたくしは、ずっと怖かったのだと思います",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_17_downcast_afterglow.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -782,7 +846,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ酔ったように微笑んだ。"
+      "text": "彩愛さんは、少しだけ酔ったように微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

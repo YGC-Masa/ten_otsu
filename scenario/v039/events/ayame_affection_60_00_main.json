@@ -67,7 +67,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -90,7 +90,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、看板を見上げて少しだけ微笑む。"
+      "text": "彩愛さんは、看板を見上げて少しだけ微笑む。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -118,7 +125,17 @@
     },
     {
       "speaker": "",
-      "text": "店内に入ると、控えめな音楽と、麦芽の香りがふわりと漂ってきた。"
+      "text": "店内に入ると、控えめな音楽と、麦芽の香りがふわりと漂ってきた。",
+      "bg": "images/assets/bg/bg_ayame_beer_bar_night.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -422,7 +439,11 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、グラスを両手で包むように持った。"
+      "text": "彩愛さんは、グラスを両手で包むように持った。",
+      "showEventCg": true,
+      "eventCg": "images/assets/cg/cg_ayame_main_060.webp",
+      "cgFit": "cover",
+      "cgAlign": "center center"
     },
     {
       "speaker": "",
@@ -474,7 +495,8 @@
     },
     {
       "speaker": "店長",
-      "text": "はい"
+      "text": "はい",
+      "hideEventCg": true
     },
     {
       "speaker": "彩愛",
@@ -626,7 +648,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ目を伏せた。"
+      "text": "彩愛さんは、少しだけ目を伏せた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_17_downcast_afterglow.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -650,7 +679,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ笑った。"
+      "text": "彩愛さんは、少しだけ笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -838,7 +874,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ頬を赤くした。"
+      "text": "彩愛さんは、少しだけ頬を赤くした。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -894,7 +937,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、ほんの少しだけ目を伏せる。"
+      "text": "彩愛さんは、ほんの少しだけ目を伏せる。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_17_downcast_afterglow.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -946,7 +996,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ照れたように笑った。"
+      "text": "彩愛さんは、少しだけ照れたように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -974,7 +1031,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、グラスに残ったアンバーエールを見つめる。"
+      "text": "彩愛さんは、グラスに残ったアンバーエールを見つめる。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -998,7 +1062,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは一瞬、返事に詰まった。"
+      "text": "彩愛さんは一瞬、返事に詰まった。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -1090,7 +1161,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ笑った。"
+      "text": "彩愛さんは、少しだけ笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",

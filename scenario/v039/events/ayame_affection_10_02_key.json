@@ -41,7 +41,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、洗濯機フェア当日。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -72,7 +72,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -351,7 +351,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんはそう言いながら、小さく笑った。"
+      "text": "彩愛さんはそう言いながら、小さく笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -363,7 +370,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -491,7 +498,19 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは少し照れたように、POPの位置を整えた。"
+      "text": "彩愛さんは少し照れたように、POPの位置を整えた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -547,7 +566,19 @@
     },
     {
       "speaker": "",
-      "text": "そう言いながらも、彩愛さんは少し嬉しそうだった。"
+      "text": "そう言いながらも、彩愛さんは少し嬉しそうだった。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -671,7 +702,19 @@
     },
     {
       "speaker": "",
-      "text": "そう言いながら、彩愛さんは少しだけ笑った。"
+      "text": "そう言いながら、彩愛さんは少しだけ笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

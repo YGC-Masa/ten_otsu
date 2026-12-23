@@ -40,7 +40,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、生活家電売場。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_rain_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -148,7 +148,7 @@
         },
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -347,7 +347,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、すぐに微笑みを戻した。"
+      "text": "彩愛さんは、すぐに微笑みを戻した。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -435,7 +452,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ目を伏せた。"
+      "text": "彩愛さんは、少しだけ目を伏せた。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_17_downcast_afterglow.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -459,7 +493,17 @@
     },
     {
       "speaker": "",
-      "text": "昼過ぎ。"
+      "text": "昼過ぎ。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_17_downcast_afterglow.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -471,7 +515,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは椅子に座ると、温かいお茶に手を添え、静かに息をついた。"
+      "text": "彩愛さんは椅子に座ると、温かいお茶に手を添え、静かに息をついた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_22_relieved.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -679,7 +730,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、困ったように笑った。"
+      "text": "彩愛さんは、困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -687,7 +745,17 @@
     },
     {
       "speaker": "",
-      "text": "午後の売場。"
+      "text": "午後の売場。",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_rain_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -711,7 +779,14 @@
     },
     {
       "speaker": "",
-      "text": "その姿は、いつもの彩愛さんだった。"
+      "text": "その姿は、いつもの彩愛さんだった。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -727,7 +802,19 @@
     },
     {
       "speaker": "緋奈",
-      "text": "彩愛さん！"
+      "text": "彩愛さん！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -819,7 +906,19 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、やわらかく笑った。"
+      "text": "彩愛さんは、やわらかく笑った。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",

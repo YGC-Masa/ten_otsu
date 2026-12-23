@@ -67,7 +67,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -154,7 +154,14 @@
     },
     {
       "speaker": "",
-      "text": "その瞬間、彩愛さんの手元が少しだけ跳ねた。"
+      "text": "その瞬間、彩愛さんの手元が少しだけ跳ねた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_09_surprise.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -186,7 +193,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少し拗ねたようにそう言った。"
+      "text": "彩愛さんは、少し拗ねたようにそう言った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_18_sulking.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -218,7 +232,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、わざとらしく咳払いをして、またお椀を手に取った。"
+      "text": "彩愛さんは、わざとらしく咳払いをして、またお椀を手に取った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -242,7 +263,17 @@
     },
     {
       "speaker": "",
-      "text": "閉店後。"
+      "text": "閉店後。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true,
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -262,7 +293,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、ほんの少し照れたように微笑んだ。"
+      "text": "彩愛さんは、ほんの少し照れたように微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -306,7 +344,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは封筒を受け取った瞬間、表情を変えた。"
+      "text": "彩愛さんは封筒を受け取った瞬間、表情を変えた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_07_worry.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -338,7 +383,11 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、丁寧に封を開けた。"
+      "text": "彩愛さんは、丁寧に封を開けた。",
+      "showEventCg": true,
+      "eventCg": "images/assets/cg/cg_ayame_main_090.webp",
+      "cgFit": "cover",
+      "cgAlign": "center center"
     },
     {
       "speaker": "",
@@ -354,7 +403,8 @@
     },
     {
       "speaker": "",
-      "text": "短い沈黙。"
+      "text": "短い沈黙。",
+      "hideEventCg": true
     },
     {
       "speaker": "店長",
@@ -366,7 +416,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんの顔から、すっと血の気が引いた。"
+      "text": "彩愛さんの顔から、すっと血の気が引いた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_08_agitated.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -438,7 +495,14 @@
     },
     {
       "speaker": "",
-      "text": "けれど、指先が小さく震えていた。"
+      "text": "けれど、指先が小さく震えていた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_07_worry.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -650,7 +714,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、困ったように笑った。"
+      "text": "彩愛さんは、困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",

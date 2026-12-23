@@ -45,7 +45,7 @@
       "forceBackgroundReplace": true,
       "clearStorySprites": true,
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_step1_corridor_run.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_step1_corridor_run_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center"
     },
@@ -140,10 +140,13 @@
       "speaker": "彩愛の父",
       "text": "よいではないか～！",
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_father_vr_room.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_father_vr_room_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center",
-      "clearStorySprites": true
+      "clearStorySprites": true,
+      "bg": "images/assets/bg/bg_ayame_father_room_day.webp",
+      "bgMode": "forceReplace",
+      "forceBackgroundReplace": true
     },
     {
       "speaker": "彩愛の父",
@@ -265,7 +268,7 @@
       "speaker": "彩愛の父",
       "text": "おお、彩愛……生きている間に、また会えようとは……",
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_father_bed_smile.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_father_bed_smile_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center",
       "clearStorySprites": true
@@ -338,7 +341,7 @@
       "speaker": "彩愛の父",
       "text": "嘘だよーん！ なんちゃってー！ あっはっはー！",
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_father_bed_laugh.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_father_bed_laugh_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center",
       "clearStorySprites": true
@@ -383,7 +386,7 @@
       "speaker": "彩愛の父",
       "text": "……彩愛？",
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_father_bed_shock.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_father_bed_shock_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center",
       "clearStorySprites": true
@@ -419,7 +422,7 @@
     {
       "speaker": "",
       "text": "襖の外に立ったばあやは、部屋の中を一目見て、すべてを理解したように静かに息をついた。",
-      "bg": "images/assets/bg/bg_ayame93_estate_corridor_day.webp",
+      "bg": "images/assets/bg/bg_ayame_father_room_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "hideEventCg": true,
@@ -467,7 +470,7 @@
       "speaker": "彩愛",
       "text": "紫藤流奥義――紫電一閃突き！",
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_shiden_issen_thrust.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_shiden_issen_thrust_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center",
       "clearStorySprites": true
@@ -532,7 +535,7 @@
       "speaker": "",
       "text": "しばらくして。",
       "showEventCg": true,
-      "eventCg": "images/assets/cg/cg_ayame93_father_bed_bowed.webp",
+      "eventCg": "images/assets/cg/cg_ayame93_father_bed_bowed_qc.webp",
       "cgFit": "cover",
       "cgAlign": "center center",
       "clearStorySprites": true

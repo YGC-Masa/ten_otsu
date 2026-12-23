@@ -59,7 +59,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -114,7 +114,14 @@
     },
     {
       "speaker": "",
-      "text": "振り返った彩愛さんは、すぐにいつもの微笑みを浮かべた。"
+      "text": "振り返った彩愛さんは、すぐにいつもの微笑みを浮かべた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -170,7 +177,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは困ったように笑った。\nけれど、その笑顔はいつもより少し薄い。"
+      "text": "彩愛さんは困ったように笑った。\nけれど、その笑顔はいつもより少し薄い。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -198,7 +212,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ目を伏せた。"
+      "text": "彩愛さんは、少しだけ目を伏せた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_17_downcast_afterglow.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -234,7 +255,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ表情を緩めた。"
+      "text": "彩愛さんは、少しだけ表情を緩めた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -286,7 +314,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -302,7 +330,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -475,7 +503,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは一度、柔らかく微笑んだ。"
+      "text": "彩愛さんは一度、柔らかく微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",

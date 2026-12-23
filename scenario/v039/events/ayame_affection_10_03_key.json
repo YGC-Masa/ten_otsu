@@ -68,7 +68,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -159,7 +159,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんが、柔らかく微笑んで一歩前に出る。"
+      "text": "彩愛さんが、柔らかく微笑んで一歩前に出る。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -327,7 +334,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは少し困ったように笑った。"
+      "text": "彩愛さんは少し困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -339,7 +353,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
           "opacity": 1
         },
         {
@@ -375,7 +389,19 @@
     },
     {
       "speaker": "彩愛",
-      "text": "それなら、よかったですわ"
+      "text": "それなら、よかったですわ",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "緋奈",
@@ -423,7 +449,19 @@
     },
     {
       "speaker": "彩愛",
-      "text": "家事は根性で続けるものではありませんわ"
+      "text": "家事は根性で続けるものではありませんわ",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -623,7 +661,19 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは掃除機売場を見渡し、穏やかに微笑んだ。"
+      "text": "彩愛さんは掃除機売場を見渡し、穏やかに微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",

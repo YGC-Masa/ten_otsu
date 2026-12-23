@@ -87,7 +87,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -126,7 +126,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは少しだけ穏やかに笑った。"
+      "text": "彩愛さんは少しだけ穏やかに笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -202,7 +209,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -410,7 +417,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -559,7 +566,11 @@
     },
     {
       "speaker": "彩愛",
-      "text": "……また、そうやって"
+      "text": "……また、そうやって",
+      "showEventCg": true,
+      "eventCg": "images/assets/cg/cg_ayame_main_050.webp",
+      "cgFit": "cover",
+      "cgAlign": "center center"
     },
     {
       "speaker": "店長",
@@ -571,7 +582,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは少しだけ照れたように視線を逸らした。"
+      "text": "彩愛さんは少しだけ照れたように視線を逸らした。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_10_shy.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -579,7 +607,8 @@
     },
     {
       "speaker": "店長",
-      "text": "難しいですか"
+      "text": "難しいですか",
+      "hideEventCg": true
     },
     {
       "speaker": "彩愛",
@@ -651,7 +680,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、ゆっくり首を振った。"
+      "text": "彩愛さんは、ゆっくり首を振った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -675,7 +721,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、そう言って少しだけ笑った。"
+      "text": "彩愛さんは、そう言って少しだけ笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",

@@ -72,7 +72,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         }
       ]
@@ -139,7 +139,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
           "opacity": 1
         },
         {
@@ -259,7 +259,11 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんの表情が、少しだけ変わった。"
+      "text": "彩愛さんの表情が、少しだけ変わった。",
+      "showEventCg": true,
+      "eventCg": "images/assets/cg/cg_ayame_main_020.webp",
+      "cgFit": "cover",
+      "cgAlign": "center center"
     },
     {
       "speaker": "店長",
@@ -319,11 +323,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは穏やかに微笑んだ。"
+      "text": "彩愛さんは穏やかに微笑んだ。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "けれど、その笑顔の奥に、少しだけ固さがある気がした。"
+      "text": "けれど、その笑顔の奥に、少しだけ固さがある気がした。",
+      "hideEventCg": true
     },
     {
       "speaker": "店長",
@@ -395,7 +412,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -496,7 +513,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは困ったように笑った。"
+      "text": "彩愛さんは困ったように笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -572,7 +606,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、売場を見渡した。"
+      "text": "彩愛さんは、売場を見渡した。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_01_composed.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -672,7 +723,24 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、柔らかく微笑む。"
+      "text": "彩愛さんは、柔らかく微笑む。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",

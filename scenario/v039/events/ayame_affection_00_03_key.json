@@ -40,7 +40,7 @@
     {
       "speaker": "",
       "text": "ひだまりストア、開店前。",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_night.webp",
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -71,7 +71,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         }
       ]
@@ -282,7 +282,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、少しだけ黙った。\nそして、困ったように視線を逸らす。"
+      "text": "彩愛さんは、少しだけ黙った。\nそして、困ったように視線を逸らす。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -314,7 +321,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんが小さく笑ったところで、入口付近から元気な声が聞こえた。"
+      "text": "彩愛さんが小さく笑ったところで、入口付近から元気な声が聞こえた。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "緋奈",
@@ -322,7 +336,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {
@@ -722,7 +736,19 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは少しだけ困ったように眉を下げ、それから小さく笑った。"
+      "text": "彩愛さんは少しだけ困ったように眉を下げ、それから小さく笑った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_15_troubled_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -786,7 +812,19 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんはそう言って、またいつもの上品な笑顔に戻った。"
+      "text": "彩愛さんはそう言って、またいつもの上品な笑顔に戻った。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        },
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
