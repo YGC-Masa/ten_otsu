@@ -156,19 +156,27 @@
 
   async function bootStoryReturnTarget(returnInfo){
     const ret = returnInfo || {};
-    if (ret.mode === "recordingAlbum") {
-      closeStoryStateForOfficeBoot();
-      try {
-        if (typeof ns.enterRecordingAlbum === "function") {
-          await ns.enterRecordingAlbum({ noTransition:true, tab:ret.storyMenuTab || "other" });
-        } else if (typeof ns.enterStoryMenu === "function") {
-          await ns.enterStoryMenu({ noTransition:true, tab:ret.storyMenuTab || "other" });
-        }
-      } catch (_) {}
-      hideResidualStorySurfaces();
-      return;
+    const open = {
+      recordingAlbum: ns.enterRecordingAlbum || ns.enterStoryMenu,
+      storyMenu: ns.enterStoryMenu, members: ns.enterMembers, town: ns.enterTown
+    }[ret.mode];
+    if (typeof open !== "function") return bootOfficeLikeStart();
+    closeStoryStateForOfficeBoot();
+    try {
+      await open.call(ns, {noTransition:true, tab:ret.storyMenuTab, selectedMemberId:ret.memberId});
+      if (ret.mode === "town" && ret.placeId && ns.moveTownPlace) {
+        await ns.moveTownPlace(ret.placeId, {persist:false,showArrival:true});
+      }
+      const panel = ret.mode === "members" ? ns.layers.members : ns.layers.town;
+      if (panel && ret.panelScroll != null) panel.scrollTop = ret.panelScroll;
+      panel?.querySelectorAll(".tenotsu-menu-column-scroll,.tenotsu-album-column-scroll").forEach((col,i)=>{
+        if (ret.scroll?.[i] != null) col.scrollTop = ret.scroll[i];
+      });
+    } catch (error) {
+      console.error("Failed to restore story origin",error);
+      await ns.enterOffice({noTransition:true});
     }
-    await bootOfficeLikeStart();
+    hideResidualStorySurfaces();
   }
 
   async function endStoryToOfficeBoot(){

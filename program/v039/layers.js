@@ -60,7 +60,7 @@
     layers.version = el("div", { className: "tenotsu-version-badge", text: ns.VERSION || "v039_47" }, app);
 
     ns.layers = layers;
-    if (!layers.orientation) { layers.orientation = el("div", { className: "tenotsu-orientation-notice" }, app); layers.orientation.innerHTML = "<div>このゲームは横画面でお楽しみください。<br>端末を横向きにしてください。</div>"; }
+    if (!layers.orientation) { layers.orientation = el("div", { className: "tenotsu-orientation-notice" }, app); layers.orientation.innerHTML = "<div>このゲームは横画面でお楽しみください。</div>"; }
     if (!layers.storyDebug) layers.storyDebug = el("div", { className: "tenotsu-story-debug-layer" }, app);
     return layers;
   };

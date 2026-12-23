@@ -342,7 +342,7 @@ body[data-v039-mode="storyMenu"] .tenotsu-text-layer{
 
 /* Recollection only: Finder-like category / character / story columns. */
 body[data-v039-mode="storyMenu"] .tenotsu-album-columns {
-  display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1fr) minmax(0,2fr);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,2fr);
   flex:1 1 0; min-height:0; gap:0; overflow:hidden; border:1px solid rgba(255,226,163,.3); border-radius:10px;
 }
 .tenotsu-album-column { display:flex; flex-direction:column; min-height:0; min-width:0; background:rgba(16,19,25,.9); }
@@ -382,7 +382,7 @@ body[data-v039-mode="storyMenu"] .tenotsu-album-columns .tenotsu-story-menu-card
 body[data-v039-mode="storyMenu"] .tenotsu-recording-mode-switch { flex:none; gap:5px; margin:4px 0 7px; }
 body[data-v039-mode="storyMenu"] .tenotsu-recording-mode-button { min-height:30px; font-size:11px; }
 @media(max-width:620px) {
-  body[data-v039-mode="storyMenu"] .tenotsu-album-columns { grid-template-columns:minmax(0,.65fr) minmax(0,1fr) minmax(0,1.6fr); }
+  body[data-v039-mode="storyMenu"] .tenotsu-album-columns { grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.6fr); }
   body[data-v039-mode="storyMenu"] .tenotsu-town-panel:has(.tenotsu-album-columns),
   body.tenotsu-recording-album[data-v039-mode="storyMenu"] .tenotsu-town-panel:has(.tenotsu-album-columns) { width:96vw !important; max-width:96vw !important; left:2vw !important; right:auto !important; padding:8px !important; }
   body[data-v039-mode="storyMenu"] .tenotsu-album-character { display:block; padding:7px 5px !important; }
@@ -420,6 +420,7 @@ body[data-v039-mode="storyMenu"] .tenotsu-town-panel:has(.tenotsu-album-columns)
 
 /* Arrival is a small scene overlay; location browsing retains its three columns. */
 body[data-v039-mode="town"] .tenotsu-town-panel:has([data-town-arrival]) {
+  transform:none !important;
   left:8px !important; right:auto !important; top:120px !important; bottom:auto !important;
   width:min(260px,calc(100vw - 16px)) !important; max-width:calc(100vw - 16px) !important;
   height:auto !important; min-height:0 !important; max-height:calc(100vh - 140px) !important;

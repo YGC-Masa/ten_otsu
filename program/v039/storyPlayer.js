@@ -388,6 +388,9 @@
     try {
       ns.ensureLayers();
       if (typeof ns.hideEventCgSurface === "function") ns.hideEventCgSurface({ noRestore:true });
+      const origin = returnInfo?.mode === "members" ? ns.layers.members : ns.layers.town;
+      const panelScroll = origin?.scrollTop;
+      const scroll = Array.from(origin?.querySelectorAll(".tenotsu-menu-column-scroll,.tenotsu-album-column-scroll") || [], col=>col.scrollTop);
       await ns.fadeOutForStoryStart();
       document.body.classList.add("tenotsu-story-start-blackfade");
       if (typeof ns.clearStoryTextBoxForTransition === "function") ns.clearStoryTextBoxForTransition();
@@ -411,7 +414,7 @@
       if (typeof ns.clearStoryTextBoxForTransition === "function") ns.clearStoryTextBoxForTransition();
       await ns.prepareStoryFirstBackground(data);
       ns.story.active = true; ns.story.data = data; ns.story.index = -1;
-      ns.story.returnInfo = Object.assign({}, data.return || {}, returnInfo || {});
+      ns.story.returnInfo = Object.assign({}, data.return || {}, returnInfo || {}, {scroll,panelScroll});
       ns.story.returnInfo.replayOnly = !!ns.replayAll && ["members","storyMenu"].includes(returnInfo?.mode);
       ns.story.isEnding = false; ns.story.isLoadingStep = false;
       ns.showStoryLayer(`

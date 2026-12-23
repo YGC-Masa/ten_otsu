@@ -13,15 +13,14 @@
     ns.renderStoryMenu(tab);
   }
 
+  const seasons = ["winter","winter","spring","spring","spring","summer","summer","summer","autumn","autumn","autumn","winter"];
+  const labels = {winter:"冬",spring:"春",summer:"夏",autumn:"秋"};
   const ALBUM_TABS = [
-    { id:"spring", label:"春" },
-    { id:"summer", label:"夏" },
-    { id:"autumn", label:"秋" },
-    { id:"winter", label:"冬" },
-    { id:"other", label:"その他" },
-    { id:"event", label:"イベント" },
-    { id:"expression", label:"表情確認" }
+    {id:"all", label:"すべて"},
+    ...seasons.map((season,i)=>({id:"month"+(i+1),label:(i+1)+"月・"+labels[season]})),
+    {id:"other",label:"その他"}, {id:"expression",label:"表情確認"}
   ];
+  const memorialMonths = {christmas:12,year_end:12,new_year:1,valentine:2};
 
   function esc(value){ return String(value == null ? "" : value).replace(/[&<>"]/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
   function allStories(){
@@ -64,24 +63,16 @@
     return isAffectionStory(story) || isIntroStory(story);
   }
 
-  function searchableText(story){
-    return [story.title, story.rawTitle, story.summary, story.locationName, story.placeName, story.season, story.category, (story.tags || []).join(" ")].filter(Boolean).join(" ");
-  }
-
-  function isEventStory(story){
-    const text = searchableText(story);
-    const cat = String(story.category || "");
-    return cat.includes("event") || cat.includes("encounter") || text.includes("イベント") || text.includes("外回り") || text.includes("encounter");
-  }
-
-  function seasonOfStory(story){
-    const season = String(story.season || "").toLowerCase();
-    const text = searchableText(story);
-    if (season === "spring" || season === "春" || text.includes("春")) return "spring";
-    if (season === "summer" || season === "夏" || text.includes("夏")) return "summer";
-    if (season === "autumn" || season === "fall" || season === "秋" || text.includes("秋")) return "autumn";
-    if (season === "winter" || season === "冬" || text.includes("冬")) return "winter";
-    return "other";
+  function matches(story,tab) {
+    if (tab === "all") return true;
+    if (isExpressionCheckStory(story)) return tab === "expression";
+    const month = memorialMonths[story.memorial] || Number(story.month) ||
+      (story.id === "shortmovie_kogane_may_bride_001" ? 5 : 0);
+    if (month >= 1 && month <= 12) return tab === "month"+month;
+    const raw = story.season || story.albumTab;
+    const season = ({春:"spring",夏:"summer",秋:"autumn",冬:"winter",fall:"autumn"})[raw] || raw;
+    if (!seasons.includes(season)) return tab === "other";
+    return tab === season || (tab.startsWith("month") && seasons[Number(tab.slice(5))-1] === season);
   }
 
   function isExpressionCheckStory(story){
@@ -89,27 +80,6 @@
     const id = String(story.id || "");
     const cat = String(story.category || "");
     return cat === "test" || /expression_(?:25|legacy)_test/.test(id);
-  }
-
-  function expressionGroup(story){
-    const ids = Array.isArray(story && story.characters) ? story.characters : [];
-    if (ids.some((id) => /^a[a-n]$/.test(String(id)))) return "hidamari";
-    if (ids.some((id) => /^b[a-c]$/.test(String(id)))) return "biribiri";
-    return "other";
-  }
-
-  function expressionGroupLabel(group){
-    return ({ hidamari:"ひだまりストア", biribiri:"ビリビリ電機", other:"その他" })[group] || "その他";
-  }
-
-  function tabForStory(story){
-    if (isExpressionCheckStory(story)) return "expression";
-    if (story && story.albumTab) return story.albumTab;
-    const season = seasonOfStory(story);
-    // 季節情報があるストーリーは、イベント系でも春夏秋冬へ優先分類する。
-    if (season !== "other") return season;
-    if (isEventStory(story)) return "event";
-    return "other";
   }
 
   function tabLabel(tab){
@@ -121,42 +91,46 @@
   };
 
   ns.getStoriesForTab = function getStoriesForTab(tab){
-    const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "other";
+    const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "all";
     return allStories().filter((s) => {
       if (!ns.replayAll && s.requiresClearForAlbum && !ns.recordingAlbumActive && !ns.isStoryCleared?.(s.id)) return false;
       if (isExcludedFromRecollection(s)) return false;
       if (!ns.replayAll && !s.requiresClearForAlbum && typeof ns.canShowInRecollection === "function" && !ns.canShowInRecollection(s)) return false;
-      return tabForStory(s) === activeTab;
+      return matches(s,activeTab);
     });
   };
 
-  ns.renderStoryMenu = function renderStoryMenu(tab = "other"){
-    const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "other";
-    const stories = ns.getStoriesForTab(activeTab);
+  ns.renderStoryMenu = function renderStoryMenu(tab = "all"){
+    const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "all";
+    const stories = ns.getStoriesForTab("all");
     const debugNote = ns.replayAll ? "親愛も全解放中（再生しても読了は保存されません）" : window.TENOTSU_DEBUG_ALL_STORIES ? "開発用：未読・未解放も表示中" : "読了済みのみ表示";
     const tabs = ALBUM_TABS.map((item) => `<button type="button" class="tenotsu-story-menu-tab ${item.id===activeTab?"active":""}" data-story-menu-tab="${esc(item.id)}" aria-pressed="${item.id===activeTab}">${esc(item.label)}<span aria-hidden="true">›</span></button>`).join("");
     const people = new Map();
+    // Older shorts sometimes supply just a given name.
+    const aliases = { "琥珀":"ae", "雪乃":"ag", "夏海":"bc", "ベータ":"beta" };
+    const idsByName = new Map(Object.entries(aliases));
+    allStories().forEach(story=>story.characterNames?.forEach((name,i)=>{
+      if (story.characters?.[i]) idsByName.set(name, story.characters[i]);
+    }));
     stories.forEach((story) => {
       const ids = Array.isArray(story.characters) ? story.characters : [];
       const names = Array.isArray(story.characterNames) ? story.characterNames : [];
       const count = Math.max(ids.length, names.length, 1);
       for (let index = 0; index < count; index++) {
-        const key = ids[index] ? `id:${ids[index]}` : names[index] ? `name:${names[index]}` : "unlisted";
-        if (!people.has(key)) people.set(key, { key, label:names[index] || ids[index] || "人物情報なし", stories:[], group:expressionGroup(story) });
+        const id = ids[index] || idsByName.get(names[index]);
+        const key = id ? `id:${id}` : names[index] ? `name:${names[index]}` : "unlisted";
+        if (!people.has(key)) people.set(key, { key, label:names[index] || ids[index] || "人物情報なし", stories:[] });
         const person = people.get(key);
         if (!person.stories.includes(story)) person.stories.push(story);
       }
     });
-    const selections = ns.storyMenuSelectedCharacters = ns.storyMenuSelectedCharacters || {};
-    const selected = people.get(selections[activeTab]) || people.values().next().value;
-    if (selected) selections[activeTab] = selected.key;
-    let lastGroup = "";
-    const characters = [...people.values()].map((person) => {
-      const groupTitle = activeTab === "expression" && person.group !== lastGroup
-        ? `<h3 class="tenotsu-album-group">${esc(expressionGroupLabel(person.group))}</h3>` : "";
-      lastGroup = person.group;
-      return `${groupTitle}<button type="button" class="tenotsu-album-character ${selected === person?"active":""}" data-album-character="${esc(person.key)}" aria-pressed="${selected === person}"><span>${esc(person.label)}</span><small>${person.stories.length}作品 ›</small></button>`;
-    }).join("");
+    const ordered = [...people.values()].sort((a,b)=>a.key.localeCompare(b.key,"en"));
+    const selected = people.get(ns.albumCharacter) || ordered[0];
+    ns.albumCharacter = selected?.key;
+    const characters = ordered.map(person =>
+      `<button type="button" class="tenotsu-album-character ${selected === person?"active":""}" data-album-character="${esc(person.key)}" aria-pressed="${selected === person}"><span>${esc(person.label)}</span><small>${person.stories.length}作品 ›</small></button>`
+    ).join("");
+    const works = selected?.stories.filter(story=>matches(story,activeTab)) || [];
     const renderStoryCard = (story) => {
       const unlocked = ns.replayAll || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story);
       const cleared = typeof ns.isStoryCleared === "function" ? ns.isStoryCleared(story.id) : false;
@@ -178,16 +152,16 @@
         </button>
       `;
     };
-    const body = selected ? selected.stories.map(renderStoryCard).join("")
+    const body = works.length ? works.map(renderStoryCard).join("")
       : `<div class="tenotsu-story-menu-empty">${esc(tabLabel(activeTab))}に表示できる回想ストーリーはまだありません。</div>`;
 
     const html = `
       <div class="tenotsu-story-menu-title">回想アルバム</div>
       <div class="tenotsu-story-menu-subtitle">読了済みの通常・季節・イベントストーリーを再生するアルバムです。親愛系はメンバー個別プロフィール、自己紹介は自己紹介メニューから確認します。</div>
       <div class="tenotsu-story-menu-debug">${esc(debugNote)}</div>
-      <div class="tenotsu-album-columns" aria-label="分類・登場人物・作品">
-        <section class="tenotsu-album-column"><h2>分類</h2><div class="tenotsu-story-menu-tabs tenotsu-album-column-scroll" data-tenotsu-recollection-tabs="true">${tabs}</div></section>
+      <div class="tenotsu-album-columns" aria-label="登場人物・月と季節・作品">
         <section class="tenotsu-album-column"><h2>登場人物</h2><div class="tenotsu-album-characters tenotsu-album-column-scroll">${characters || '<div class="tenotsu-album-empty">表示できる人物はいません。</div>'}</div></section>
+        <section class="tenotsu-album-column"><h2>月・季節</h2><div class="tenotsu-story-menu-tabs tenotsu-album-column-scroll" data-tenotsu-recollection-tabs="true">${tabs}</div></section>
         <section class="tenotsu-album-column"><h2>作品${selected ? ` · ${esc(selected.label)}` : ""}</h2><div class="tenotsu-story-menu-list tenotsu-album-column-scroll" data-tenotsu-recollection-list="true">${body}</div></section>
       </div>
       <div class="tenotsu-story-menu-actions" style="display:flex;gap:8px">
@@ -200,20 +174,22 @@
     if (!panel) return;
     panel.querySelectorAll("[data-story-menu-tab]").forEach((btn)=>btn.addEventListener("click",()=>{
       const categoryScroll = panel.querySelector(".tenotsu-story-menu-tabs").scrollTop;
+      const castScroll = panel.querySelector(".tenotsu-album-characters").scrollTop;
       ns.renderStoryMenu(btn.dataset.storyMenuTab || "other");
       panel.querySelector(".tenotsu-story-menu-tabs").scrollTop = categoryScroll;
+      panel.querySelector(".tenotsu-album-characters").scrollTop = castScroll;
       const current = panel.querySelector('[data-story-menu-tab="' + (btn.dataset.storyMenuTab || "other") + '"]');
       if (current) current.focus({ preventScroll:true });
     }));
     panel.querySelectorAll("[data-album-character]").forEach((btn)=>btn.addEventListener("click",()=>{
       const characterScroll = panel.querySelector(".tenotsu-album-characters").scrollTop;
       const categoryScroll = panel.querySelector(".tenotsu-story-menu-tabs").scrollTop;
-      selections[activeTab] = btn.dataset.albumCharacter;
+      ns.albumCharacter = btn.dataset.albumCharacter;
       ns.renderStoryMenu(activeTab);
       const list = panel.querySelector(".tenotsu-album-characters");
       if (list) list.scrollTop = characterScroll;
       panel.querySelector(".tenotsu-story-menu-tabs").scrollTop = categoryScroll;
-      const current = [...panel.querySelectorAll("[data-album-character]")].find((node)=>node.dataset.albumCharacter === selections[activeTab]);
+      const current = [...panel.querySelectorAll("[data-album-character]")].find((node)=>node.dataset.albumCharacter === ns.albumCharacter);
       if (current) current.focus({ preventScroll:true });
     }));
     panel.querySelectorAll("[data-story-id]").forEach((btn)=>btn.addEventListener("click",()=>{
@@ -240,7 +216,7 @@
     if (typeof ns.clearCharacters === "function") ns.clearCharacters();
     if (typeof ns.setBackgroundReady === "function") await ns.setBackgroundReady(ns.paths.officeBg); else ns.setBackground(ns.paths.officeBg);
     ns.renderOfficeMenu();
-    ns.renderStoryMenu(options.storyMenuTab || options.tab || "other");
+    ns.renderStoryMenu(options.storyMenuTab || options.tab || "all");
     ns.setText("回想アルバム", "回想アルバムを開きました。");
   };
 })();
