@@ -102,6 +102,7 @@
   // Guest profiles are separate from the store roster used for sales and growth.
   let lastStoreId;
   let lastGuestId = "alpha";
+  const canReplay = id => ns.replayAll || ns.isStoryCleared?.(id) === true;
   function alphaGroup() {
     const profile = document.createElement("section");
     profile.innerHTML = `
@@ -119,161 +120,161 @@
     episodes.append(play);
     const second = document.createElement("button");
     second.type = "button";
-    const firstCleared = ns.isStoryCleared?.("alpha_eggs_001") === true;
+    const firstCleared = canReplay("alpha_eggs_001");
     second.disabled = !firstCleared;
     second.textContent = firstCleared ? "第2話　約束の目玉焼き" : "第2話　約束の目玉焼き（第1話読了後に解放）";
     second.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_eggs_001") || ns.story?.active) return;
+      if (!canReplay("alpha_eggs_001") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_cooking_002.json", {mode:"members", memberId:"alpha", storyId:"alpha_cooking_002"});
     };
     episodes.append(second);
     const third = document.createElement("button");
     third.type = "button";
-    const secondCleared = ns.isStoryCleared?.("alpha_cooking_002") === true;
+    const secondCleared = canReplay("alpha_cooking_002");
     third.disabled = !secondCleared;
     third.textContent = secondCleared ? "第3話　おいしいの秘密" : "第3話　おいしいの秘密（第2話読了後に解放）";
     third.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_cooking_002") || ns.story?.active) return;
+      if (!canReplay("alpha_cooking_002") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_tamagoyaki_003.json", {mode:"members", memberId:"alpha", storyId:"alpha_tamagoyaki_003"});
     };
     episodes.append(third);
     const fourth = document.createElement("button");
     fourth.type = "button";
-    const thirdCleared = ns.isStoryCleared?.("alpha_tamagoyaki_003") === true;
+    const thirdCleared = canReplay("alpha_tamagoyaki_003");
     fourth.disabled = !thirdCleared;
     fourth.textContent = thirdCleared ? "第4話　次に会う理由" : "第4話　次に会う理由（第3話読了後に解放）";
     fourth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_tamagoyaki_003") || ns.story?.active) return;
+      if (!canReplay("alpha_tamagoyaki_003") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_next_004.json", {mode:"members", memberId:"alpha", storyId:"alpha_next_004"});
     };
     episodes.append(fourth);
     const fifth = document.createElement("button");
     fifth.type = "button";
-    const fourthCleared = ns.isStoryCleared?.("alpha_next_004") === true;
+    const fourthCleared = canReplay("alpha_next_004");
     fifth.disabled = !fourthCleared;
     fifth.textContent = fourthCleared ? "第5話　海まで寄り道" : "第5話　海まで寄り道（第4話読了後に解放）";
     fifth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_next_004") || ns.story?.active) return;
+      if (!canReplay("alpha_next_004") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_seaside_005.json", {mode:"members", memberId:"alpha", storyId:"alpha_seaside_005"});
     };
     episodes.append(fifth);
     const sixth = document.createElement("button");
     sixth.type = "button";
-    const fifthCleared = ns.isStoryCleared?.("alpha_seaside_005") === true;
+    const fifthCleared = canReplay("alpha_seaside_005");
     sixth.disabled = !fifthCleared;
     sixth.textContent = fifthCleared ? "第6話　妹と待ち合わせ" : "第6話　妹と待ち合わせ（第5話読了後に解放）";
     sixth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_seaside_005") || ns.story?.active) return;
+      if (!canReplay("alpha_seaside_005") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_sisters_006.json", {mode:"members", memberId:"alpha", storyId:"alpha_sisters_006"});
     };
     episodes.append(sixth);
     const seventh = document.createElement("button");
     seventh.type = "button";
-    const sixthCleared = ns.isStoryCleared?.("alpha_sisters_006") === true;
+    const sixthCleared = canReplay("alpha_sisters_006");
     seventh.disabled = !sixthCleared;
     seventh.textContent = sixthCleared ? "第7話　雨の日の真ん中" : "第7話　雨の日の真ん中（第6話読了後に解放）";
     seventh.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_sisters_006") || ns.story?.active) return;
+      if (!canReplay("alpha_sisters_006") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_rain_007.json", {mode:"members", memberId:"alpha", storyId:"alpha_rain_007"});
     };
     episodes.append(seventh);
     const eighth = document.createElement("button");
     eighth.type = "button";
-    const seventhCleared = ns.isStoryCleared?.("alpha_rain_007") === true;
+    const seventhCleared = canReplay("alpha_rain_007");
     eighth.disabled = !seventhCleared;
     eighth.textContent = seventhCleared ? "第8話　思い出せないこと" : "第8話　思い出せないこと（第7話読了後に解放）";
     eighth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_rain_007") || ns.story?.active) return;
+      if (!canReplay("alpha_rain_007") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_memory_008.json", {mode:"members", memberId:"alpha", storyId:"alpha_memory_008"});
     };
     episodes.append(eighth);
     const ninth = document.createElement("button");
     ninth.type = "button";
-    const eighthCleared = ns.isStoryCleared?.("alpha_memory_008") === true;
+    const eighthCleared = canReplay("alpha_memory_008");
     ninth.disabled = !eighthCleared;
     ninth.textContent = eighthCleared ? "第9話　知りたいのに" : "第9話　知りたいのに（第8話読了後に解放）";
     ninth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_memory_008") || ns.story?.active) return;
+      if (!canReplay("alpha_memory_008") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_questions_009.json", {mode:"members", memberId:"alpha", storyId:"alpha_questions_009"});
     };
     episodes.append(ninth);
     const tenth = document.createElement("button");
     tenth.type = "button";
-    const ninthCleared = ns.isStoryCleared?.("alpha_questions_009") === true;
+    const ninthCleared = canReplay("alpha_questions_009");
     tenth.disabled = !ninthCleared;
     tenth.textContent = ninthCleared ? "第10話　海の見える階段" : "第10話　海の見える階段（第9話読了後に解放）";
     tenth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_questions_009") || ns.story?.active) return;
+      if (!canReplay("alpha_questions_009") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_seaglass_010.json", {mode:"members", memberId:"alpha", storyId:"alpha_seaglass_010"});
     };
     episodes.append(tenth);
     const eleventh = document.createElement("button");
     eleventh.type = "button";
-    const tenthCleared = ns.isStoryCleared?.("alpha_seaglass_010") === true;
+    const tenthCleared = canReplay("alpha_seaglass_010");
     eleventh.disabled = !tenthCleared;
     eleventh.textContent = tenthCleared ? "第11話　守りたかった人" : "第11話　守りたかった人（第10話読了後に解放）";
     eleventh.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_seaglass_010") || ns.story?.active) return;
+      if (!canReplay("alpha_seaglass_010") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_crossing_011.json", {mode:"members", memberId:"alpha", storyId:"alpha_crossing_011"});
     };
     episodes.append(eleventh);
     const twelfth = document.createElement("button");
     twelfth.type = "button";
-    const eleventhCleared = ns.isStoryCleared?.("alpha_crossing_011") === true;
+    const eleventhCleared = canReplay("alpha_crossing_011");
     twelfth.disabled = !eleventhCleared;
     twelfth.textContent = eleventhCleared ? "第12話　帰る場所" : "第12話　帰る場所（第11話読了後に解放）";
     twelfth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_crossing_011") || ns.story?.active) return;
+      if (!canReplay("alpha_crossing_011") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_shrine_012.json", {mode:"members", memberId:"alpha", storyId:"alpha_shrine_012"});
     };
     episodes.append(twelfth);
     const thirteenth = document.createElement("button");
     thirteenth.type = "button";
-    const twelfthCleared = ns.isStoryCleared?.("alpha_shrine_012") === true;
+    const twelfthCleared = canReplay("alpha_shrine_012");
     thirteenth.disabled = !twelfthCleared;
     thirteenth.textContent = twelfthCleared ? "第13話　霧の向こう" : "第13話　霧の向こう（第12話読了後に解放）";
     thirteenth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_shrine_012") || ns.story?.active) return;
+      if (!canReplay("alpha_shrine_012") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_decision_013.json", {mode:"members", memberId:"alpha", storyId:"alpha_decision_013"});
     };
     episodes.append(thirteenth);
     const fourteenth = document.createElement("button");
     fourteenth.type = "button";
-    const thirteenthCleared = ns.isStoryCleared?.("alpha_decision_013") === true;
+    const thirteenthCleared = canReplay("alpha_decision_013");
     fourteenth.disabled = !thirteenthCleared;
     fourteenth.textContent = thirteenthCleared ? "第14話　霧の向こうの約束" : "第14話　霧の向こうの約束（第13話読了後に解放）";
     fourteenth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_decision_013") || ns.story?.active) return;
+      if (!canReplay("alpha_decision_013") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_fog_014.json", {mode:"members", memberId:"alpha", storyId:"alpha_fog_014"});
     };
     episodes.append(fourteenth);
     const fifteenth = document.createElement("button");
     fifteenth.type = "button";
-    const fourteenthCleared = ns.isStoryCleared?.("alpha_fog_014") === true;
+    const fourteenthCleared = canReplay("alpha_fog_014");
     fifteenth.disabled = !fourteenthCleared;
     fifteenth.textContent = fourteenthCleared ? "第15話　もう一度、あなたに" : "第15話　もう一度、あなたに（第14話読了後に解放）";
     fifteenth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_fog_014") || ns.story?.active) return;
+      if (!canReplay("alpha_fog_014") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_reunion_015.json", {mode:"members", memberId:"alpha", storyId:"alpha_reunion_015"});
     };
     episodes.append(fifteenth);
     const sixteenth = document.createElement("button");
     sixteenth.type = "button";
-    const fifteenthCleared = ns.isStoryCleared?.("alpha_reunion_015") === true;
+    const fifteenthCleared = canReplay("alpha_reunion_015");
     sixteenth.disabled = !fifteenthCleared;
     sixteenth.textContent = fifteenthCleared ? "第16話　幸せな朝" : "第16話　幸せな朝（第15話読了後に解放）";
     sixteenth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_reunion_015") || ns.story?.active) return;
+      if (!canReplay("alpha_reunion_015") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_morning_016.json", {mode:"members", memberId:"alpha", storyId:"alpha_morning_016"});
     };
     episodes.append(sixteenth);
     const seventeenth = document.createElement("button");
     seventeenth.type = "button";
-    const sixteenthCleared = ns.isStoryCleared?.("alpha_morning_016") === true;
+    const sixteenthCleared = canReplay("alpha_morning_016");
     seventeenth.disabled = !sixteenthCleared;
     seventeenth.textContent = sixteenthCleared ? "第17話 IF　霧が降りる前に" : "第17話 IF　霧が降りる前に（第16話読了後に解放）";
     seventeenth.onclick = () => {
-      if (!ns.isStoryCleared?.("alpha_morning_016") || ns.story?.active) return;
+      if (!canReplay("alpha_morning_016") || ns.story?.active) return;
       ns.startStory("scenario/v039/events/shortmovie/alpha_if_017.json", {mode:"members", memberId:"alpha", storyId:"alpha_if_017"});
     };
     episodes.append(seventeenth);
@@ -318,7 +319,7 @@
   function betaChapters(series) {
     const list = document.createElement("section");
     const firstCleared = ns.isStoryCleared(series.encounterId);
-    if (!firstCleared) {
+    if (!firstCleared && !ns.replayAll) {
       betaEncounterLink(list, series);
     } else if (!series.continuations.length) {
       list.textContent = "第1話 読了 ／ 第2話は準備中です。";
@@ -326,7 +327,7 @@
     series.continuations.forEach((chapter, i) => {
       const ready = () => ns.isStoryCleared(series.encounterId) &&
         series.continuations.slice(0, i).every(previous => ns.isStoryCleared(previous.id));
-      const unlocked = () => ready() && (!chapter.requiredAffection || ns.getAffectionLevel("beta") >= chapter.requiredAffection);
+      const unlocked = () => ns.replayAll || ready() && (!chapter.requiredAffection || ns.getAffectionLevel("beta") >= chapter.requiredAffection);
       const button = document.createElement("button");
       button.type = "button";
       button.disabled = !unlocked();
@@ -352,7 +353,7 @@
     const episodes = document.createElement("section");
     const series = window.TENOTSU_BETA_SERIES;
     const story = window.TENOTSU_STORY_INDEX.find(s => s.id === series.encounterId);
-    if (story && ns.isStoryCleared?.(story.id)) {
+    if (story && canReplay(story.id)) {
       const replay = document.createElement("button");
       replay.type = "button";
       replay.textContent = story.title;

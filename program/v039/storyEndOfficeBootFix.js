@@ -101,9 +101,11 @@
     try {
       const storyData = ns.story && ns.story.data ? ns.story.data : null;
       const ret = ns.story && ns.story.returnInfo ? ns.story.returnInfo : {};
-      if (ret && ret.eventId && typeof ns.markEventRead === "function") ns.markEventRead(ret.eventId);
-      if (ret && ret.storyId && typeof ns.markStoryCleared === "function") ns.markStoryCleared(ret.storyId);
-      if (typeof ns.applyStoryUnlockFlagsV03997 === "function") ns.applyStoryUnlockFlagsV03997(storyData, ret || {});
+      if (!ret.replayOnly) {
+        if (ret && ret.eventId && typeof ns.markEventRead === "function") ns.markEventRead(ret.eventId);
+        if (ret && ret.storyId && typeof ns.markStoryCleared === "function") ns.markStoryCleared(ret.storyId);
+        if (typeof ns.applyStoryUnlockFlagsV03997 === "function") ns.applyStoryUnlockFlagsV03997(storyData, ret || {});
+      }
     } catch (_) {}
 
     try {

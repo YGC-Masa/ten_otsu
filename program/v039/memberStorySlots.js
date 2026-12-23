@@ -42,7 +42,7 @@
     return slots.map((slot) => {
       const story = ns.findMemberStoryForSlot(characterId, slot);
       const unlockLevel = story?.memberUnlockLevel ?? slot.unlockLevel;
-      const unlocked = affection >= unlockLevel && (!story || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story));
+      const unlocked = ns.replayAll || affection >= unlockLevel && (!story || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story));
       const cleared = story && typeof ns.isStoryCleared === "function" ? ns.isStoryCleared(story.id) : false;
       return Object.assign({}, slot, { story, unlockLevel, unlocked, cleared, affectionLevel: affection, block: targetBlock });
     });
@@ -60,7 +60,7 @@
     const cards = slots.map((slot) => {
       const story = slot.story;
       const state = story ? (slot.cleared ? "読了" : (slot.unlocked ? "再生可" : `親愛Lv.${slot.unlockLevel}`)) : "未登録";
-      const disabled = !story || !slot.unlocked;
+      const disabled = !story?.scenario || !slot.unlocked;
       const lvLabel = story && story.affectionLabel ? story.affectionLabel : `親愛Lv.${slot.unlockLevel}`;
       const titleLabel = story ? (story.rawTitle || story.title || "シナリオ未登録") : "シナリオ未登録";
       return `
@@ -106,8 +106,8 @@
       btn.addEventListener("click", (ev) => {
         ev.preventDefault();
         const story = storyById(btn.dataset.memberStoryId);
-        if (!story || !story.scenario || (typeof ns.isStoryUnlocked === "function" && !ns.isStoryUnlocked(story))) return;
-        if (typeof ns.markStoryRead === "function") ns.markStoryRead(story.id);
+        if (!story || !story.scenario || (!ns.replayAll && typeof ns.isStoryUnlocked === "function" && !ns.isStoryUnlocked(story))) return;
+        if (!ns.replayAll && typeof ns.markStoryRead === "function") ns.markStoryRead(story.id);
         if (typeof ns.startStory === "function") ns.startStory(story.scenario, { mode: "members", memberId: member.id, storyId: story.id });
       });
     });

@@ -3,6 +3,16 @@
   "use strict";
   const ns = window.TENOTSU_V039 = window.TENOTSU_V039 || {};
 
+  // Preview stays in this tab. Never grant field encounters or write fake clears.
+  const key = "tenotsu.replayAll";
+  ns.replayAll = false;
+  try { ns.replayAll = sessionStorage.getItem(key) === "1"; } catch (_) {}
+  function toggleReplay(tab) {
+    ns.replayAll = !ns.replayAll;
+    try { sessionStorage.setItem(key, ns.replayAll ? "1" : "0"); } catch (_) {}
+    ns.renderStoryMenu(tab);
+  }
+
   const ALBUM_TABS = [
     { id:"spring", label:"春" },
     { id:"summer", label:"夏" },
@@ -113,9 +123,9 @@
   ns.getStoriesForTab = function getStoriesForTab(tab){
     const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "other";
     return allStories().filter((s) => {
-      if (s.requiresClearForAlbum && !ns.recordingAlbumActive && !ns.isStoryCleared?.(s.id)) return false;
+      if (!ns.replayAll && s.requiresClearForAlbum && !ns.recordingAlbumActive && !ns.isStoryCleared?.(s.id)) return false;
       if (isExcludedFromRecollection(s)) return false;
-      if (!s.requiresClearForAlbum && typeof ns.canShowInRecollection === "function" && !ns.canShowInRecollection(s)) return false;
+      if (!ns.replayAll && !s.requiresClearForAlbum && typeof ns.canShowInRecollection === "function" && !ns.canShowInRecollection(s)) return false;
       return tabForStory(s) === activeTab;
     });
   };
@@ -123,7 +133,7 @@
   ns.renderStoryMenu = function renderStoryMenu(tab = "other"){
     const activeTab = ALBUM_TABS.some((item) => item.id === tab) ? tab : "other";
     const stories = ns.getStoriesForTab(activeTab);
-    const debugNote = window.TENOTSU_DEBUG_ALL_STORIES ? "開発用：未読・未解放も表示中" : "読了済みのみ表示";
+    const debugNote = ns.replayAll ? "親愛も全解放中（再生しても読了は保存されません）" : window.TENOTSU_DEBUG_ALL_STORIES ? "開発用：未読・未解放も表示中" : "読了済みのみ表示";
     const tabs = ALBUM_TABS.map((item) => `<button type="button" class="tenotsu-story-menu-tab ${item.id===activeTab?"active":""}" data-story-menu-tab="${esc(item.id)}" aria-pressed="${item.id===activeTab}">${esc(item.label)}<span aria-hidden="true">›</span></button>`).join("");
     const people = new Map();
     stories.forEach((story) => {
@@ -148,7 +158,7 @@
       return `${groupTitle}<button type="button" class="tenotsu-album-character ${selected === person?"active":""}" data-album-character="${esc(person.key)}" aria-pressed="${selected === person}"><span>${esc(person.label)}</span><small>${person.stories.length}作品 ›</small></button>`;
     }).join("");
     const renderStoryCard = (story) => {
-      const unlocked = typeof ns.isStoryUnlocked === "function" ? ns.isStoryUnlocked(story) : true;
+      const unlocked = ns.replayAll || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story);
       const cleared = typeof ns.isStoryCleared === "function" ? ns.isStoryCleared(story.id) : false;
       const read = typeof ns.isStoryRead === "function" ? ns.isStoryRead(story.id) : false;
       const state = cleared ? "読了" : (read ? "既読" : "未読");
@@ -180,8 +190,9 @@
         <section class="tenotsu-album-column"><h2>登場人物</h2><div class="tenotsu-album-characters tenotsu-album-column-scroll">${characters || '<div class="tenotsu-album-empty">表示できる人物はいません。</div>'}</div></section>
         <section class="tenotsu-album-column"><h2>作品${selected ? ` · ${esc(selected.label)}` : ""}</h2><div class="tenotsu-story-menu-list tenotsu-album-column-scroll" data-tenotsu-recollection-list="true">${body}</div></section>
       </div>
-      <div class="tenotsu-story-menu-actions">
-        <button type="button" class="tenotsu-town-back" data-story-menu-action="office">事務所に戻る</button>
+      <div class="tenotsu-story-menu-actions" style="display:flex;gap:8px">
+        <button type="button" class="tenotsu-town-back" style="flex:1;white-space:nowrap;min-height:38px;${ns.replayAll ? 'background:#ffe19d;color:#142031;' : ''}" data-replay-all aria-pressed="${ns.replayAll}">全回想 ${ns.replayAll ? 'ON' : 'OFF'}</button>
+        <button type="button" class="tenotsu-town-back" style="flex:1" data-story-menu-action="office">事務所に戻る</button>
       </div>
     `;
     ns.showTownPanel(html);
@@ -207,10 +218,11 @@
     }));
     panel.querySelectorAll("[data-story-id]").forEach((btn)=>btn.addEventListener("click",()=>{
       const story = allStories().find((s)=>s.id === btn.dataset.storyId);
-      if (!story || !story.scenario || (typeof ns.isStoryUnlocked === "function" && !ns.isStoryUnlocked(story))) return;
-      if (typeof ns.markStoryRead === "function") ns.markStoryRead(story.id);
+      if (!story || !story.scenario || (!ns.replayAll && typeof ns.isStoryUnlocked === "function" && !ns.isStoryUnlocked(story))) return;
+      if (!ns.replayAll && typeof ns.markStoryRead === "function") ns.markStoryRead(story.id);
       if (typeof ns.startStory === "function") ns.startStory(story.scenario, { mode:"storyMenu", storyId:story.id, storyMenuTab:activeTab });
     }));
+    panel.querySelector("[data-replay-all]")?.addEventListener("click",()=>toggleReplay(activeTab));
     const back = panel.querySelector('[data-story-menu-action="office"]');
     if (back) back.addEventListener("click",()=>{ ns.hideStoryMenuPanel(); ns.enterOffice({ speaker:"店長", message:"事務所に戻りました。" }); });
   };
