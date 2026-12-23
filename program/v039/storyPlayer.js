@@ -415,7 +415,8 @@
       await ns.prepareStoryFirstBackground(data);
       ns.story.active = true; ns.story.data = data; ns.story.index = -1;
       ns.story.returnInfo = Object.assign({}, data.return || {}, returnInfo || {}, {scroll,panelScroll});
-      ns.story.returnInfo.replayOnly = !!ns.replayAll && ["members","storyMenu"].includes(returnInfo?.mode);
+      ns.story.returnInfo.replayOnly = returnInfo?.expressionPreview === true ||
+        (!!ns.replayAll && ["members","storyMenu"].includes(returnInfo?.mode));
       ns.story.isEnding = false; ns.story.isLoadingStep = false;
       ns.showStoryLayer(`
         <button type="button" class="tenotsu-story-click" data-story-action="next" aria-label="次へ"></button>

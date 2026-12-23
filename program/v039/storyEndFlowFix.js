@@ -94,7 +94,7 @@
     if (!story.active || story.isEnding || story.isLoadingStep) return;
     story.isEnding = true;
     story.awaitingMemoryRegistrationAcknowledge = false;
-    rememberCompletion();
+    if (!story.returnInfo?.replayOnly) rememberCompletion();
     stopAutoplay();
     keepStoryUiHidden();
 

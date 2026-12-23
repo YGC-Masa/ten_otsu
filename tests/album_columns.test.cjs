@@ -33,7 +33,7 @@ test('unassigned metadata, empty categories and locked playback remain explicit 
   a.ns.renderStoryMenu('other');assert.match(a.html(),/人物情報なし/);
   assert.match(a.html(),/data-story-id="locked" disabled/);assert.doesNotMatch(a.html(),/data-story-id="intro_x"/);
   a.ns.renderStoryMenu('month12');assert.match(a.html(),/12月・冬に表示できる回想ストーリーはまだありません/);
-  assert.equal((a.html().match(/data-story-menu-tab=/g)||[]).length,15);
+  assert.equal((a.html().match(/data-story-menu-tab=/g)||[]).length,14);
 });
 test('calendar groups shared seasonal shorts but keeps holidays in their own month',()=>{
  const a=album(['christmas','year_end','new_year','valentine',''].map(memorial=>({
@@ -47,4 +47,12 @@ test('calendar groups shared seasonal shorts but keeps holidays in their own mon
  a.ns.renderStoryMenu('all');
  assert.ok(a.html().indexOf('data-album-character')<a.html().indexOf('data-story-menu-tab'));
  for(const [i,label] of Array.from('冬冬春春春夏夏夏秋秋秋冬').entries()) assert.ok(a.html().includes((i+1)+'月・'+label));
+});
+test('expression previews belong to members even in full replay, other tests stay in the album',()=>{
+ const a=album(['yozora_expression_25_test','yozora_cocoa_confession_test'].map(id=>({id,category:'test',characters:['ai'],scenario:id+'.json'})));
+ a.ns.replayAll=true;
+ assert.deepEqual(Array.from(a.ns.memberExpressionTests(),s=>s.id),['yozora_expression_25_test']);
+ a.ns.renderStoryMenu('all');
+ assert.doesNotMatch(a.html(),/expression_25_test|表情確認/);
+ assert.match(a.html(),/yozora_cocoa_confession_test/);
 });

@@ -18,7 +18,7 @@
   const ALBUM_TABS = [
     {id:"all", label:"すべて"},
     ...seasons.map((season,i)=>({id:"month"+(i+1),label:(i+1)+"月・"+labels[season]})),
-    {id:"other",label:"その他"}, {id:"expression",label:"表情確認"}
+    {id:"other",label:"その他"}
   ];
   const memorialMonths = {christmas:12,year_end:12,new_year:1,valentine:2};
 
@@ -60,12 +60,11 @@
   }
 
   function isExcludedFromRecollection(story){
-    return isAffectionStory(story) || isIntroStory(story);
+    return ns.isExpressionTest(story) || isAffectionStory(story) || isIntroStory(story);
   }
 
   function matches(story,tab) {
     if (tab === "all") return true;
-    if (isExpressionCheckStory(story)) return tab === "expression";
     const month = memorialMonths[story.memorial] || Number(story.month) ||
       (story.id === "shortmovie_kogane_may_bride_001" ? 5 : 0);
     if (month >= 1 && month <= 12) return tab === "month"+month;
@@ -75,12 +74,8 @@
     return tab === season || (tab.startsWith("month") && seasons[Number(tab.slice(5))-1] === season);
   }
 
-  function isExpressionCheckStory(story){
-    if (!story) return false;
-    const id = String(story.id || "");
-    const cat = String(story.category || "");
-    return cat === "test" || /expression_(?:25|legacy)_test/.test(id);
-  }
+  ns.isExpressionTest = story => /_expression_(?:25|legacy)_test$/.test(story?.id);
+  ns.memberExpressionTests = () => allStories().filter(s => ns.isExpressionTest(s) && s.scenario);
 
   function tabLabel(tab){
     return (ALBUM_TABS.find((item) => item.id === tab) || ALBUM_TABS.find((item) => item.id === "other")).label;
@@ -137,16 +132,14 @@
       const read = typeof ns.isStoryRead === "function" ? ns.isStoryRead(story.id) : false;
       const state = cleared ? "読了" : (read ? "既読" : "未読");
       const disabled = !unlocked || !story.scenario;
-      const expressionMeta = activeTab === "expression"
-        ? `25表情 / ${characterLine(story)}`
-        : `${storyTypeLabel(story.type)} / ${story.category || "-"} / ${characterLine(story)}`;
+      const meta = `${storyTypeLabel(story.type)} / ${story.category || "-"} / ${characterLine(story)}`;
       return `
         <button type="button" class="tenotsu-story-menu-card ${cleared?"cleared":""} ${disabled?"locked":""}" data-story-id="${esc(story.id)}" ${disabled?"disabled":""}>
           <span class="tenotsu-story-menu-card-head">
             <b>${esc(story.title)}</b>
             <i>${esc(story.version || "")}</i>
           </span>
-          <span class="tenotsu-story-menu-card-meta">${esc(expressionMeta)}</span>
+          <span class="tenotsu-story-menu-card-meta">${esc(meta)}</span>
           <span class="tenotsu-story-menu-card-summary">${esc(story.summary || "")}</span>
           <span class="tenotsu-story-menu-card-state">${unlocked ? state : "未解放"}</span>
         </button>

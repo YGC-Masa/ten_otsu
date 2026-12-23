@@ -444,6 +444,32 @@
       });
       const selected = options.selectedMemberId || ns.state.lastSelectedMemberId;
       const guests = [alphaGroup(), betaGroup()];
+      // Add the tests to their owners, including guests without a profile yet.
+      for (const test of ns.memberExpressionTests()) {
+        const id = test.characters?.[0];
+        if (!id) continue;
+        let group = groups.find(g=>g.id===id) || guests.find(g=>g.id===id);
+        if (!group) {
+          group = {id, label:test.characterNames?.[0] || id, items:[]};
+          guests.push(group);
+        }
+        let item = group.items.find(i=>i.id==="expressions");
+        if (!item) {
+          item = {id:"expressions", label:"表情テスト", node:document.createElement("div"), onSelect(){
+            ns.state.lastSelectedMemberId = id;
+            if (guests.includes(group)) lastGuestId = id;
+            else lastStoreId = id;
+            ns.setText(group.label, "表情テストを選んで再生できます。");
+          }};
+          group.items.push(item);
+        }
+        const play = document.createElement("button");
+        play.type = "button";
+        play.dataset.expressionTest = test.id;
+        play.textContent = test.title;
+        play.onclick = () => ns.startStory(test.scenario, {mode:"members", memberId:id, storyId:test.id, expressionPreview:true});
+        item.node.append(play);
+      }
       const isGuest = id => guests.some(group => group.id === id);
       const other = isGuest(selected);
       ns.mountMenuColumns(panel, {
