@@ -100,7 +100,7 @@
         },
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         }
       ]
@@ -283,7 +283,24 @@
     },
     {
       "speaker": "彩愛",
-      "text": "……"
+      "text": "……",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "opacity": 1
+        },
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_05_mild_disgust.webp",
+          "opacity": 1
+        },
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_07_worry.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "",
@@ -340,7 +357,7 @@
     {
       "speaker": "",
       "text": "――",
-      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
+      "bg": "images/assets/bg/bg_hidamari_staff_break_day_3dref.webp",
       "bgMode": "forceReplace",
       "forceBackgroundReplace": true,
       "clearStorySprites": true
@@ -367,7 +384,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_07_worry.webp",
           "opacity": 1
         }
       ]
@@ -430,7 +447,14 @@
     },
     {
       "speaker": "",
-      "text": "彩愛さんは、ほんの少しだけ笑った。しかし、その笑顔はまだ硬い。"
+      "text": "彩愛さんは、ほんの少しだけ笑った。しかし、その笑顔はまだ硬い。",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "彩愛",
@@ -710,7 +734,7 @@
         },
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         }
       ]
@@ -730,7 +754,7 @@
         },
         {
           "id": "ak",
-          "src": "images/assets/char/k10101.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_expression_02_gentle_smile.webp",
           "opacity": 1
         },
         {

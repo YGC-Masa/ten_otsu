@@ -95,7 +95,7 @@
       "storySprites": [
         {
           "id": "ak",
-          "src": "images/assets/char/ayame_100_step013_sprite.webp",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_dress_neutral.webp",
           "opacity": 1
         }
       ]
@@ -186,7 +186,14 @@
     },
     {
       "speaker": "彩愛",
-      "text": "昔のわたくしには、この音も、光も、ただ怖いものにしか感じられませんでした"
+      "text": "昔のわたくしには、この音も、光も、ただ怖いものにしか感じられませんでした",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_dress_worried.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -234,7 +241,14 @@
     },
     {
       "speaker": "彩愛",
-      "text": "怖いだけでは、ありません"
+      "text": "怖いだけでは、ありません",
+      "storySprites": [
+        {
+          "id": "ak",
+          "src": "images/assets/char/ak_ayame/standing/ak_ayame_dress_smile.webp",
+          "opacity": 1
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -371,7 +385,7 @@
     },
     {
       "speaker": "彩愛",
-      "text": "今朝も、店長が来ると知った途端に、妙にそわそわし始めまして"
+      "text": "今朝も、店長のお顔を見るなり、妙にそわそわし始めまして"
     },
     {
       "speaker": "店長",
