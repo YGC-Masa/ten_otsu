@@ -1,0 +1,24 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+test('Chaco profile opens her introduction and the closing whisper keeps her close-up', () => {
+  const ctx = vm.createContext({window:{TENOTSU_V039:{}}});
+  vm.runInContext(fs.readFileSync(path.join(root,'program/v039/assets.js'),'utf8'),ctx);
+  vm.runInContext(fs.readFileSync(path.join(root,'program/v039/charcoalMemberPatch.js'),'utf8'),ctx);
+  const ns = ctx.window.TENOTSU_V039;
+  const chaco = ns.memberProfiles.find(member => member.id === 'an');
+  assert.equal(chaco.introScenario, 'scenario/v039/events/intro_chaco.json');
+  const story = JSON.parse(fs.readFileSync(path.join(root,chaco.introScenario),'utf8'));
+  assert.equal(story.id,'intro_chaco');
+  assert.equal(story.return.mode,'members');
+  assert.equal(story.steps.length,45);
+  const last = story.steps.at(-1);
+  assert.equal(last.speaker,'チャコ');
+  assert.equal(last.text,'実は骨格素材以外はほぼ人間同等機能がありますです、内緒ですよ');
+  assert.match(last.storySprites[0].transform,/scale\(1\.18\)/);
+  assert.equal(story.steps.at(-2).storySprites[0].transform,last.storySprites[0].transform);
+  assert(story.steps.every(step => typeof step.text === 'string' && ['','チャコ','店長'].includes(step.speaker)));
+});

@@ -16,7 +16,8 @@ function sorted(x) {
 test('every reachable introduction keeps its original text, speakers, steps, direction, audio and background', () => {
   const context = vm.createContext({window:{TENOTSU_V039:{}}});
   vm.runInContext(fs.readFileSync(path.join(root,'program/v039/assets.js'),'utf8'),context);
-  const members = context.window.TENOTSU_V039.memberProfiles.filter(m=>m.introScenario);
+  // This audit is a fixed snapshot of the original introductions.
+  const members = context.window.TENOTSU_V039.memberProfiles.filter(m=>m.introScenario && m.id !== "an");
   assert.equal(members.length,13);
   assert.deepEqual(Array.from(members,m=>m.introScenario).sort(),Array.from(audit.stories,s=>s.scenario).sort());
   let total = 0;
