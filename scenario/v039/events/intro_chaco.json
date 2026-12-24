@@ -1,0 +1,294 @@
+{
+  "id": "intro_chaco",
+  "title": "自己紹介：チャコ",
+  "return": {
+    "mode": "members"
+  },
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "【自己紹介】チャコ",
+      "bg": "images/assets/bgev/bg011.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "（事務所でチャコが何かを確認している。声をかけてみよう。）"
+    },
+    {
+      "speaker": "店長",
+      "text": "チャコ、ちょっといいか？"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい、店長。何かお手伝いでしょうか？",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_01_composed.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "みんなに向けて、自己紹介をお願いしたいんだ"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "自己紹介ですか。承知しました",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_12_proud.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "チャコ",
+      "text": "ええと……このカメラに向かって、話せばいいんですね？"
+    },
+    {
+      "speaker": "店長",
+      "text": "そうそう。いつもどおりでいいよ"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい。それでは、始めます"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はじめまして。チャコといいます。チャコールとも呼ばれています"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "キリシマモバイルデバイス製の、フィジカルAIです"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "今は女性型ですが、ラップトップ型、モバイル型、スマホ型にもなれます"
+    },
+    {
+      "speaker": "店長",
+      "text": "そんなに変われるんだよな"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい。小さくなるほど処理速度は遅くなりますけど",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_07_worry.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "チャコ",
+      "text": "スマホ型のときは、少しお返事を待っていただけると助かります"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "それから、知っている人の姿に変身することもできます"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、試しに……"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "ただし、お名前が混ざると、姿も混ざってしまうことがあります"
+    },
+    {
+      "speaker": "店長",
+      "text": "なるほど。お願いするときは、はっきり言わないとな"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい。正確な入力をお願いします"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "特技はオートアップデート。得意なのは行動のQCです",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_12_proud.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "仕事の確認も頼りにしてるよ"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "ありがとうございます。見落としがないか、一緒に確認します"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "チャコはまだ改良を重ねているプロトタイプです"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "失敗することもありますが、少しずつ学んでいきます"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "誕生日は七月七日。利き手は両方です"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "好きな食べ物は、ラーメンです",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_03_smile.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "お、そこは迷わず答えたな"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい。スープも麺も、いろいろな味があって……"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "調査しがいがあります。……いえ、おいしいです"
+    },
+    {
+      "speaker": "店長",
+      "text": "あはは。それが一番だな"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "苦手なことは、人間の気持ちを読み取ることです",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_07_worry.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "チャコ",
+      "text": "同じ言葉でも、嬉しかったり、困っていたり。まだ迷うことがあります"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "それに、内緒のお話を、うっかり口にしてしまうことも……"
+    },
+    {
+      "speaker": "店長",
+      "text": "そこは気をつけような"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい。秘密の保持も、勉強中です"
+    },
+    {
+      "speaker": "店長",
+      "text": "チャコにも、気持ちはあるんだよな"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい。うまく言葉にできないときもありますけど……あります",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_10_shy.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "チャコ",
+      "text": "店長やみなさんと話していると、もっと知りたいと思います"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "一緒に笑えると、チャコも嬉しいです",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_03_smile.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。これからも、いろんなことを一緒に覚えていこう"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "はい、店長。チャコも楽しみです"
+    },
+    {
+      "speaker": "チャコ",
+      "text": "以上、チャコの自己紹介でした。これからよろしくお願いします",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_03_smile.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "（チャコはカメラにそっと近づき、小声でささやいた。）",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_10_shy.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1,
+          "transform": "translateX(-50%) translateY(14vh) scale(1.18)"
+        }
+      ]
+    },
+    {
+      "speaker": "チャコ",
+      "text": "実は骨格素材以外はほぼ人間同等機能がありますです、内緒ですよ",
+      "storySprites": [
+        {
+          "id": "an",
+          "src": "images/assets/char/an_chako/standing/an_charcoal_expression_10_shy.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1,
+          "transform": "translateX(-50%) translateY(14vh) scale(1.18)"
+        }
+      ]
+    }
+  ]
+}

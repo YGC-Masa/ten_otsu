@@ -64,7 +64,8 @@
     aj: "scenario/v039/events/intro_momo.json",
     ak: "scenario/v039/events/intro_ayame.json",
     al: "scenario/v039/events/intro_satomi.json",
-    am: "scenario/v039/events/intro_moe.json"
+    am: "scenario/v039/events/intro_moe.json",
+    an: "scenario/v039/events/intro_chaco.json"
   };
   ns.memberProfiles.forEach(function(member) {
     if (member && member.id && ns.memberIntroScenarioMap[member.id]) {
