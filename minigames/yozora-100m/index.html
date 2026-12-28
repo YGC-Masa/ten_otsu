@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready" content="any">
+  <title>夜空のハート射抜き！</title>
+  
+  <script type="importmap">
+  {"imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+    "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"
+  }}
+  </script>
+  <style>
+    :root {
+      --navy-deep: #070e20;
+      --navy-panel: rgba(11, 21, 46, 0.84);
+      --navy-card: rgba(14, 26, 56, 0.92);
+      --gold: #e6c36a;
+      --gold-bright: #f7df99;
+      --gold-dim: rgba(230, 195, 106, 0.38);
+      --crimson: #e8324c;
+      --text-main: #f4f1e6;
+      --text-sub: #c6cde0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: var(--text-main);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", serif;
+      touch-action: none;
+    }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      touch-action: none;
+    }
+
+    #trail-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Scope vignette when zoomed 4x */
+    #scope-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      background: radial-gradient(
+        circle at center,
+        transparent 38%,
+        rgba(6, 12, 28, 0.45) 62%,
+        rgba(4, 8, 20, 0.92) 86%,
+        rgba(3, 6, 16, 0.98) 100%
+      );
+      z-index: 5;
+    }
+    #scope-vignette.active {
+      opacity: 1;
+    }
+    #scope-vignette::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(74vw, 74dvh);
+      height: min(74vw, 74dvh);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px solid rgba(230, 195, 106, 0.52);
+      box-shadow: 0 0 24px rgba(230, 195, 106, 0.18), inset 0 0 20px rgba(6, 12, 28, 0.5);
+    }
+
+    /* Crosshair reticle (DOM) */
+    #reticle-wrap {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 12;
+      display: none;
+    }
+    #reticle-wrap.visible {
+      display: block;
+    }
+    .reticle-svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9));
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+    #reticle-wrap.focused .reticle-svg {
+      filter: drop-shadow(0 0 6px rgba(130, 224, 255, 0.9));
+      transform: scale(0.92);
+    }
+    #reticle-info {
+      position: absolute;
+      right: 34px;
+      top: -22px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(7, 14, 32, 0.8);
+      border: 1px solid rgba(230, 195, 106, 0.52);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 12px;
+      line-height: 1.25;
+      white-space: nowrap;
+      color: var(--gold-bright);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+    #reticle-info .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #reticle-info .info-label {
+      color: var(--text-sub);
+      font-size: 10px;
+    }
+    #reticle-info .info-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    #reticle-info .info-val.pendulum {
+      color: #ffe899;
+      text-shadow: 0 0 8px rgba(247, 210, 96, 0.72), 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+    #reticle-mult-row.hidden {
+      display: none;
+    }
+
+    /* Subtle top-center range & direction compass for locating distant & pendulum targets */
+    #range-compass {
+      position: absolute;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(56vw, 290px);
+      height: 26px;
+      border-radius: 13px;
+      background: rgba(7, 14, 32, 0.56);
+      border: 1px solid rgba(230, 195, 106, 0.28);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 14;
+      opacity: 0.88;
+      transition: opacity 0.14s ease;
+    }
+    #range-compass::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 3px;
+      bottom: 3px;
+      width: 1px;
+      background: rgba(247, 223, 153, 0.45);
+      transform: translateX(-0.5px);
+    }
+    #range-compass-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .compass-blip {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .compass-blip.visible {
+      display: flex;
+    }
+    .compass-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(214, 226, 248, 0.75);
+      box-shadow: 0 0 4px rgba(180, 210, 255, 0.45);
+    }
+    .compass-blip.distant .compass-dot {
+      width: 6px;
+      height: 6px;
+      background: rgba(169, 228, 255, 0.9);
+      box-shadow: 0 0 6px rgba(130, 214, 255, 0.65);
+    }
+    .compass-blip.pendulum .compass-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background: #ffe082;
+      box-shadow: 0 0 6px rgba(247, 212, 98, 0.8);
+    }
+    .compass-dist-lbl {
+      margin-top: 2px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: rgba(210, 226, 248, 0.82);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+      white-space: nowrap;
+    }
+    .compass-blip.pendulum .compass-dist-lbl {
+      color: rgba(255, 228, 146, 0.92);
+    }
+
+    /* HUD overlay container */
+    #hud-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      display: none;
+    }
+    #hud-layer.visible {
+      display: block;
+    }
+
+    /* Top HUD bar */
+    #hud-top {
+      position: absolute;
+      top: calc(12px + var(--safe-top));
+      left: calc(14px + var(--safe-left));
+      right: calc(14px + var(--safe-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .hud-plate {
+      background: var(--navy-panel);
+      border: 1px solid var(--gold-dim);
+      border-radius: 10px;
+      padding: 8px 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(247, 223, 153, 0.14);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    #hud-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hud-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .hud-stat-label {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 11px;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+    }
+    .hud-stat-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .hud-divider {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent, var(--gold-dim), transparent);
+    }
+    #hud-arrows-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 17px;
+      color: var(--gold-bright);
+    }
+
+    /* Wind indicator inside top HUD */
+    #hud-wind {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wind-dial {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(22, 42, 86, 0.85), rgba(8, 16, 36, 0.94));
+      border: 1.5px solid rgba(154, 214, 255, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 8px rgba(130, 210, 255, 0.18);
+      flex-shrink: 0;
+    }
+    #wind-arrow-svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    #wind-speed-val {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #a9e4ff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #hud-actions {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+    .hud-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-dim);
+      background: var(--navy-panel);
+      color: var(--gold-bright);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .hud-btn:active {
+      transform: scale(0.95);
+    }
+    .hud-btn:hover {
+      border-color: var(--gold);
+      background: rgba(20, 36, 74, 0.92);
+    }
+
+    /* Shot feedback toast banner */
+    #shot-feedback {
+      position: absolute;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      min-width: 230px;
+      max-width: min(90vw, 420px);
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(7, 14, 32, 0.95);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(230, 195, 106, 0.28);
+      z-index: 18;
+    }
+    #shot-feedback.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    #shot-feedback .fb-part {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+    #shot-feedback .fb-part.heart {
+      color: #ffe285;
+      text-shadow: 0 0 14px rgba(255, 208, 72, 0.85), 0 0 6px rgba(255, 80, 120, 0.65);
+    }
+    #shot-feedback .fb-part.apple {
+      color: #ff8e6b;
+    }
+    #shot-feedback .fb-part.miss {
+      color: #9ba6c2;
+    }
+    #shot-feedback .fb-meta {
+      margin-top: 3px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    #shot-feedback .fb-score {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Heart-hit guaranteed slide cut-in banner (top of screen: slides in from left -> short hold -> slides out to right) */
+    #heart-cutin {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      width: min(78vw, 390px);
+      transform: translate3d(-160vw, 0, 0);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 24;
+      padding: 4px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fff4c4 0%, #e6c36a 32%, #a87b22 54%, #f7df99 80%, #fff6d2 100%);
+      box-shadow:
+        0 0 26px rgba(247, 223, 153, 0.72),
+        0 0 8px rgba(255, 198, 92, 0.85),
+        0 10px 28px rgba(0, 0, 0, 0.72);
+      will-change: opacity, transform;
+    }
+    #heart-cutin.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    #heart-cutin-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 245, 204, 0.92);
+      background: #070e20;
+      box-shadow: inset 0 0 12px rgba(230, 195, 106, 0.38);
+    }
+    .heart-cutin-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .heart-cutin-img.active {
+      display: block;
+    }
+    #heart-cutin-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        110deg,
+        transparent 18%,
+        rgba(255, 244, 196, 0.36) 46%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 244, 196, 0.25) 54%,
+        transparent 78%
+      );
+      transform: translateX(-110%);
+      opacity: 0;
+    }
+    #heart-cutin.visible #heart-cutin-inner::after {
+      animation: cutinSheen 0.75s ease-out 0.14s forwards;
+    }
+    @keyframes cutinSheen {
+      0% { transform: translateX(-110%); opacity: 0.9; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+
+    /* Hide aiming & control UI during arrow-follow camera flight & impact linger */
+    #hud-layer.arrow-cam-active #range-compass,
+    #hud-layer.arrow-cam-active #zoom-bar-wrap,
+    #hud-layer.arrow-cam-active #left-controls,
+    #hud-layer.arrow-cam-active #right-stick-wrap,
+    #hud-layer.arrow-cam-active #draw-bar-wrap,
+    #hud-layer.arrow-cam-active #pc-hints {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none !important;
+      transition: opacity 0.12s ease;
+    }
+    #hud-layer.arrow-cam-active #zoom-track,
+    #hud-layer.arrow-cam-active #draw-track,
+    #hud-layer.arrow-cam-active .vstick-container,
+    #hud-layer.arrow-cam-active #focus-btn {
+      pointer-events: none !important;
+    }
+
+    /* Left-edge independent vertical zoom bar (1x bottom -> 4x top) */
+    #zoom-bar-wrap {
+      position: absolute;
+      left: calc(14px + var(--safe-left));
+      top: 50%;
+      transform: translateY(-44%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    #zoom-bar-val {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--navy-panel);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 2px 7px;
+      min-width: 50px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    #zoom-track {
+      position: relative;
+      width: 48px;
+      height: min(240px, 44dvh);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(16, 32, 68, 0.88), rgba(7, 14, 32, 0.92));
+      border: 1.5px solid rgba(230, 195, 106, 0.65);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(0, 0, 0, 0.5);
+      pointer-events: auto;
+      touch-action: none;
+      cursor: ns-resize;
+      overflow: visible;
+    }
+    #zoom-fill {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      height: 0px;
+      border-radius: 18px;
+      background: linear-gradient(0deg, rgba(110, 178, 255, 0.35), rgba(230, 195, 106, 0.78));
+      pointer-events: none;
+    }
+    #zoom-track-label {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      color: rgba(247, 223, 153, 0.72);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.14em;
+      pointer-events: none;
+    }
+    #zoom-knob {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e8f5ff, #8ab7e8 58%, #35588a);
+      border: 2px solid #fff2cc;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #081326;
+      pointer-events: none;
+      will-change: transform;
+    }
+    #zoom-hint {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      color: var(--text-sub);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    /* Bottom-left: Sight Stick + Focus Button directly below (clear of left zoom bar) */
+    #left-controls {
+      position: absolute;
+      left: calc(78px + var(--safe-left));
+      bottom: calc(14px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    /* Bottom-right: Camera Stick (left of vertical draw bar) */
+    #right-stick-wrap {
+      position: absolute;
+      right: calc(80px + var(--safe-right));
+      bottom: calc(20px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .vstick-container {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(16, 30, 62, 0.72), rgba(7, 14, 32, 0.85));
+      border: 1.5px solid rgba(230, 195, 106, 0.55);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48), inset 0 0 16px rgba(230, 195, 106, 0.12);
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+    }
+    .vstick-container:active {
+      cursor: grabbing;
+      border-color: var(--gold-bright);
+    }
+    .vstick-ring {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px dashed rgba(230, 195, 106, 0.26);
+      pointer-events: none;
+    }
+    .vstick-label {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      color: rgba(247, 223, 153, 0.78);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+    .vstick-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      margin-top: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fae5a8, #c4983c 68%, #7d5c1e);
+      border: 1.5px solid #fff0c2;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    #focus-btn {
+      min-width: 102px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(22, 39, 78, 0.92), rgba(10, 19, 44, 0.94));
+      color: var(--gold-bright);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: auto;
+      touch-action: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    #focus-btn.active {
+      background: linear-gradient(180deg, rgba(46, 118, 168, 0.94), rgba(24, 68, 108, 0.96));
+      color: #f4fbff;
+      border-color: #a9e4ff;
+      box-shadow: 0 0 18px rgba(130, 214, 255, 0.52);
+    }
+    #focus-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    #focus-btn.active:disabled {
+      opacity: 1;
+      cursor: default;
+      box-shadow: 0 0 18px rgba(130, 214, 255, 0.52);
+    }
+    #focus-btn.used {
+      background: linear-gradient(180deg, rgba(16, 24, 46, 0.82), rgba(8, 14, 30, 0.88));
+      color: var(--text-sub);
+      border-color: rgba(198, 205, 224, 0.3);
+    }
+    #focus-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    /* Right-edge independent vertical draw bar */
+    #draw-bar-wrap {
+      position: absolute;
+      right: calc(14px + var(--safe-right));
+      top: 50%;
+      transform: translateY(-44%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    #draw-bar-pct {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--navy-panel);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 2px 7px;
+      min-width: 50px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    #draw-track {
+      position: relative;
+      width: 52px;
+      height: min(260px, 46dvh);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(11, 22, 48, 0.86), rgba(7, 14, 32, 0.92));
+      border: 1.5px solid rgba(230, 195, 106, 0.65);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(0, 0, 0, 0.5);
+      pointer-events: auto;
+      touch-action: none;
+      cursor: ns-resize;
+      overflow: visible;
+    }
+    #draw-fill {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 6px;
+      height: 0%;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(230, 195, 106, 0.45), rgba(232, 74, 95, 0.82));
+      pointer-events: none;
+    }
+    #draw-track-label {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 11px;
+      color: rgba(247, 223, 153, 0.65);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.16em;
+      pointer-events: none;
+    }
+    #draw-knob {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff1c7, #d8ab4c 64%, #825d1a);
+      border: 2px solid #fff5d6;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1204;
+      pointer-events: none;
+      will-change: transform;
+    }
+    #draw-hint {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 10px;
+      color: var(--text-sub);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    /* Desktop subtle keybind bar at bottom center */
+    #pc-hints {
+      position: absolute;
+      left: 50%;
+      bottom: calc(12px + var(--safe-bottom));
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(7, 14, 32, 0.66);
+      border: 1px solid rgba(230, 195, 106, 0.28);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    @media (pointer: coarse), (max-width: 720px) {
+      #pc-hints {
+        display: none;
+      }
+    }
+
+    /* Overlay Screens (Title / How-to / Result) */
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+      background: radial-gradient(circle at center, rgba(7, 14, 32, 0.42), rgba(4, 9, 22, 0.78));
+    }
+    .overlay-screen.visible {
+      display: flex;
+    }
+
+    .jp-card {
+      position: relative;
+      width: min(92vw, 480px);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 26px 26px 24px;
+      border-radius: 16px;
+      background: linear-gradient(165deg, rgba(14, 27, 58, 0.93), rgba(7, 14, 32, 0.96));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.68), inset 0 0 0 4px rgba(230, 195, 106, 0.12);
+      text-align: center;
+    }
+    .jp-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 195, 106, 0.25);
+      pointer-events: none;
+    }
+
+    .title-kicker {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .title-main {
+      font-size: clamp(18px, 3.6vw, 27px);
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75), 0 0 24px rgba(230, 195, 106, 0.28);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .title-sub {
+      margin-top: 8px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .gold-rule {
+      width: 68%;
+      height: 1px;
+      margin: 16px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 14px;
+    }
+    .jp-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(24, 43, 86, 0.94), rgba(11, 22, 48, 0.96));
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .jp-btn:hover {
+      background: linear-gradient(180deg, rgba(36, 60, 112, 0.96), rgba(16, 30, 64, 0.98));
+      box-shadow: 0 6px 22px rgba(230, 195, 106, 0.25);
+    }
+    .jp-btn:active {
+      transform: scale(0.97);
+    }
+    .jp-btn.primary {
+      background: linear-gradient(180deg, #dfba5b, #b68a2c);
+      color: #0b1224;
+      border-color: #fff0c2;
+    }
+    .jp-btn.primary:hover {
+      background: linear-gradient(180deg, #edd07c, #c89b38);
+    }
+    .jp-btn.secondary {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      border-color: var(--gold-dim);
+      color: var(--text-main);
+    }
+    .jp-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    /* How-to modal */
+    .howto-body {
+      text-align: left;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .howto-section h3 {
+      font-size: 14px;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+      border-left: 3px solid var(--gold);
+      padding-left: 8px;
+    }
+    .howto-section ul {
+      padding-left: 18px;
+      color: var(--text-sub);
+    }
+    .howto-section li {
+      margin-bottom: 2px;
+    }
+
+    /* Result table */
+    .result-total-label {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 12px;
+      color: var(--text-sub);
+      letter-spacing: 0.16em;
+    }
+    .result-total-score {
+      font-size: clamp(36px, 7vw, 48px);
+      font-weight: 700;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 14px rgba(230, 195, 106, 0.35);
+      margin: 4px 0 12px;
+    }
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .result-table th {
+      color: var(--gold);
+      font-weight: 600;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .result-table td {
+      padding: 7px 4px;
+      border-bottom: 1px solid rgba(230, 195, 106, 0.14);
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+    .pendulum-tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffe899;
+      background: rgba(230, 195, 106, 0.18);
+      border: 1px solid rgba(247, 223, 153, 0.55);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .mult-sub {
+      display: block;
+      font-size: 10px;
+      color: rgba(247, 223, 153, 0.78);
+      line-height: 1.15;
+    }
+    .result-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       Title Screen Key Visual Layout (Yozora on right, UI on left;
+       Portrait phone: Yozora clearly framed on top, UI below face)
+       ============================================================ */
+    #title-screen {
+      padding: 0;
+      background: #060d1f;
+      justify-content: flex-start;
+      align-items: center;
+      overflow: hidden;
+    }
+    #title-kv-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #title-kv-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 68% 22%;
+    }
+    #title-kv-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(5, 11, 26, 0.88) 0%,
+        rgba(6, 13, 30, 0.68) 34%,
+        rgba(6, 13, 30, 0.18) 54%,
+        rgba(6, 13, 30, 0.04) 75%,
+        rgba(6, 13, 30, 0.14) 100%
+      );
+      pointer-events: none;
+    }
+    .title-content {
+      position: relative;
+      z-index: 2;
+      width: min(44vw, 430px);
+      margin-left: clamp(18px, 4.5vw, 56px);
+      padding: calc(16px + var(--safe-top)) 0 calc(16px + var(--safe-bottom));
+    }
+    .title-panel {
+      width: 100%;
+      max-height: 92dvh;
+      padding: 22px 24px 20px;
+      background: linear-gradient(165deg, rgba(10, 20, 46, 0.84), rgba(6, 12, 28, 0.90));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .title-panel .title-main {
+      font-size: clamp(18px, 2.35vw, 27px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* ============================================================
+       Result Screen Layout (Score table + large smiling Yozora art)
+       ============================================================ */
+    #result-screen {
+      background: radial-gradient(circle at 72% 42%, rgba(22, 40, 82, 0.72), rgba(5, 10, 24, 0.92));
+      padding: calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    }
+    .result-layout {
+      width: 100%;
+      max-width: min(96vw, 960px);
+      max-height: 94dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2.6vw, 32px);
+    }
+    .result-card {
+      flex: 1 1 430px;
+      width: auto;
+      max-width: 480px;
+      max-height: 90dvh;
+    }
+    .result-art-wrap {
+      flex: 0 1 410px;
+      height: min(84dvh, 620px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #result-yozora-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 20px rgba(164, 198, 255, 0.22));
+    }
+
+    /* Compact responsive adjustments for short landscape phones (e.g. 844x390) */
+    @media (max-height: 450px) {
+      .vstick-container {
+        width: 84px;
+        height: 84px;
+      }
+      .vstick-knob {
+        width: 34px;
+        height: 34px;
+        margin-left: -17px;
+        margin-top: -17px;
+      }
+      #focus-btn {
+        min-width: 84px;
+        min-height: 44px;
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      #left-controls {
+        left: calc(70px + var(--safe-left));
+        gap: 6px;
+        bottom: calc(8px + var(--safe-bottom));
+      }
+      #right-stick-wrap {
+        right: calc(72px + var(--safe-right));
+        bottom: calc(12px + var(--safe-bottom));
+      }
+      #zoom-track {
+        height: min(190px, 50dvh);
+        width: 44px;
+      }
+      #zoom-knob {
+        width: 36px;
+        height: 36px;
+        margin-left: -18px;
+      }
+      #draw-track {
+        height: min(200px, 54dvh);
+        width: 46px;
+      }
+      #hud-top {
+        top: calc(8px + var(--safe-top));
+      }
+      .hud-plate {
+        padding: 6px 10px;
+      }
+      #shot-feedback {
+        top: calc(60px + var(--safe-top));
+      }
+      #range-compass {
+        top: calc(56px + var(--safe-top));
+        width: min(44vw, 220px);
+        height: 22px;
+      }
+      #heart-cutin {
+        top: calc(52px + var(--safe-top));
+        width: min(56vw, 290px);
+      }
+      .jp-card {
+        padding: 14px 18px;
+      }
+      .btn-stack {
+        gap: 7px;
+        margin-top: 8px;
+      }
+      .jp-btn {
+        min-height: 44px;
+        padding: 7px 14px;
+        font-size: 15px;
+      }
+      /* Title screen in landscape phone: keep panel compact on left, Yozora clear on right */
+      #title-kv-img {
+        object-position: 72% 20%;
+      }
+      .title-content {
+        width: min(46vw, 355px);
+        margin-left: calc(14px + var(--safe-left));
+        padding: 6px 0;
+      }
+      .title-panel {
+        padding: 12px 15px 11px;
+      }
+      .title-panel .title-kicker {
+        font-size: 10px;
+        margin-bottom: 3px;
+      }
+      .title-panel .title-main {
+        font-size: clamp(16px, 2.3vw, 20px);
+      }
+      .title-panel .title-sub {
+        display: none;
+      }
+      .title-panel .gold-rule {
+        margin: 8px auto;
+      }
+      /* Result screen in landscape phone: crisp side-by-side, zero overlap */
+      .result-layout {
+        gap: 12px;
+        max-height: 94dvh;
+      }
+      .result-card {
+        flex: 1 1 52%;
+        max-width: 56vw;
+        padding: 10px 14px;
+      }
+      .result-card .title-kicker {
+        font-size: 11px;
+        margin-bottom: 2px;
+      }
+      .result-total-score {
+        font-size: 28px;
+        margin: 1px 0 6px;
+      }
+      .result-table {
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      .result-table th,
+      .result-table td {
+        padding: 4px 3px;
+      }
+      .result-art-wrap {
+        flex: 0 0 38vw;
+        height: 90dvh;
+      }
+    }
+
+    /* Portrait phone / narrow screen layout (e.g. 390x844) */
+    @media (max-width: 720px) and (orientation: portrait) {
+      /* Title screen portrait: show Yozora large & clear in upper half, title & buttons below her face */
+      #title-screen {
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      #title-kv-wrap {
+        inset: 0 0 auto 0;
+        height: 54dvh;
+      }
+      #title-kv-img {
+        object-position: 67% 16%;
+      }
+      #title-kv-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(5, 11, 26, 0.12) 0%,
+          rgba(5, 11, 26, 0.04) 55%,
+          rgba(6, 13, 30, 0.72) 86%,
+          rgba(6, 13, 31, 1) 100%
+        );
+      }
+      .title-content {
+        width: min(92vw, 420px);
+        margin-left: 0;
+        padding: 0 0 calc(16px + var(--safe-bottom));
+      }
+      .title-panel {
+        padding: 16px 18px 16px;
+      }
+      .title-panel .title-kicker {
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+      .title-panel .title-main {
+        font-size: clamp(19px, 5.4vw, 24px);
+      }
+      .title-panel .title-sub {
+        font-size: 12px;
+        margin-top: 6px;
+        line-height: 1.45;
+      }
+      .title-panel .gold-rule {
+        margin: 10px auto;
+      }
+      .title-panel .btn-stack {
+        gap: 9px;
+        margin-top: 10px;
+      }
+      .title-panel .jp-btn {
+        min-height: 46px;
+        padding: 10px 16px;
+        font-size: 16px;
+      }
+
+      /* Result screen portrait: Yozora smiling clearly on top, score breakdown + buttons below */
+      .result-layout {
+        flex-direction: column-reverse;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-height: 96dvh;
+      }
+      .result-art-wrap {
+        flex: 0 0 auto;
+        width: 100%;
+        height: min(34dvh, 285px);
+        align-items: flex-end;
+      }
+      #result-yozora-img {
+        height: 100%;
+        width: auto;
+        object-position: center top;
+      }
+      .result-card {
+        flex: 0 1 auto;
+        width: min(94vw, 430px);
+        max-width: 94vw;
+        max-height: 58dvh;
+        padding: 14px 16px;
+      }
+      .result-total-score {
+        font-size: 32px;
+        margin: 2px 0 8px;
+      }
+      .result-table {
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .result-table th,
+      .result-table td {
+        padding: 5px 3px;
+      }
+      .result-card .jp-btn {
+        min-height: 46px;
+        padding: 9px 12px;
+        font-size: 15px;
+      }
+    }
+
+    /* Portrait phone HUD adjustments */
+    @media (max-width: 440px) {
+      #heart-cutin {
+        top: calc(64px + var(--safe-top));
+        width: min(86vw, 330px);
+      }
+      .vstick-container {
+        width: 86px;
+        height: 86px;
+      }
+      .vstick-knob {
+        width: 34px;
+        height: 34px;
+        margin-left: -17px;
+        margin-top: -17px;
+      }
+      #focus-btn {
+        min-width: 86px;
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+      #zoom-bar-wrap {
+        left: calc(8px + var(--safe-left));
+      }
+      #zoom-track {
+        width: 44px;
+        height: min(210px, 36dvh);
+      }
+      #zoom-knob {
+        width: 36px;
+        height: 36px;
+        margin-left: -18px;
+      }
+      #left-controls {
+        left: calc(62px + var(--safe-left));
+        bottom: calc(14px + var(--safe-bottom));
+      }
+      #draw-bar-wrap {
+        right: calc(8px + var(--safe-right));
+      }
+      #draw-track {
+        width: 46px;
+        height: min(215px, 38dvh);
+      }
+      #right-stick-wrap {
+        right: calc(62px + var(--safe-right));
+        bottom: calc(20px + var(--safe-bottom));
+      }
+      #hud-top {
+        left: calc(10px + var(--safe-left));
+        right: calc(10px + var(--safe-right));
+        gap: 6px;
+      }
+      .hud-plate {
+        padding: 6px 10px;
+      }
+      #hud-status {
+        gap: 8px;
+      }
+      .hud-stat-value {
+        font-size: 15px;
+      }
+      #wind-speed-val {
+        font-size: 14px;
+      }
+      .wind-dial {
+        width: 30px;
+        height: 30px;
+      }
+      .hud-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <canvas id="trail-canvas" aria-hidden="true"></canvas>
+  <div id="scope-vignette"></div>
+
+  <!-- Crosshair Reticle + Distance / Elevation / Zoom readout -->
+  <div id="reticle-wrap">
+    <svg class="reticle-svg" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="14" fill="none" stroke="#e6c36a" stroke-width="1.4" stroke-opacity="0.88" />
+      <line x1="22" y1="2" x2="22" y2="14" stroke="#f7df99" stroke-width="1.6" />
+      <line x1="22" y1="30" x2="22" y2="42" stroke="#f7df99" stroke-width="1.6" />
+      <line x1="2" y1="22" x2="14" y2="22" stroke="#f7df99" stroke-width="1.6" />
+      <line x1="30" y1="22" x2="42" y2="22" stroke="#f7df99" stroke-width="1.6" />
+      <circle cx="22" cy="22" r="2.2" fill="#ff546e" />
+    </svg>
+    <div id="reticle-info">
+      <div class="info-row"><span class="info-label">距離</span><span class="info-val" id="reticle-dist">--m</span></div>
+      <div class="info-row"><span class="info-label">高低差</span><span class="info-val" id="reticle-elev">--m</span></div>
+      <div class="info-row hidden" id="reticle-mult-row"><span class="info-label">得点倍率</span><span class="info-val" id="reticle-score-mult">--</span></div>
+      <div class="info-row"><span class="info-label">拡大</span><span class="info-val" id="reticle-zoom">1.0x</span></div>
+    </div>
+  </div>
+
+  <!-- In-Game DOM HUD & Controls -->
+  <div id="hud-layer">
+    <div id="hud-top">
+      <div id="hud-status" class="hud-plate">
+        <div class="hud-stat">
+          <span class="hud-stat-label" id="hud-mode-label">3本モード</span>
+          <div id="hud-arrows-icons" aria-label="残り矢数"></div>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <span class="hud-stat-label">合計得点</span>
+          <span class="hud-stat-value" id="hud-score">0点</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div id="hud-wind" aria-label="風向と風速">
+          <div class="wind-dial" title="現在の視点に対する風の吹く向き">
+            <svg id="wind-arrow-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 L17.5 12.5 L13.8 11.4 L13.8 20.5 L10.2 20.5 L10.2 11.4 L6.5 12.5 Z" fill="#a9e4ff" stroke="#081326" stroke-width="0.9" />
+            </svg>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">風向・風速</span>
+            <span id="wind-speed-val">0.0m/s</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud-actions">
+        <button type="button" id="btn-sfx" class="hud-btn" aria-label="効果音切替">音 ON</button>
+        <button type="button" id="btn-hud-title" class="hud-btn">タイトル</button>
+      </div>
+    </div>
+
+    <!-- Subtle top-center range & direction compass -->
+    <div id="range-compass" aria-hidden="true">
+      <div id="range-compass-track"></div>
+    </div>
+
+    <!-- Shot Result Toast -->
+    <div id="shot-feedback" role="status" aria-live="polite">
+      <div class="fb-part" id="fb-part">胴体</div>
+      <div class="fb-meta" id="fb-meta">距離 10.0m ／ 高低差 ±0.0m ／ 合計倍率 1.00倍</div>
+      <div class="fb-score" id="fb-score">+30点</div>
+    </div>
+
+    <!-- Heart-hit guaranteed slide cut-in (top of screen: left slide-in -> short hold -> right slide-out) -->
+    <div id="heart-cutin" aria-hidden="true">
+      <div id="heart-cutin-inner">
+        <img class="heart-cutin-img active" data-cutin="yozora-front.png" src="assets/ui/yozora-front.png" alt="">
+        <img class="heart-cutin-img" data-cutin="yozora-release.png" src="assets/ui/yozora-release.png" alt="">
+        <img class="heart-cutin-img" data-cutin="yozora-side.png" src="assets/ui/yozora-side.png" alt="">
+      </div>
+    </div>
+
+    <!-- Left-edge: Independent Vertical Zoom Bar (top = 4.0x, bottom = 1.0x) -->
+    <div id="zoom-bar-wrap">
+      <div id="zoom-bar-val">1.0x</div>
+      <div id="zoom-track" aria-label="拡大倍率バー（上ほど拡大）">
+        <div id="zoom-fill"></div>
+        <div id="zoom-knob">倍</div>
+      </div>
+      <div id="zoom-hint">上ほど拡大</div>
+    </div>
+
+    <!-- Bottom-left: Sight Fine-Tune Stick + Focus Button directly beneath -->
+    <div id="left-controls">
+      <div id="sight-stick" class="vstick-container" aria-label="照準微調整スティック">
+        <div class="vstick-ring"></div>
+        <span class="vstick-label">照準</span>
+        <div id="sight-knob" class="vstick-knob"></div>
+      </div>
+      <button type="button" id="focus-btn" tabindex="-1" aria-label="集中（各矢1回・3秒間）">集中</button>
+    </div>
+
+    <!-- Bottom-right: Camera Look Stick -->
+    <div id="right-stick-wrap">
+      <div id="look-stick" class="vstick-container" aria-label="視点回転スティック">
+        <div class="vstick-ring"></div>
+        <span class="vstick-label">視点</span>
+        <div id="look-knob" class="vstick-knob"></div>
+      </div>
+    </div>
+
+    <!-- Right-edge: Independent Vertical Bow Draw Bar -->
+    <div id="draw-bar-wrap">
+      <div id="draw-bar-pct">0%</div>
+      <div id="draw-track" aria-label="弓の引き強さバー">
+        <div id="draw-fill"></div>
+        <div id="draw-knob">弓</div>
+      </div>
+      <div id="draw-hint">下へ引いて放す</div>
+    </div>
+
+    <!-- Desktop subtle controls hint -->
+    <div id="pc-hints">ドラッグ / 矢印：視点　WASD：照準　左バー / ホイール：1〜4倍拡大　Z：集中（各矢1回・3秒）　Space長押し：引いて射る</div>
+  </div>
+
+  <!-- Title Screen Overlay -->
+  <div id="title-screen" class="overlay-screen visible" data-gate="loading">
+    <div id="title-kv-wrap" aria-hidden="true">
+      <img id="title-kv-img" src="assets/ui/yozora-title-kv.png" alt="月夜の竹林で弓を構える夜空">
+      <div id="title-kv-scrim"></div>
+    </div>
+    <div class="title-content">
+      <div class="jp-card title-panel">
+        <div class="title-kicker">月夜の和風弓道スナイプ</div>
+        <h1 class="title-main">夜空のハートを穿つ流星⭐️</h1>
+        <p class="title-sub">満月の360度射場に佇む10m〜100mの静止＆振り子カカシ。<br>風・高低差・揺れを見極め、鮮紅のハートへ流星を呼び込め。</p>
+        <div class="gold-rule"></div>
+        <div class="btn-stack">
+          <button type="button" id="btn-mode-1" class="jp-btn" disabled>1本モード</button>
+          <button type="button" id="btn-mode-3" class="jp-btn primary" disabled>3本モード</button>
+          <button type="button" id="btn-howto" class="jp-btn secondary">遊び方</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How To Play Modal -->
+  <div id="howto-screen" class="overlay-screen">
+    <div class="jp-card">
+      <h2 class="title-main" style="font-size: 24px;">遊び方</h2>
+      <div class="gold-rule"></div>
+      <div class="howto-body">
+        <div class="howto-section">
+          <h3>タッチ操作（同時操作対応）</h3>
+          <ul>
+            <li><b>左端の縦バー（拡大）</b>：上へ動かすほど拡大し、1.0〜4.0倍を連続調整（狙っている方向はそのまま維持）</li>
+            <li><b>左下スティック（照準）</b>：画面内の十字サイトを微調整（離しても位置を維持）</li>
+            <li><b>集中ボタン（各矢1回・3秒間）</b>：押した瞬間から3秒間だけ呼吸による照準の揺れを約80%軽減（発射するとその瞬間に終了／次の矢で復活）</li>
+            <li><b>右下スティック（視点）</b>：360度水平・上下に視点を回転</li>
+            <li><b>右端の縦バー（弓）</b>：つまみを下へ引いて強さ0〜100%、離すと発射（タップのみや戻した場合は消費しません）</li>
+          </ul>
+        </div>
+        <div class="howto-section">
+          <h3>PC操作</h3>
+          <ul>
+            <li><b>マウスドラッグ / 矢印キー</b>：視点回転</li>
+            <li><b>W A S D</b>：十字サイトの微調整</li>
+            <li><b>左端バー / マウスホイール</b>：1.0〜4.0倍の連続拡大</li>
+            <li><b>Z キー</b>：集中を発動（各矢1回限り・3秒間だけ呼吸揺れを約80%軽減／発射で終了）</li>
+            <li><b>Space 長押し → 離す</b>：弓を引いて発射（短押しはキャンセル）</li>
+          </ul>
+        </div>
+        <div class="howto-section">
+          <h3>風・高低差・振り子・得点ルール</h3>
+          <ul>
+            <li><b>風向・風速</b>：1射ごとに風が変化。画面上の矢印は現在の視点に対して風が吹いていく向きを示し、遠距離ほど弾道が流されます</li>
+            <li><b>遠距離＆高低差</b>：10m〜100mの360度射場に平地・丘・櫓の的を配置。上部コンパスと照準横の距離・得点倍率表示を目安に狙いましょう</li>
+            <li><b>振り子カカシ（×2）</b>：上の支点から円弧で揺れる的（金色「振り子 ×2」表示）は、全命中部位で通常の距離×サイズ倍率にさらに<b>×2</b>されます</li>
+            <li><b>呼吸揺れ</b>：照準は呼吸のようにわずかに揺れ、発射方向と同期します。各矢1回・3秒間の「集中」で揺れを抑えて狙い澄ましましょう</li>
+            <li>基本点：<b>ハート 120</b> ／ <b>リンゴ 80</b> ／ <b>頭 50</b> ／ <b>胴体 30</b> ／ 外れ 0</li>
+            <li>獲得点 ＝ <b>基本点 × (距離m ÷ 10)<sup>1.5</sup> ÷ 的の実寸倍率（振り子はさらに ×2）</b>（最後に整数四捨五入・重複時は高い部位のみ採用）</li>
+            <li><b>ハート命中限定</b>で、発射時の特別カットインと着弾時の金色流星＆星屑演出が発生します⭐️</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-stack" style="margin-top: 16px;">
+        <button type="button" id="btn-howto-close" class="jp-btn primary">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Result Overlay -->
+  <div id="result-screen" class="overlay-screen">
+    <div class="result-layout">
+      <div class="jp-card result-card">
+        <div class="title-kicker" id="result-mode-title">3本モード 結果</div>
+        <div class="result-total-label">合計得点</div>
+        <div class="result-total-score" id="result-total">0点</div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>射</th>
+              <th>部位</th>
+              <th>距離</th>
+              <th>倍率</th>
+              <th>得点</th>
+            </tr>
+          </thead>
+          <tbody id="result-tbody"></tbody>
+        </table>
+        <div class="result-btn-row">
+          <button type="button" id="btn-retry" class="jp-btn primary">再挑戦</button>
+          <button type="button" id="btn-to-title" class="jp-btn">タイトルへ</button>
+        </div>
+      </div>
+      <div class="result-art-wrap" aria-hidden="true">
+        <img id="result-yozora-img" src="assets/ui/yozora-result.png" alt="射終えて柔らかく微笑む夜空">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready" content="portrait">
+  <title>キャプテン雪乃の大航海！</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"
+    }
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'NauticalMono';
+      src: url('assets/fonts/SpaceMono-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --navy-deep: #0b1830;
+      --navy-mid: #13284d;
+      --navy-panel: rgba(11, 24, 48, 0.88);
+      --gold: #f2c95e;
+      --gold-bright: #ffe591;
+      --gold-dark: #a67822;
+      --sky-light: #76d4ff;
+      --sky-pale: #d9f5ff;
+      --crimson: #e84545;
+      --emerald: #3cd48c;
+      --text-main: #f7fbff;
+      --font-jp: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', system-ui, -apple-system, sans-serif;
+      --font-num: 'NauticalMono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      background:
+        radial-gradient(circle at 50% 25%, #1c3d72 0%, #0b1830 70%, #060d1c 100%);
+      color: var(--text-main);
+      font-family: var(--font-jp);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle nautical chart grid on PC letterbox background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(to right, rgba(242, 201, 94, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 201, 94, 0.35) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* 9:16 portrait stage centered on PC, full fit on mobile */
+    #game-stage {
+      position: relative;
+      height: 100dvh;
+      aspect-ratio: 9 / 16;
+      max-width: 100vw;
+      max-height: 100dvh;
+      overflow: hidden;
+      background: #1a6b96;
+      box-shadow: 0 0 0 2px var(--gold-dark), 0 0 40px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      #game-stage {
+        width: 100vw;
+        height: 100dvh;
+        aspect-ratio: auto;
+        box-shadow: none;
+      }
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Shared Overlay Layer */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    .overlay.hidden {
+      display: none !important;
+    }
+
+    /* ============ TITLE SCREEN ============ */
+    #screen-title {
+      background:
+        linear-gradient(180deg,
+          rgba(78, 192, 245, 0.84) 0%,
+          rgba(146, 226, 255, 0.68) 38%,
+          rgba(16, 46, 86, 0.78) 72%,
+          rgba(9, 20, 42, 0.96) 100%);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    #screen-title::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 2px solid rgba(242, 201, 94, 0.75);
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 3px rgba(11, 24, 48, 0.35);
+    }
+
+    .compass-bg {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .title-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .title-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #0d1f3f, #1a3b72, #0d1f3f);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .title-main {
+      margin: 0;
+      font-size: clamp(22px, 5.4vw, 28px);
+      line-height: 1.15;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow:
+        0 2px 0 #0c1f42,
+        0 4px 10px rgba(8, 22, 48, 0.85),
+        0 0 18px rgba(118, 212, 255, 0.6);
+      letter-spacing: 0.03em;
+    }
+
+    .title-main span {
+      color: var(--gold-bright);
+    }
+
+    .title-portrait-wrap {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+    }
+
+    .title-portrait {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 8px 18px rgba(6, 18, 40, 0.65));
+      pointer-events: none;
+    }
+
+    .speech-bubble {
+      position: relative;
+      z-index: 3;
+      background: rgba(11, 25, 52, 0.92);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fffdf5;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .speech-bubble .speaker-tag {
+      display: inline-block;
+      color: var(--sky-light);
+      font-size: 11px;
+      margin-right: 4px;
+    }
+
+    .title-actions {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 2px 4px 2px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font-family: var(--font-jp);
+      font-weight: 900;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      border: 2px solid var(--gold);
+      min-height: 46px;
+      padding: 8px 14px;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffe07d 0%, #e5a92e 55%, #bf7f12 100%);
+      color: #0b1830;
+      border-color: #fff3c4;
+      font-size: 20px;
+      min-height: 54px;
+      box-shadow: 0 5px 0 #7a4e08, 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.72;
+      filter: grayscale(0.35);
+      cursor: wait;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #1b386b 0%, #0e2042 100%);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+      box-shadow: 0 3px 0 #071226;
+      font-size: 15px;
+    }
+
+    /* ============ HUD (PLAYING) ============ */
+    #hud {
+      pointer-events: none;
+      justify-content: space-between;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 8;
+    }
+
+    .hud-top-area {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .hud-row-main {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-plate {
+      background: rgba(9, 21, 44, 0.80);
+      border: 1.5px solid rgba(242, 201, 94, 0.78);
+      border-radius: 10px;
+      padding: 4px 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hp-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      justify-self: start;
+      min-width: 106px;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .hp-pips {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .hp-pip {
+      width: 14px;
+      height: 11px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #63f0aa, #21a666);
+      border: 1px solid #d5ffe9;
+      box-shadow: 0 0 6px rgba(60, 212, 140, 0.55);
+    }
+
+    .hp-pip.lost {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+    }
+
+    .timer-box {
+      text-align: center;
+      padding: 4px 12px;
+      min-width: 88px;
+    }
+
+    .timer-value {
+      font-family: var(--font-num);
+      font-size: 22px;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .timer-value.urgent {
+      color: #ff7070;
+    }
+
+    .pause-wrap {
+      justify-self: end;
+    }
+
+    #btn-pause {
+      pointer-events: auto;
+      min-width: 46px;
+      min-height: 44px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      background: rgba(11, 24, 48, 0.86);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .hud-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr;
+      gap: 5px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat-pill .val {
+      font-family: var(--font-num);
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    /* Mid HUD row: Alerts/Boss Bar on left, Mini-Radar on right */
+    .hud-mid-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .hud-alerts-col {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .boss-bar-card {
+      background: rgba(24, 10, 22, 0.84);
+      border: 1.5px solid #ff6b6b;
+      border-radius: 8px;
+      padding: 3px 7px;
+    }
+
+    .boss-bar-card.kraken {
+      background: rgba(28, 10, 42, 0.86);
+      border-color: #d480ff;
+    }
+
+    .boss-bar-card.hidden {
+      display: none;
+    }
+
+    .boss-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffd0d0;
+      margin-bottom: 2px;
+      line-height: 1.15;
+    }
+
+    .boss-bar-card.kraken .boss-bar-head {
+      color: #f0d4ff;
+    }
+
+    .boss-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .boss-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff3b3b, #ff9d3b);
+      transition: width 0.08s linear;
+    }
+
+    .boss-bar-fill.kraken {
+      background: linear-gradient(90deg, #983bff, #e56bff);
+    }
+
+    #event-banner {
+      background: linear-gradient(90deg, rgba(160, 22, 22, 0.92), rgba(215, 58, 38, 0.94));
+      border: 1.5px solid var(--gold-bright);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 10px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      line-height: 1.3;
+    }
+
+    #event-banner.hidden {
+      display: none;
+    }
+
+    #tcross-banner {
+      background: linear-gradient(90deg, rgba(245, 166, 20, 0.96), rgba(255, 224, 102, 0.96));
+      border: 2px solid #ffffff;
+      color: #161000;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 18px rgba(255, 215, 64, 0.85), 0 3px 10px rgba(0, 0, 0, 0.45);
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    #tcross-banner.hidden {
+      display: none;
+    }
+
+    /* Projected Auto-Lock Target Reticle */
+    #lock-reticle {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    #lock-reticle.hidden {
+      display: none;
+    }
+
+    .lock-reticle-ring {
+      position: absolute;
+      inset: 4px;
+      border: 2.5px solid #ff66b8;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 102, 184, 0.9), inset 0 0 8px rgba(255, 102, 184, 0.4);
+    }
+
+    #lock-reticle.kraken .lock-reticle-ring {
+      border-color: #df84ff;
+      box-shadow: 0 0 14px rgba(223, 132, 255, 0.95), inset 0 0 8px rgba(223, 132, 255, 0.45);
+    }
+
+    .lock-reticle-ring::before,
+    .lock-reticle-ring::after {
+      content: '';
+      position: absolute;
+      background: #fff4b8;
+    }
+
+    .lock-reticle-ring::before {
+      left: 50%;
+      top: -6px;
+      bottom: -6px;
+      width: 2px;
+      transform: translateX(-50%);
+    }
+
+    .lock-reticle-ring::after {
+      top: 50%;
+      left: -6px;
+      right: -6px;
+      height: 2px;
+      transform: translateY(-50%);
+    }
+
+    #lock-reticle-label {
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff6c2;
+      background: rgba(11, 20, 42, 0.86);
+      border: 1px solid #ff66b8;
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.25;
+    }
+
+    #lock-reticle.kraken #lock-reticle-label {
+      border-color: #df84ff;
+      color: #f6e0ff;
+    }
+
+    /* Mini-Radar */
+    .radar-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .radar-bezel {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, rgba(10, 32, 62, 0.88) 0%, rgba(5, 15, 34, 0.94) 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(118, 212, 255, 0.25);
+      overflow: hidden;
+    }
+
+    #radar-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .speed-chip {
+      background: rgba(9, 21, 44, 0.84);
+      border: 1px solid rgba(242, 201, 94, 0.7);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-family: var(--font-num);
+      font-size: 11px;
+      color: #aeeeff;
+      line-height: 1.3;
+    }
+
+    /* Countdown */
+    #countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    #countdown-overlay.hidden {
+      display: none;
+    }
+
+    .countdown-num {
+      font-family: var(--font-num);
+      font-size: 86px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 5px 0 #0b1830, 0 0 28px rgba(118, 212, 255, 0.85);
+      line-height: 1;
+    }
+
+    .countdown-sub {
+      margin-top: 8px;
+      background: rgba(11, 24, 48, 0.85);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    /* ============ BOTTOM CONTROL DECK ============ */
+    .control-deck {
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+
+    /* Horizontal steering rail + center Salvo Fire + Right camera stick & Auto-Lock */
+    #sticks-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .stick-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .steer-cluster {
+      margin-bottom: 12px;
+    }
+
+    .right-stick-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    /* Horizontal-only steering rail with round thumb knob */
+    .steer-rail {
+      pointer-events: auto;
+      position: relative;
+      width: clamp(108px, 31vw, 134px);
+      height: 48px;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, rgba(16, 40, 76, 0.90) 0%, rgba(8, 19, 40, 0.96) 100%);
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.62), 0 4px 12px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .steer-rail::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 6px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: rgba(6, 14, 30, 0.78);
+      border: 1px solid rgba(242, 201, 94, 0.32);
+      pointer-events: none;
+    }
+
+    .steer-rail::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(242, 201, 94, 0.35);
+      pointer-events: none;
+    }
+
+    .steer-rail .stick-dir.left {
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+    }
+
+    .steer-rail .stick-dir.right {
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+    }
+
+    .stick-pad {
+      pointer-events: auto;
+      position: relative;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(22, 54, 98, 0.72) 0%, rgba(9, 21, 44, 0.88) 78%, rgba(6, 14, 30, 0.94) 100%);
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .stick-pad::before,
+    .stick-pad::after {
+      content: '';
+      position: absolute;
+      background: rgba(242, 201, 94, 0.24);
+      pointer-events: none;
+    }
+
+    .stick-pad::before {
+      left: 50%;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      transform: translateX(-50%);
+    }
+
+    .stick-pad::after {
+      top: 50%;
+      left: 12px;
+      right: 12px;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    .stick-dir {
+      position: absolute;
+      font-size: 9px;
+      font-weight: 900;
+      color: rgba(255, 234, 174, 0.78);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .stick-dir.up { top: 6px; left: 50%; transform: translateX(-50%); }
+    .stick-dir.down { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .stick-dir.left { left: 6px; top: 50%; transform: translateY(-50%); }
+    .stick-dir.right { right: 6px; top: 50%; transform: translateY(-50%); }
+
+    .stick-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 38px;
+      height: 38px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffe694, #c48820 75%, #754a0a 100%);
+      border: 2px solid #fff8dc;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #0b1830;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #stick-cam-knob {
+      background: radial-gradient(circle at 35% 30%, #a8f0ff, #2792c8 75%, #0c456e 100%);
+      border-color: #e6fbff;
+      color: #041b30;
+    }
+
+    .stick-caption {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      background: rgba(9, 21, 44, 0.80);
+      border: 1px solid rgba(242, 201, 94, 0.6);
+      border-radius: 999px;
+      padding: 1px 10px;
+      line-height: 1.3;
+    }
+
+    /* Auto-Lock ON/OFF Toggle directly above right stick */
+    #btn-autolock {
+      pointer-events: auto;
+      width: 92px;
+      min-height: 44px;
+      padding: 4px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(22, 50, 96, 0.92), rgba(10, 24, 52, 0.95));
+      color: #d7ecff;
+      font-family: var(--font-jp);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 3px 0 #071226, 0 4px 10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    #btn-autolock:active {
+      transform: scale(0.95);
+    }
+
+    #btn-autolock .lock-title {
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    #btn-autolock .lock-state {
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #9bb8d6;
+    }
+
+    #btn-autolock.active {
+      background: linear-gradient(180deg, #ff5ca8 0%, #a81c6b 100%);
+      border-color: #ffe6f4;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #570a36, 0 0 18px rgba(255, 92, 168, 0.85);
+    }
+
+    #btn-autolock.active .lock-state {
+      color: #fff6b8;
+    }
+
+    /* Unified Salvo Fire ("一斉射撃") button centered between steering rail and camera stick */
+    #btn-salvo {
+      pointer-events: auto;
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 92px;
+      max-width: 132px;
+      min-height: 68px;
+      margin-bottom: 12px;
+      padding: 6px 6px 10px;
+      border-radius: 14px;
+      border: 2px solid #ffb347;
+      background: linear-gradient(180deg, #8a2c17 0%, #4d130b 100%);
+      color: #fff8e6;
+      font-family: var(--font-jp);
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 4px 0 #2b0804, 0 6px 14px rgba(0, 0, 0, 0.48);
+      transition: transform 0.06s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    #btn-salvo.pressed {
+      transform: translateY(2px) scale(0.96);
+    }
+
+    #btn-salvo .btn-title {
+      font-size: 16px;
+      line-height: 1.15;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    #btn-salvo .btn-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffd9a8;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    #btn-salvo.in-range {
+      background: linear-gradient(180deg, #e0531f 0%, #99240b 100%);
+      border-color: #ffe299;
+      box-shadow: 0 4px 0 #4d1004, 0 0 18px rgba(255, 138, 66, 0.9);
+    }
+
+    #btn-salvo.t-cross {
+      background: linear-gradient(180deg, #ffe26a 0%, #d96b12 100%);
+      border-color: #ffffff;
+      color: #1c0f00;
+      box-shadow: 0 4px 0 #6e3206, 0 0 22px rgba(255, 224, 102, 0.96);
+    }
+
+    #btn-salvo.t-cross .btn-sub {
+      color: #361700;
+    }
+
+    /* Bottom row: 3 large buttons (減速, ダッシュ, Uターン) */
+    #action-row {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .action-btn {
+      position: relative;
+      min-height: 68px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #1b3d73 0%, #0d2144 100%);
+      color: #ffffff;
+      font-family: var(--font-jp);
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px 10px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #071226, 0 6px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.06s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .action-btn.pressed {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    .action-btn .btn-title {
+      font-size: 16px;
+      line-height: 1.15;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .action-btn .btn-sub {
+      font-size: 11px;
+      font-weight: 800;
+      color: #b7dcff;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .btn-gauge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-gauge-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #5ed4ff, #ffe07d);
+      transition: width 0.05s linear;
+    }
+
+    /* Brake ("減速") button states */
+    #btn-brake {
+      background: linear-gradient(180deg, #1f487a 0%, #0e2445 100%);
+      border-color: #82c8ff;
+    }
+
+    #btn-brake.active {
+      background: linear-gradient(180deg, #49a6ff 0%, #1c5fb8 100%);
+      border-color: #e4f6ff;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0a2d61, 0 0 18px rgba(102, 186, 255, 0.9);
+    }
+
+    #btn-brake.active .btn-sub {
+      color: #e8f7ff;
+    }
+
+    /* Dash ("ダッシュ") button states */
+    #btn-dash {
+      background: linear-gradient(180deg, #1b5c78 0%, #0d3247 100%);
+      border-color: #76d4ff;
+    }
+
+    #btn-dash.ready {
+      background: linear-gradient(180deg, #32d2ff 0%, #117ec4 100%);
+      border-color: #e4f8ff;
+      color: #06182c;
+      box-shadow: 0 4px 0 #073859, 0 0 18px rgba(84, 214, 255, 0.85);
+    }
+
+    #btn-dash.ready .btn-sub {
+      color: #07223d;
+    }
+
+    #btn-dash.active {
+      background: linear-gradient(180deg, #fff099 0%, #f59e0b 100%);
+      border-color: #ffffff;
+      color: #211200;
+      box-shadow: 0 4px 0 #784200, 0 0 24px rgba(255, 224, 102, 0.98);
+    }
+
+    #btn-dash.active .btn-sub {
+      color: #3d2100;
+    }
+
+    /* U-Turn ("Uターン") button states */
+    #btn-uturn {
+      background: linear-gradient(180deg, #273e69 0%, #132240 100%);
+      border-color: #a6b8d6;
+    }
+
+    #btn-uturn.ready {
+      background: linear-gradient(180deg, #3bd69c 0%, #168761 100%);
+      border-color: #d9fff0;
+      color: #041f16;
+      box-shadow: 0 4px 0 #094530, 0 0 18px rgba(60, 212, 140, 0.8);
+    }
+
+    #btn-uturn.ready .btn-sub {
+      color: #05291d;
+    }
+
+    #btn-uturn.active {
+      background: linear-gradient(180deg, #fff099 0%, #32c986 100%);
+      border-color: #ffffff;
+      color: #052216;
+      box-shadow: 0 4px 0 #0d4a30, 0 0 22px rgba(120, 255, 194, 0.95);
+    }
+
+    #btn-uturn.active .btn-sub {
+      color: #083321;
+    }
+
+    #btn-uturn.cooldown {
+      opacity: 0.82;
+    }
+
+    #btn-uturn.cooldown .btn-sub {
+      color: #ffe299;
+      font-family: var(--font-num);
+    }
+
+    /* ============ MODALS (HOW TO / TOP 5 / PAUSE) ============ */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 13, 28, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.hidden {
+      display: none !important;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #13284d 0%, #0a1730 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      border-bottom: 1px solid rgba(242, 201, 94, 0.4);
+      padding-bottom: 8px;
+    }
+
+    .howto-section {
+      background: rgba(6, 15, 32, 0.55);
+      border: 1px solid rgba(118, 212, 255, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .howto-section h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      color: var(--sky-light);
+    }
+
+    .howto-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rank-item {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 15, 32, 0.65);
+      border: 1px solid rgba(242, 201, 94, 0.35);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .rank-item.highlight {
+      border-color: #ffe591;
+      background: rgba(242, 201, 94, 0.22);
+    }
+
+    .rank-num {
+      font-family: var(--font-num);
+      font-size: 16px;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    .rank-meta {
+      font-size: 11px;
+      color: #b7dcff;
+    }
+
+    .rank-score {
+      font-family: var(--font-num);
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .rank-empty {
+      text-align: center;
+      color: #b7dcff;
+      padding: 18px 8px;
+      font-size: 14px;
+    }
+
+    /* ============ RESULT SCREEN ============ */
+    #screen-result {
+      background:
+        linear-gradient(180deg,
+          rgba(26, 78, 134, 0.90) 0%,
+          rgba(12, 28, 56, 0.95) 55%,
+          rgba(7, 16, 34, 0.98) 100%);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    #screen-result::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 2px solid rgba(242, 201, 94, 0.72);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .result-head {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .result-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .result-hero {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 42%;
+      min-height: 190px;
+      max-height: 44%;
+    }
+
+    .result-portrait-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .result-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    .result-summary-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .result-quote {
+      background: rgba(11, 24, 48, 0.9);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fffdf5;
+    }
+
+    .breakdown-card {
+      background: rgba(7, 17, 36, 0.84);
+      border: 1.5px solid rgba(242, 201, 94, 0.55);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+    }
+
+    .bd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .bd-row .num {
+      font-family: var(--font-num);
+      font-size: 13px;
+      color: #e6f5ff;
+    }
+
+    .bd-row.total {
+      border-top: 1px solid rgba(242, 201, 94, 0.45);
+      margin-top: 2px;
+      padding-top: 4px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      font-size: 14px;
+    }
+
+    .bd-row.total .num {
+      font-size: 18px;
+      color: var(--gold-bright);
+    }
+
+    .result-rank-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(7, 17, 36, 0.78);
+      border: 1.5px solid rgba(242, 201, 94, 0.5);
+      border-radius: 12px;
+      padding: 7px 9px;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .result-rank-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .result-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .result-rank-list .rank-item {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .result-actions {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-stage">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <section id="screen-title" class="overlay">
+      <svg class="compass-bg" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#f2c95e" stroke-width="2" stroke-dasharray="4 4" />
+        <circle cx="100" cy="100" r="68" fill="none" stroke="#f2c95e" stroke-width="1.5" />
+        <polygon points="100,8 112,88 192,100 112,112 100,192 88,112 8,100 88,88" fill="#f2c95e" />
+        <polygon points="100,32 108,92 168,100 108,108 100,168 92,108 32,100 92,92" fill="#76d4ff" opacity="0.65" />
+      </svg>
+
+      <div class="title-header">
+        <div class="title-badge">360° 3D 海戦アクション</div>
+        <h1 class="title-main">キャプテン<span>雪乃</span>の大航海！</h1>
+      </div>
+
+      <div class="title-portrait-wrap">
+        <img src="assets/captain-yukino.png" alt="キャプテン雪乃" class="title-portrait">
+      </div>
+
+      <div class="speech-bubble">
+        <span class="speaker-tag">雪乃</span>「面舵いっぱーい！<br>丁字戦法でお宝ぜんぶいただくわよっ！」
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start" class="btn btn-primary" data-gate="loading" disabled>準備中...</button>
+        <div class="btn-row">
+          <button id="btn-howto" class="btn btn-secondary">遊び方</button>
+          <button id="btn-ranking" class="btn btn-secondary">トップ5</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAMEPLAY HUD ============ -->
+    <section id="hud" class="overlay hidden">
+      <div class="hud-top-area">
+        <div class="hud-row-main">
+          <div class="hud-plate hp-box">
+            <div class="hud-label">耐久 <span id="hud-hp-num">5/5</span></div>
+            <div class="hp-pips" id="hud-hp-pips">
+              <span class="hp-pip"></span>
+              <span class="hp-pip"></span>
+              <span class="hp-pip"></span>
+              <span class="hp-pip"></span>
+              <span class="hp-pip"></span>
+            </div>
+          </div>
+
+          <div class="hud-plate timer-box">
+            <div class="hud-label">残り時間</div>
+            <div id="hud-time" class="timer-value">90.0</div>
+          </div>
+
+          <div class="pause-wrap">
+            <button id="btn-pause" type="button">一時停止</button>
+          </div>
+        </div>
+
+        <div class="hud-stats-row">
+          <div class="hud-plate stat-pill">
+            <span class="hud-label">撃沈</span>
+            <span id="hud-sunk" class="val">0</span>
+          </div>
+          <div class="hud-plate stat-pill">
+            <span class="hud-label">財宝</span>
+            <span id="hud-treasure" class="val">0</span>
+          </div>
+          <div class="hud-plate stat-pill">
+            <span class="hud-label">スコア</span>
+            <span id="hud-score" class="val">0</span>
+          </div>
+        </div>
+
+        <div class="hud-mid-row">
+          <div class="hud-alerts-col">
+            <div id="boss-bar-flagship" class="boss-bar-card hidden">
+              <div class="boss-bar-head">
+                <span>敵旗艦</span>
+                <span id="boss-hp-flagship">100%</span>
+              </div>
+              <div class="boss-bar-track">
+                <div id="boss-fill-flagship" class="boss-bar-fill"></div>
+              </div>
+            </div>
+            <div id="boss-bar-kraken" class="boss-bar-card kraken hidden">
+              <div class="boss-bar-head">
+                <span>巨大クラーケン</span>
+                <span id="boss-hp-kraken">100%</span>
+              </div>
+              <div class="boss-bar-track">
+                <div id="boss-fill-kraken" class="boss-bar-fill kraken"></div>
+              </div>
+            </div>
+            <div id="event-banner" class="hidden">敵旗艦＆巨大クラーケンが出現！</div>
+            <div id="tcross-banner" class="hidden">丁字戦法！ダメージ2倍！</div>
+          </div>
+
+          <div class="radar-wrap">
+            <div class="radar-bezel" aria-label="小型レーダー">
+              <canvas id="radar-canvas" width="160" height="160"></canvas>
+            </div>
+            <div id="hud-speed" class="speed-chip">20 kt</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lock-reticle" class="hidden" aria-hidden="true">
+        <div class="lock-reticle-ring"></div>
+        <div id="lock-reticle-label">LOCK</div>
+      </div>
+
+      <div class="control-deck">
+        <div id="sticks-row">
+          <div class="stick-cluster steer-cluster">
+            <div id="stick-steer" class="steer-rail" role="slider" aria-label="左右操舵スライダー">
+              <span class="stick-dir left">◀</span>
+              <span class="stick-dir right">▶</span>
+              <div id="stick-steer-knob" class="stick-knob">舵</div>
+            </div>
+            <div class="stick-caption">操舵</div>
+          </div>
+
+          <button id="btn-salvo" type="button" aria-label="一斉射撃">
+            <span class="btn-title">一斉射撃</span>
+            <span id="sub-salvo" class="btn-sub">3方向連射</span>
+            <div class="btn-gauge"><div id="gauge-salvo" class="btn-gauge-fill"></div></div>
+          </button>
+
+          <div class="right-stick-col">
+            <button id="btn-autolock" type="button" aria-label="自動ロック切替">
+              <span class="lock-title">自動ロック</span>
+              <span id="autolock-state" class="lock-state">OFF</span>
+            </button>
+            <div class="stick-cluster">
+              <div id="stick-cam" class="stick-pad" role="application" aria-label="視点スティック">
+                <span class="stick-dir up">俯角</span>
+                <span class="stick-dir down">水平</span>
+                <span class="stick-dir left">◀</span>
+                <span class="stick-dir right">▶</span>
+                <div id="stick-cam-knob" class="stick-knob">視</div>
+              </div>
+              <div class="stick-caption">視点</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="action-row">
+          <button id="btn-brake" class="action-btn" type="button" aria-label="減速">
+            <span class="btn-title">減速</span>
+            <span id="sub-brake" class="btn-sub">押す間 35%</span>
+            <div class="btn-gauge"><div id="gauge-brake" class="btn-gauge-fill"></div></div>
+          </button>
+
+          <button id="btn-dash" class="action-btn ready" type="button" aria-label="ダッシュ">
+            <span class="btn-title">ダッシュ</span>
+            <span id="sub-dash" class="btn-sub">準備OK</span>
+            <div class="btn-gauge"><div id="gauge-dash" class="btn-gauge-fill"></div></div>
+          </button>
+
+          <button id="btn-uturn" class="action-btn ready" type="button" aria-label="Uターン">
+            <span class="btn-title">Uターン</span>
+            <span id="sub-uturn" class="btn-sub">180°反転</span>
+            <div class="btn-gauge"><div id="gauge-uturn" class="btn-gauge-fill"></div></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COUNTDOWN OVERLAY ============ -->
+    <div id="countdown-overlay" class="hidden">
+      <div id="countdown-num" class="countdown-num">3</div>
+      <div id="countdown-sub" class="countdown-sub">出航準備！</div>
+    </div>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="screen-result" class="overlay hidden">
+      <div class="result-head">
+        <h2 id="result-title" class="result-title">航海終了！</h2>
+      </div>
+
+      <div class="result-hero">
+        <div class="result-portrait-wrap">
+          <img src="assets/captain-yukino.png" alt="キャプテン雪乃" class="result-portrait">
+        </div>
+        <div class="result-summary-col">
+          <div id="result-quote" class="result-quote">「お宝ザクザク！ 次も大勝利よっ！」</div>
+          <div class="breakdown-card">
+            <div class="bd-row">
+              <span>撃沈スコア (<span id="res-sunk-count">0</span>隻)</span>
+              <span id="res-sunk-score" class="num">0</span>
+            </div>
+            <div class="bd-row">
+              <span>財宝スコア (<span id="res-treasure-count">0</span>個)</span>
+              <span id="res-treasure-score" class="num">0</span>
+            </div>
+            <div class="bd-row">
+              <span id="res-boss-label">ボス撃破ボーナス</span>
+              <span id="res-boss-score" class="num">0</span>
+            </div>
+            <div class="bd-row">
+              <span>生存ボーナス</span>
+              <span id="res-survive-score" class="num">0</span>
+            </div>
+            <div class="bd-row total">
+              <span>合計スコア</span>
+              <span id="res-total-score" class="num">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-rank-box">
+        <div class="result-rank-title">端末内 トップ5 記録</div>
+        <div id="result-rank-list" class="result-rank-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-retry" class="btn btn-primary" style="min-height:48px;font-size:17px;">再挑戦</button>
+        <button id="btn-to-title" class="btn btn-secondary">タイトルへ</button>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO PLAY MODAL ============ -->
+    <div id="modal-howto" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">遊び方</h2>
+        <div class="howto-section">
+          <h3>スマホ・タッチ操作（同時操作対応）</h3>
+          <ul>
+            <li><strong>左スライド「操舵」</strong>：横長レールを左右に動かして旋回。離すと現在の針路を維持</li>
+            <li><strong>右スティック「視点」</strong>：360°自由にカメラ旋回＆俯角調節。直上の<strong>「自動ロック ON/OFF」</strong>で最寄りの敵を追尾（ロック中も針路とカメラは独立・右スティック操作で手動復帰）</li>
+            <li><strong>一斉射撃（中央）</strong>：左・正面（船首±25°補助）・右の3方向へ同時発射！長押しで連射</li>
+            <li><strong>減速・ダッシュ・Uターン（最下段）</strong>：<strong>減速</strong>は押している間だけ巡航の35%まで落として小回り旋回、<strong>ダッシュ</strong>は2秒間倍速＆無敵＋宝箱吸引（6秒再充填）、<strong>Uターン</strong>は1タップで約0.8秒かけて180°反転（再使用3秒）</li>
+          </ul>
+        </div>
+        <div class="howto-section">
+          <h3>PC キーボード操作</h3>
+          <ul>
+            <li><strong>A / D</strong>：左右旋回　<strong>Z</strong>：減速（押す間35%）</li>
+            <li><strong>矢印キー</strong>：視点旋回＆俯角　<strong>C</strong>：自動ロック ON/OFF</li>
+            <li><strong>F</strong>：一斉射撃（長押し3方向連射）　<strong>Space</strong>：ダッシュ　<strong>X</strong>：Uターン</li>
+          </ul>
+        </div>
+        <div class="howto-section">
+          <h3>360° 海戦＆丁字戦法（90秒バトル）</h3>
+          <ul>
+            <li>障害物ゼロの大海原！ 船体の真横<strong>±45°</strong>（淡い水色の扇形）＋正面<strong>±25°</strong>へ一斉射撃（カメラ向きから独立）</li>
+            <li>敵船の<strong>船首・船尾側から横腹を向けて撃つ</strong>と<strong>「丁字戦法」でダメージ2倍！</strong></li>
+            <li><strong>ダッシュ</strong>は2秒間倍速＆無敵＋宝箱吸引（6秒再充填）。右上レーダーで敵艦・旗艦・紫のクラーケンを確認！</li>
+            <li>残り25秒で<strong>敵旗艦</strong>と<strong>巨大クラーケン</strong>が同時出現！ クラーケンの<strong>赤い水面予告円（1.6秒）</strong>は移動回避かダッシュ無敵でしのぎ、両ボス撃破を目指せ！</li>
+          </ul>
+        </div>
+        <button id="btn-close-howto" class="btn btn-primary" style="min-height:46px;font-size:16px;">とじる</button>
+      </div>
+    </div>
+
+    <!-- ============ TOP 5 MODAL ============ -->
+    <div id="modal-ranking" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">トップ5 記録</h2>
+        <div id="modal-rank-list" class="rank-list"></div>
+        <button id="btn-close-ranking" class="btn btn-primary" style="min-height:46px;font-size:16px;">とじる</button>
+      </div>
+    </div>
+
+    <!-- ============ PAUSE MODAL ============ -->
+    <div id="modal-pause" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">一時停止</h2>
+        <button id="btn-resume" class="btn btn-primary" style="min-height:50px;font-size:18px;">再開</button>
+        <button id="btn-pause-retry" class="btn btn-secondary">再挑戦</button>
+        <button id="btn-pause-title" class="btn btn-secondary">タイトルへ</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/bundle.js"></script>
+</body>
+</html>

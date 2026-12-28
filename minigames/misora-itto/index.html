@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready" content="portrait">
+  <title>美空の一刀入魂！</title>
+  <style>
+    :root {
+      --sumi: #121a2a;
+      --sumi-deep: #0b111d;
+      --ai: #1c2942;
+      --ai-soft: rgba(20, 30, 50, 0.84);
+      --gold: #d8b566;
+      --gold-bright: #f4dc96;
+      --gold-dim: rgba(216, 181, 102, 0.45);
+      --washi: #f7f2e7;
+      --washi-muted: #d8cfbe;
+      --shu: #c9382b;
+      --shu-bright: #e74233;
+      --font-serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", "MS PMincho", Georgia, serif;
+      --font-sans: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Meiryo", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1d273b 0%, #0b101b 75%, #070a12 100%);
+      color: var(--washi);
+      font-family: var(--font-serif);
+      touch-action: none;
+    }
+
+    #viewport-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+
+    #stage {
+      position: relative;
+      container-type: size;
+      /* 9:16 vertical stage scaled to fit viewport height on PC and full screen on portrait phones */
+      height: min(100dvh, calc(100vw * 16 / 9));
+      width: min(100vw, calc(100dvh * 9 / 16));
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background: #141d2e;
+      box-shadow: 0 0 0 1px rgba(216, 181, 102, 0.25), 0 24px 72px rgba(0, 0, 0, 0.72);
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Overlay container: never blocks canvas pointerdown unless on an interactive element */
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3.2cqh 4.5cqi 3.6cqh;
+      z-index: 10;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== TITLE SCREEN ===== */
+    #title-screen {
+      justify-content: space-between;
+    }
+
+    .title-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.7cqh;
+    }
+
+    .title-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 11px;
+      background: rgba(18, 26, 42, 0.76);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      font-size: clamp(10px, 1.55cqh, 13px);
+      letter-spacing: 0.2em;
+      color: var(--gold-bright);
+    }
+
+    .title-main-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 6px 12px 7px;
+      background: linear-gradient(180deg, rgba(16, 24, 40, 0.8) 0%, rgba(16, 24, 40, 0.52) 100%);
+      border-top: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .title-main {
+      margin: 0;
+      font-size: clamp(18px, 6.8cqi, 32px);
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      line-height: 1.2;
+      color: var(--washi);
+      text-shadow: 0 2px 10px rgba(10, 14, 24, 0.9), 0 0 18px rgba(216, 181, 102, 0.25);
+      white-space: nowrap;
+    }
+
+    .hanko-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 26px;
+      border: 2px solid var(--shu-bright);
+      border-radius: 4px;
+      color: var(--shu-bright);
+      background: rgba(201, 56, 43, 0.16);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: 0;
+      flex-shrink: 0;
+      margin-left: 7px;
+      box-shadow: inset 0 0 6px rgba(231, 66, 51, 0.25);
+    }
+
+    .best-record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      background: rgba(15, 22, 36, 0.82);
+      border: 1px solid rgba(216, 181, 102, 0.55);
+      border-radius: 4px;
+      font-size: clamp(11px, 1.55cqh, 13px);
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+    }
+
+    .best-record-pill .label {
+      color: var(--washi-muted);
+      font-size: 0.9em;
+    }
+
+    .title-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 1.0cqh;
+      width: 100%;
+    }
+
+    .misora-quote-box {
+      position: relative;
+      padding: 7px 11px;
+      background: linear-gradient(135deg, rgba(16, 24, 40, 0.88), rgba(26, 38, 60, 0.84));
+      border: 1px solid var(--gold-dim);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    .misora-quote-name {
+      display: inline-block;
+      font-size: clamp(10px, 1.4cqh, 12px);
+      color: var(--gold-bright);
+      letter-spacing: 0.16em;
+      margin-bottom: 1px;
+    }
+
+    .misora-quote-text {
+      margin: 0;
+      font-size: clamp(11.5px, 1.65cqh, 14.5px);
+      line-height: 1.38;
+      color: var(--washi);
+      letter-spacing: 0.04em;
+    }
+
+    .menu-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9cqh;
+      pointer-events: auto;
+    }
+
+    .menu-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2cqi;
+    }
+
+    .wa-btn {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(28, 42, 68, 0.94) 0%, rgba(15, 23, 39, 0.96) 100%);
+      color: var(--washi);
+      font-family: var(--font-serif);
+      font-size: clamp(13px, 3.6cqi, 16.5px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(244, 220, 150, 0.25);
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .wa-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .wa-btn.primary {
+      background: linear-gradient(180deg, #a62c22 0%, #781d17 100%);
+      border-color: var(--gold-bright);
+      color: #fffaf0;
+      font-size: clamp(15px, 4.3cqi, 19px);
+      min-height: 46px;
+      letter-spacing: 0.16em;
+      box-shadow: 0 7px 20px rgba(120, 29, 23, 0.5), inset 0 1px 0 rgba(255, 235, 190, 0.35);
+    }
+
+    .wa-btn.secondary {
+      background: linear-gradient(180deg, rgba(30, 46, 74, 0.94) 0%, rgba(16, 25, 42, 0.96) 100%);
+    }
+
+    .wa-btn.gauntlet {
+      background: linear-gradient(180deg, rgba(56, 36, 62, 0.94) 0%, rgba(28, 19, 36, 0.96) 100%);
+      border-color: #e6c477;
+    }
+
+    .wa-btn.subtle {
+      border-color: rgba(216, 181, 102, 0.6);
+      background: rgba(15, 22, 36, 0.88);
+    }
+
+    .btn-seal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(244, 220, 150, 0.7);
+      flex-shrink: 0;
+    }
+
+    /* ===== MATCH HUD ===== */
+    #match-hud {
+      justify-content: flex-start;
+      padding: 2.8cqh 4cqi;
+    }
+
+    .match-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .match-status-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 10px;
+      background: rgba(15, 22, 36, 0.8);
+      border: 1px solid var(--gold-dim);
+      border-radius: 4px;
+      backdrop-filter: blur(2px);
+      max-width: calc(100% - 76px);
+    }
+
+    .match-mode-label {
+      font-size: clamp(12px, 1.7cqh, 15px);
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+    }
+
+    .match-opponent-label {
+      font-size: clamp(11px, 1.5cqh, 13.5px);
+      color: var(--washi);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .round-pips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 1px;
+    }
+
+    .round-pip {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-dim);
+      background: rgba(15, 22, 36, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--washi-muted);
+    }
+
+    .round-pip.current {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(244, 220, 150, 0.55);
+      color: var(--gold-bright);
+    }
+
+    .round-pip.win {
+      border-color: var(--shu-bright);
+      background: rgba(201, 56, 43, 0.85);
+      color: #fff;
+    }
+
+    .round-pip.loss {
+      border-color: #6b7b95;
+      background: rgba(38, 48, 66, 0.9);
+      color: #aeb8ca;
+    }
+
+    .abort-btn {
+      pointer-events: auto;
+      min-width: 62px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(216, 181, 102, 0.65);
+      background: rgba(14, 21, 35, 0.86);
+      color: var(--washi);
+      font-family: var(--font-serif);
+      font-size: clamp(12px, 1.7cqh, 14px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .abort-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== RESULT SCREEN ===== */
+    #result-screen {
+      justify-content: space-between;
+    }
+
+    .result-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      background: rgba(14, 21, 36, 0.88);
+      border-top: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+    }
+
+    .result-stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      border: 2px solid var(--shu-bright);
+      background: rgba(201, 56, 43, 0.18);
+      color: var(--shu-bright);
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .result-stamp-badge.loss {
+      border-color: #8f9db5;
+      background: rgba(45, 58, 82, 0.45);
+      color: #d6deeb;
+    }
+
+    .result-heading {
+      margin: 0;
+      font-size: clamp(16px, 4.6cqi, 24px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--washi);
+      white-space: nowrap;
+    }
+
+    .result-new-best {
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b83226, #d94a38);
+      border: 1px solid var(--gold-bright);
+      color: #fff9ec;
+      font-size: clamp(11px, 1.55cqh, 13px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      box-shadow: 0 4px 14px rgba(201, 56, 43, 0.55);
+    }
+
+    .result-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 1.0cqh;
+      width: 100%;
+    }
+
+    .result-card {
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(14, 21, 36, 0.93) 0%, rgba(19, 29, 48, 0.93) 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .result-main-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(216, 181, 102, 0.25);
+    }
+
+    .result-time-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .result-metric-label {
+      font-size: clamp(10.5px, 1.45cqh, 12.5px);
+      color: var(--washi-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .result-time-value {
+      font-size: clamp(21px, 3.4cqh, 31px);
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-rank-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+    }
+
+    .result-rank-value {
+      font-size: clamp(16px, 2.4cqh, 22px);
+      font-weight: 700;
+      color: var(--washi);
+      letter-spacing: 0.1em;
+    }
+
+    .result-sub-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(11px, 1.5cqh, 13px);
+      color: var(--washi-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .five-round-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      margin-top: 1px;
+    }
+
+    .five-round-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: clamp(11px, 1.5cqh, 13px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .five-round-row .r-idx {
+      color: var(--gold);
+      min-width: 72px;
+      white-space: nowrap;
+    }
+
+    .five-round-row .r-time {
+      color: var(--washi);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .five-round-row .r-mark {
+      font-weight: 700;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .five-round-row .r-mark.win {
+      color: #f47c6e;
+    }
+
+    .five-round-row .r-mark.loss {
+      color: #9ba8bf;
+    }
+
+    .result-comment {
+      margin: 0;
+      font-size: clamp(11.5px, 1.58cqh, 13.5px);
+      line-height: 1.42;
+      color: var(--washi);
+      padding-top: 4px;
+      border-top: 1px solid rgba(216, 181, 102, 0.2);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.2cqi;
+      pointer-events: auto;
+    }
+
+    .result-actions.three-actions {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 0.9cqh;
+    }
+
+    .result-actions.three-actions #btn-retry {
+      grid-column: 1 / -1;
+    }
+
+    /* ===== ROSTER SELECT MODAL (一発勝負 / 指名稽古) ===== */
+    #roster-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(8, 12, 22, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3.2cqh 4cqi;
+      pointer-events: auto;
+    }
+
+    .roster-panel {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #172238 0%, #0f1728 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 12px 10px 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .roster-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--gold-dim);
+      flex-shrink: 0;
+    }
+
+    .roster-title {
+      margin: 0;
+      font-size: clamp(15px, 4.4cqi, 21px);
+      color: var(--gold-bright);
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .roster-sub {
+      margin: 0;
+      font-size: clamp(11px, 1.45cqh, 13px);
+      color: var(--washi-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .roster-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      padding: 2px 2px 4px;
+    }
+
+    .roster-card {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      padding: 6px 4px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(216, 181, 102, 0.45);
+      background: linear-gradient(180deg, rgba(28, 42, 68, 0.88) 0%, rgba(14, 21, 36, 0.94) 100%);
+      color: var(--washi);
+      font-family: var(--font-serif);
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .roster-card:active {
+      transform: scale(0.96);
+      border-color: var(--gold-bright);
+    }
+
+    .roster-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: contain;
+      background: radial-gradient(circle at 50% 55%, rgba(255, 245, 220, 0.14) 0%, rgba(14, 21, 36, 0) 72%);
+      border-radius: 3px;
+    }
+
+    .roster-name {
+      font-size: clamp(12.5px, 3.4cqi, 15px);
+      font-weight: 700;
+      color: var(--washi);
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .roster-tag {
+      font-size: clamp(9.5px, 2.4cqi, 11px);
+      color: var(--gold-bright);
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .roster-card-random {
+      border-color: rgba(244, 220, 150, 0.78);
+      background: linear-gradient(180deg, rgba(132, 34, 28, 0.9) 0%, rgba(36, 20, 34, 0.96) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.28);
+    }
+
+    .roster-random-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(244, 220, 150, 0.24) 0%, rgba(201, 56, 43, 0.12) 48%, rgba(14, 21, 36, 0) 74%);
+    }
+
+    .roster-random-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 220, 150, 0.8);
+      background: rgba(15, 22, 36, 0.55);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 8.5cqi, 40px);
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 0 14px rgba(244, 220, 150, 0.45);
+      box-shadow: inset 0 0 10px rgba(244, 220, 150, 0.2);
+    }
+
+    .roster-footer {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .roster-footer .wa-btn {
+      width: 100%;
+    }
+
+    /* ===== HOW TO PLAY MODAL ===== */
+    #howto-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(8, 12, 22, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4cqh 4.5cqi;
+      pointer-events: auto;
+    }
+
+    .howto-panel {
+      width: 100%;
+      max-height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: linear-gradient(180deg, #172238 0%, #101829 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 15px 14px 14px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .howto-title {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(18px, 2.6cqh, 23px);
+      color: var(--gold-bright);
+      letter-spacing: 0.2em;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .howto-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: clamp(12px, 1.65cqh, 14.5px);
+      line-height: 1.5;
+      color: var(--washi);
+    }
+
+    .howto-section h3 {
+      margin: 0;
+      font-size: clamp(13px, 1.8cqh, 15.5px);
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .howto-section p {
+      margin: 0;
+    }
+
+    .rank-table {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 12px;
+      padding: 7px 10px;
+      background: rgba(10, 16, 28, 0.65);
+      border: 1px solid rgba(216, 181, 102, 0.28);
+      border-radius: 4px;
+      font-size: clamp(11.5px, 1.55cqh, 13.5px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-table .rt-time {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .rank-table .rt-name {
+      color: var(--washi);
+    }
+
+    .accent-shu {
+      color: #ff6b5e;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport-shell">
+    <div id="stage">
+      <canvas id="game-canvas" aria-label="美空の一刀入魂！"></canvas>
+
+      <!-- Title Screen Overlay -->
+      <div id="title-screen" class="overlay-layer">
+        <div class="title-header">
+          <div class="title-badge-row">朝の道場・十四人の居合見切り</div>
+          <div class="title-main-wrap">
+            <h1 class="title-main">美空の一刀入魂！</h1>
+            <span class="hanko-seal" aria-hidden="true"><span>一</span><span>刀</span></span>
+          </div>
+          <div id="title-best-record" class="best-record-pill hidden">
+            <span class="label">自己最速記録</span>
+            <span id="title-best-value">0.000秒</span>
+          </div>
+        </div>
+
+        <div class="title-footer">
+          <div class="misora-quote-box">
+            <div class="misora-quote-name">美空</div>
+            <p class="misora-quote-text">「フェイントに惑わず、本命の踏み込み頂点の『！』を見切ってくださいね」</p>
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-single" class="wa-btn primary" type="button">
+              <span class="btn-seal-dot" aria-hidden="true"></span>
+              <span>一発勝負</span>
+            </button>
+            <div class="menu-sub-row">
+              <button id="btn-five" class="wa-btn secondary" type="button">五番稽古</button>
+              <button id="btn-gauntlet3" class="wa-btn gauntlet" type="button">ランダム3人抜き</button>
+            </div>
+            <div class="menu-sub-row">
+              <button id="btn-roster" class="wa-btn secondary" type="button">指名稽古</button>
+              <button id="btn-howto" class="wa-btn subtle" type="button">遊び方</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Match HUD Overlay -->
+      <div id="match-hud" class="overlay-layer hidden">
+        <div class="match-top-bar">
+          <div class="match-status-box">
+            <div id="hud-mode-label" class="match-mode-label">一発勝負</div>
+            <div id="hud-opponent-label" class="match-opponent-label">相手：美空</div>
+            <div id="hud-round-pips" class="round-pips hidden"></div>
+          </div>
+          <button id="btn-abort" class="abort-btn" type="button">中断</button>
+        </div>
+      </div>
+
+      <!-- Result Screen Overlay -->
+      <div id="result-screen" class="overlay-layer hidden">
+        <div class="result-top">
+          <div class="result-banner">
+            <span id="result-stamp-badge" class="result-stamp-badge">勝</span>
+            <h2 id="result-heading" class="result-heading">見切り成功</h2>
+          </div>
+          <div id="result-new-best" class="result-new-best hidden">自己最速記録 更新！</div>
+        </div>
+
+        <div class="result-bottom">
+          <div class="result-card">
+            <div class="result-main-metrics">
+              <div class="result-time-group">
+                <span id="result-metric-label" class="result-metric-label">反応タイム</span>
+                <span id="result-time-value" class="result-time-value">0.184秒</span>
+              </div>
+              <div class="result-rank-box">
+                <span class="result-metric-label">段位・評価</span>
+                <span id="result-rank-value" class="result-rank-value">達人</span>
+              </div>
+            </div>
+
+            <div class="result-sub-line">
+              <span id="result-summary-left">勝利条件：0.300秒以内</span>
+              <span id="result-best-right">自己最速：—</span>
+            </div>
+
+            <div id="five-round-list" class="five-round-list hidden"></div>
+
+            <p id="result-comment" class="result-comment"></p>
+          </div>
+
+          <div id="result-actions" class="result-actions">
+            <button id="btn-retry" class="wa-btn primary" type="button">もう一度</button>
+            <button id="btn-change-opponent" class="wa-btn secondary hidden" type="button">相手を変える</button>
+            <button id="btn-to-title" class="wa-btn subtle" type="button">タイトルへ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roster Select Modal (一発勝負 / 指名稽古) -->
+      <div id="roster-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="roster-title">
+        <div class="roster-panel">
+          <div class="roster-header">
+            <h2 id="roster-title" class="roster-title">指名稽古</h2>
+            <p id="roster-sub" class="roster-sub">十四人の道場生から対戦相手を選んでください</p>
+          </div>
+          <div id="roster-grid" class="roster-grid"></div>
+          <div class="roster-footer">
+            <button id="btn-roster-close" class="wa-btn subtle" type="button">戻る</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How To Play Modal (遊び方) -->
+      <div id="howto-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+        <div class="howto-panel">
+          <h2 id="howto-title" class="howto-title">遊び方</h2>
+
+          <div class="howto-section">
+            <h3>一、踏み込みの頂点の赤い「！」を見切れ</h3>
+            <p>「構え…」の間、相手は前後に足運びしながら間合いを計り、本命の<strong>踏み込みの頂点</strong>で<span class="accent-shu">朱色の大きな「！」</span>が光ります。光った瞬間に画面タップ（PCはクリックまたはSpaceキー）で一太刀を放ちます。</p>
+          </div>
+
+          <div class="howto-section">
+            <h3>二、フェイントと早押し（お手付き）に注意</h3>
+            <p>相手ごとに待ち時間やクセが異なります。偽の踏み込み・目元カットイン・白い花びらなどの<strong>フェイント</strong>では赤い「！」は出ません。赤い「！」より先に押すと「お手付き」で即負けになります。</p>
+          </div>
+
+          <div class="howto-section">
+            <h3>三、四つの稽古モード</h3>
+            <p><strong>一発勝負</strong>：14人の中から好きな相手を選んで挑む1戦限りの真剣勝負。<br>
+               <strong>五番稽古</strong>：美空と5番勝負（3勝以上で勝ち越し）。<br>
+               <strong>ランダム3人抜き</strong>：14人からランダムに選ばれた3人と連戦し、3連勝で制覇！<br>
+               <strong>指名稽古</strong>：14人の中から好きな相手を指名して一騎打ち。</p>
+          </div>
+
+          <div class="howto-section">
+            <h3>四、勝敗と段位</h3>
+            <p><strong>0.300秒以内</strong>で勝利（2.000秒無反応で時間切れ）。</p>
+            <div class="rank-table">
+              <span class="rt-time">0.150秒以下</span><span class="rt-name">神速</span>
+              <span class="rt-time">0.200秒以下</span><span class="rt-name">達人</span>
+              <span class="rt-time">0.250秒以下</span><span class="rt-name">剣豪</span>
+              <span class="rt-time">0.300秒以下</span><span class="rt-name">有段者</span>
+              <span class="rt-time">0.301秒以上</span><span class="rt-name">修行あるのみ</span>
+            </div>
+          </div>
+
+          <button id="btn-howto-close" class="wa-btn primary" type="button">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="dist/bundle.js"></script>
+<script>
+    // Changing panels on pointerdown can retarget the touch click to a new button.
+    let pressedButton = null;
+    document.addEventListener('pointerdown', event => {
+      pressedButton = event.target.closest('button');
+    }, true);
+    document.addEventListener('pointercancel', () => { pressedButton = null; }, true);
+    document.addEventListener('click', event => {
+      const opener = pressedButton;
+      pressedButton = null;
+      if (opener && event.detail > 0 && !opener.contains(event.target)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+  </script>
+</body>
+</html>

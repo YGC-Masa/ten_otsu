@@ -1,0 +1,270 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>荒野のマナカ</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:repeating-linear-gradient(90deg,#321e20,#3b2422 4px,#482a23 100px,#24191c 104px);height:100vh;height:100dvh;display:grid;place-items:center}
+main{position:relative;width:min(100vw,60vh);width:min(100vw,60dvh);aspect-ratio:3/5;container-type:inline-size;box-shadow:0 0 55px #160b0b;color:#fff4cf}
+canvas{width:100%;height:100%;display:block;cursor:crosshair}
+button{position:absolute;border:0;cursor:pointer;color:inherit;background:#3b2021;font:bold 4cqw system-ui;border-radius:2cqw}
+button:active{transform:translateY(2px)}
+#go{bottom:10%;width:74%;height:9%;left:13%;background:#b83322;border:3px solid #ffda86;outline:3px solid #371d18;box-shadow:0 7px #34181b;font-size:5.2cqw;letter-spacing:.1em}
+#alt{bottom:1%;width:60%;left:20%;height:7%;text-decoration:underline;background:transparent}
+#pause{right:3%;top:2%;height:7%;width:11%;border:2px solid #ddae65}
+#load{right:4%;bottom:3%;width:40%;height:8%;background:#156563;border:2px solid #ffdb8d}
+</style><main><canvas width="864" height="1440" aria-label="荒野のマナカ 射的場"></canvas><button id="go"></button><button id="alt"></button><button id="pause" aria-label="一時停止">Ⅱ</button><button id="load">↻ 装填</button></main>
+<script>
+const $=id=>document.getElementById(id),go=$('go'),alt=$('alt'),pause=$('pause'),load=$('load'),cv=document.querySelector('canvas'),c=cv.getContext('2d')
+const art=['@14@','@16@','@perfect-v2@','@pose-hat@'].map(src=>{const im=new Image;im.src=src;return im})
+const ink='#381e21',paper='#fff0c3',gold='#ffcc64',red='#c83521',teal='#136562',tau=2*Math.PI
+c.scale(2,2);c.lineJoin='round';c.lineCap='round'
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function oval(x,y,w,h,f,s,l=2){c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=l;c.stroke()}}
+function path(d,f,s,l=2){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=l;c.stroke(p)}}
+function text(v,x,y,size,f=paper,s='',w=4,max=410){c.font='900 '+size+'px "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';if(s){c.lineWidth=w;c.strokeStyle=s;c.strokeText(v,x,y,max)}c.fillStyle=f;c.fillText(v,x,y,max)}
+function at(x,y,k,a,draw){c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);draw();c.restore()}
+function star(x,y,k,f){at(x,y,k,0,()=>path('M0 -13L4 -4L14 -4L6 3L9 13L0 7L-9 13L-6 3L-14 -4L-4 -4Z',f))}
+function portrait(i,x,y,w){if(art[i].naturalWidth)c.drawImage(art[i],x-w/2,y,w,1.5*w)}
+function sky(){
+ const g=c.createLinearGradient(0,0,0,500);['#257e91','#8ccdc1','#ffdc91','#f99b54'].forEach((v,i)=>g.addColorStop(i/3,v));rect(0,0,432,720,g)
+ oval(316,227,92,92,'#fff0b980');oval(316,227,78,78,'#fff2bb')
+ for(let [x,y,k] of [[30,155,1],[245,264,.7],[370,125,.65]])at(x,y,k,0,()=>path('M-90 0Q-65 -10 -35 -9Q-4 -47 23 -17Q48 -25 58 -9L111 0Z','#fff6d094'))
+ path('M0 340L62 318L77 240L87 239L91 215L124 215L130 248L142 250L151 319L229 347L269 305L279 256L306 256L319 312L432 348V490H0Z','#cc704a')
+ path('M0 277L36 278L47 352L167 386L310 356L359 332L369 219L407 219L413 254H432V520H0Z','#994439')
+ path('M369 219L359 332L310 356L383 341L389 219M91 215L77 318L102 310L110 215','#ec8950')
+ path('M0 401Q155 365 432 402V720H0Z','#f6ac55')
+ path('M0 469Q234 406 432 444V720H0Z','#e7823c')
+ path('M0 552L209 464L432 468L432 720H0Z','#f69c47')
+ for(let i=0;i<60;i++)oval(i*113%432,420+i*67%220,2+i%10,1.3,'#9a43274a')
+ for(let [x,y,k] of [[25,461,1],[394,498,1.3],[338,409,.46],[105,418,.37]])at(x,y,k,0,()=>path('M0 0V-100M0 -32Q-26 -32 -26 -52V-68M0 -49Q22 -49 22 -66V-82',null,'#245450',13))
+}
+function board(y,h){rect(0,y,432,h,ink);for(let d of [y+4,y+h-6])rect(0,d,432,2,'#c38747')}
+let mode,phase,time,stageTime,ammo,hits,shots,targets,wait,reload,fx,down,last,best=0
+try{best=+localStorage.getItem('manakaFinal')||0}catch{}
+const names=['早撃ち','鉱山の樽','飛ぶ鳥','幽霊酒場','一瞬の勝負']
+function show(m){
+ mode=m;down=null
+ pause.hidden=load.hidden=m!=='play'
+ go.hidden=alt.hidden=m==='play'||m==='count'
+ go.textContent=m==='pause'?'つづける':m==='title'?'早撃ちスタート':m==='guide'?'挑戦する':'もう一度'
+ alt.textContent=m==='title'?'遊び方':'タイトルに戻る'
+}
+let slot,swap
+function ghost(){
+ if(!targets.length)return
+ slot=(slot+1+Math.floor(Math.random()*5))%6
+ swap=stageTime+1.5
+ Object.assign(targets[0],{x:82+134*(slot%3),y:302+158*Math.floor(slot/3)})
+}
+const kinds=['UFO','枯草','魚','ドローン','りんご']
+let kind,finalMs
+function flight(q,t){
+ const r=[49,40,42,46,34][kind]
+ q.r=r;q.x=-r+(432+2*r)*t
+ q.y=[262,537,539-1320*t*(1-t),350+132*(1-4*Math.abs((t*3)%1-.5)),83-r+(537+2*r)*t][kind]
+ if(kind===4)q.x=216
+}
+function stage(i){
+ if(i===4){kind=Math.floor(Math.random()*5);finalMs=0}
+
+ phase=i;stageTime=0;wait=0
+ targets=Array.from({length:[6,4,5,4,1][i]},(_,j)=>({j,x:82+j%3*134,y:253+Math.floor(j/3)*158,r:[46,41,39,42,49][i]}))
+ if(i===3){slot=Math.floor(Math.random()*6);ghost()}
+ move()
+}
+function move(){
+ if(phase===3){if(stageTime>=swap)ghost();return}
+ for(let q of targets){
+ let j=q.j,t=stageTime
+ if(phase===1){
+ q.x=48+Math.abs((j*157+t*(117+j*13))%672-336)
+ q.y=185+j*118+(q.x-216)*(j%2?-.12:.12)
+ }
+ if(phase===2){let p=(78+j*117+t*(91+j*9))%688;q.x=44+(j%2?Math.abs(344-p):344-Math.abs(344-p));q.y=152+91*j+12*Math.sin(4*t+j)}
+ if(phase===4)flight(q,Math.max(0,finalMs/1000-1))
+ }
+}
+function begin(){ammo=6;hits=shots=reload=0;fx=[];time=-3;stage(0);show('count')}
+function refill(){if(mode==='play'&&ammo<6&&!reload)reload=.48}
+function fire(x,y,d){
+ if(phase===4&&(!d.aim||finalMs<1000))return
+ if(mode!=='play'||wait||reload||!ammo)return
+ ammo--;shots++
+ let q=targets.find((q,i)=>(phase!==3||!i)&&Math.hypot(x-(d.aim||q).x,y-(d.aim||q).y)<=q.r)
+ fx.push({x,y,hit:!!q,t:0})
+ if(!q)return
+ hits++;targets.splice(targets.indexOf(q),1)
+ if(phase===3)ghost()
+ if(!targets.length){
+ if(phase===4){show('win');if(!best||time<best){best=time;try{localStorage.setItem('manakaFinal',best)}catch{}}}
+ else if(phase===3)stage(4)
+ else wait=.65
+ }
+}
+function tick(dt){
+ if(mode==='count'){time+=dt;if(time>=0){time=0;show('play')}return}
+ if(mode!=='play')return
+ if(phase===4){
+ finalMs+=dt*1000
+ if(finalMs>=2000){show('lose');return}
+ }else time+=dt
+ if(time>=30){time=30;show('lose');return}
+ if(reload){reload=Math.max(0,reload-dt);if(!reload)ammo=6}
+ fx=fx.filter(p=>(p.t+=dt)<.4)
+ if(wait){wait=Math.max(0,wait-dt);if(!wait)stage(phase+1)}
+ else{stageTime+=dt;move()}
+}
+go.onclick=()=>mode==='pause'?show('play'):begin()
+alt.onclick=()=>show(mode==='title'?'guide':'title')
+pause.onclick=()=>show('pause')
+load.onclick=refill
+window.onblur=()=>{if(mode==='play'||mode==='count')show(mode==='play'?'pause':'title')}
+window.onkeydown=e=>{if(e.repeat)return;if(e.code==='KeyR')refill();if(e.key==='Escape'&&['play','pause'].includes(mode))show(mode==='play'?'pause':'play')}
+function pos(e){let r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*432/r.width,y:(e.clientY-r.top)*720/r.height,id:e.pointerId}}
+cv.onpointerdown=e=>{if(mode==='play'&&!down){down=pos(e);if(phase===4&&finalMs>=1000&&!reload&&ammo)down.aim={...targets[0]};cv.setPointerCapture(e.pointerId)}}
+cv.onpointercancel=()=>down=null
+cv.onpointerup=e=>{if(!down||down.id!==e.pointerId)return;let p=pos(e),d=down;down=null;if(Math.hypot(p.x-d.x,p.y-d.y)>36)refill();else if(d.y>78&&d.y<620)fire(d.x,d.y,d)}
+function target(x,y,k=1){at(x,y,k,0,()=>{
+ oval(0,5,46,46,ink)
+ for(let r of [46,36,26,16,7])oval(0,0,r,r,r===7?gold:r%20===6?red:paper,r===46?ink:null,3)
+})}
+function bird(q){at(q.x,q.y,.92,Math.sin(stageTime*8)*.18,()=>{
+ path('M-18 0L-43 -11L-38 9L-23 15Z',teal,ink,3)
+ oval(0,4,27,19,teal,ink,3);oval(5,9,19,12,paper)
+ path('M17 -15L42 -8L22 0Z',gold,ink,3);oval(12,-10,15,15,teal,ink,3);oval(16,-13,4,4,paper);oval(17,-13,2,2,ink)
+ at(-6,2,1,.65*Math.sin(stageTime*13),()=>path('M3 1Q-21 22 -31 -16Q-10 -18 3 1Z','#62c5be',ink,3))
+})}
+function ufo(x,y){at(x,y,1,0,()=>{
+ oval(0,12,35,15,ink);oval(0,-6,30,28,'#82e7d9',ink,3);oval(-10,-22,9,5,paper)
+ for(let i of [-1,1])oval(i*8,-8,3,6,ink)
+ oval(0,6,48,13,'#7964ae',ink,4)
+ for(let i=-2;i<=2;i++)oval(i*16,8-i*i,5,4,i%2?gold:paper)
+})}
+function cover(){
+ portrait(0,215,56,349)
+ board(0,52);text('★   H I D A M A R I    W E S T   ★',216,26,15,gold)
+ board(439,281)
+ at(216,443,1,-.055,()=>{
+ text('荒野のマナカ',0,4,63,ink,13,ink,390)
+ text('荒野のマナカ',0,0,63,gold,6,ink,390)
+ })
+ text('大道寺 真花   ✦   30秒の早撃ち勝負',216,506,18)
+ text(best?'自己ベスト   '+best.toFixed(2)+' 秒':'的 6 → 樽 4 → 鳥 5 → おばけ 4 → ？',216,549,18,gold)
+}
+function guide(){
+ board(69,490);text('早撃ちの心得',216,113,28,gold)
+ target(81,197,.73);bird({x:216,y:197});ufo(351,197)
+ for(let i=0;i<3;i++)text(['的 × 6','鳥 × 5','最後は？'][i],81+i*135,253,17)
+ ;['30秒以内に全20個の的を狙おう！','タップかクリックで1発。弾は6発。','フリックでいつでも満タンに。','装填ボタンや R キーでもOK！','「来る！」の後は5種から1つ、1秒勝負！'].forEach((v,i)=>text(v,216,319+i*45,17,i===2?gold:paper))
+}
+function mine(){
+ rect(0,83,432,537,'#762d2540')
+ for(let i=0;i<4;i++){
+ at(216,225+i*118,1,Math.atan(i%2?-.12:.12),()=>{
+ rect(-224,0,448,13,ink);rect(-224,2,448,5,'#b3794e')
+ for(let j=-200;j<220;j+=40)oval(j,6,2,2,gold)
+ })
+ }
+ for(let q of targets)at(q.x,q.y,1,q.x/40,()=>{
+ oval(0,0,40,40,'#648487',ink,3);oval(0,0,32,32,'#c77d38',ink)
+ for(let y of [-20,-7,7,20])rect(-Math.sqrt(960-y*y),y,2*Math.sqrt(960-y*y),2,'#814726')
+ star(0,0,1.6,paper)
+ })
+}
+function night(){
+ rect(0,83,432,537,'#131144cf')
+ for(let i=0;i<35;i++)star(i*113%432,92+i*67%485,.15+.09*Math.sin(i+stageTime*3),paper)
+ oval(351,145,31,31,paper);oval(362,136,27,27,'#26234e')
+}
+function saloon(){
+ night()
+ for(let i=0;i<14;i++){rect(0,194+i*30,432,28,i%2?'#803f31':'#73352b')}
+ board(169,60);text('★   S A L O O N   ★',216,199,24,gold)
+ for(let i=0;i<6;i++){
+ let x=82+134*(i%3),y=302+158*Math.floor(i/3)
+ rect(x-57,y-57,114,118,'#ce8555');rect(x-51,y-51,102,106,'#241a35')
+ rect(x-62,y+55,124,10,ink)
+ if(targets.length&&i===slot)at(x,y+4*Math.sin(stageTime*7),1,0,()=>{
+ oval(0,0,48,48,'#9cfde936')
+ path('M-35 34V-3A35 35 0 0 1 35 -3V34L18 24L0 36L-18 24Z','#dcfff4','#66dfd4',3)
+ for(let d of [-1,1]){oval(13*d,-7,4,7,ink);oval(21*d,4,6,3,'#ffa491')}
+ oval(0,8,5,7,ink)
+ })
+ }
+ text('あと '+targets.length+' 体',216,564,21,paper,ink)
+}
+function finale(){
+ night()
+ if(finalMs<1000){
+ text('来る！',216,314,78,gold,ink,10)
+ text(ammo?'一度きりのチャンス！':'今すぐ装填！',216,401,24,paper,ink)
+ return
+ }
+ c.save();c.beginPath();c.rect(0,83,432,537);c.clip()
+ const {x,y}=targets[0]
+ if(kind===0)ufo(x,y)
+ if(kind===1){
+ rect(0,576,432,44,'#96522e')
+ at(x,y,1,x/39,()=>{
+ oval(0,0,33,33,'#ad6224')
+ for(let i=0;i<11;i++){c.rotate(.58);path('M-36 9Q-7 -35 34 6L40 -4M-21 -6L-30 -23M15 -8L31 -24',null,i%2?gold:'#e4953e',3)}
+ })
+ }
+ if(kind===2)at(x,y,1,Math.atan((finalMs-1500)*.005),()=>{
+ path('M-17 0L-40 -20V20Z M-12 -13L0 -31L11 -12Z',gold,ink)
+ oval(6,0,30,21,'#48dbdd',ink,3);oval(21,-4,6,6,paper);oval(22,-4,3,3,ink)
+ path('M3 0L-13 -8L-7 9Z',gold,ink)
+ })
+ if(kind===3)at(x,y,1,0,()=>{
+ for(let j of [-1,1]){rect(30*j-3,-20,6,23,paper);oval(j*30,-20,16,4,'#73fffc')}
+ oval(0,0,37,17,'#9d90ef',ink,3);oval(0,3,13,13,ink);oval(0,3,7,7,'#96ffff')
+ })
+ if(kind===4)at(x,y,1,.2,()=>{
+ for(let j of [-1,1])oval(j*11,4,21,26,'#ff4233')
+ path('M0 -14Q-1 -26 5 -32',null,'#b97739',5)
+ oval(13,-23,11,6,'#89ee56');oval(-17,-6,5,8,paper)
+ })
+ c.restore()
+}
+function arena(){
+ board(0,83)
+ if(phase===4){text(finalMs<1000?'予告':'残り',36,40,14);text((((finalMs<1000?1000:2000)-finalMs)/1000).toFixed(2),99,40,28,gold)}
+ else {text('残り',36,40,14);text((30-Math.max(time,0)).toFixed(1),99,40,33,time>24?'#ff9166':gold)}
+ text((phase+1)+' / 5   '+names[phase],255,30,18)
+ text('命中  '+hits+' / 20',255,57,15,gold)
+ rect(0,79,432*(phase===4?1-finalMs%1000/1000:1-Math.max(time,0)/30),4,gold)
+ if(!phase){
+ for(let y of [253,411]){rect(0,y+50,432,19,ink);rect(0,y+51,432,12,'#aa5730')}
+ for(let q of targets){rect(q.x-6,q.y,12,52,ink);target(q.x,q.y)}
+ }else if(phase===1)mine()
+ else if(phase===3)saloon()
+ else if(phase===4)finale()
+ else targets.forEach(bird)
+ for(let p of fx){c.save();c.globalAlpha=1-p.t/.4
+ if(p.hit)for(let j=0;j<8;j++)star(p.x+Math.cos(j*tau/8)*(17+p.t*144),p.y+Math.sin(j*tau/8)*(17+p.t*144),.66,j%2?paper:gold)
+ text(p.hit?'HIT!':'×',p.x,p.y-60*p.t,26,paper,ink);c.restore()}
+ if(wait)text('次は '+names[phase+1]+'！',216,325,34,gold,ink,7)
+ board(620,100)
+ for(let i=0;i<6;i++)at(30+i*33,663,1,0,()=>{
+ let f=i<ammo?gold:'#654244';path('M-9 14V-7Q0 -33 9 -7V14Z',f,ink,2);rect(-11,11,22,5,f);rect(-9,-5,18,3,ink)})
+ text(reload?'装填中…':ammo?'フリックで装填':'弾切れ！ フリック！',115,696,15,ammo?paper:gold)
+ load.textContent=reload?'装填中…':'↻ 装填　'+ammo+'/6'
+ load.disabled=!!reload||ammo===6
+ if(reload)rect(243,706,170*(1-reload/.48),4,gold)
+ if(mode==='count'){rect(0,0,432,720,'#30192099');portrait(1,216,103,330);text('準備はいいですか？',216,361,23,paper,ink);text(Math.ceil(-time),216,460,115,gold,ink,9)}
+ if(mode==='pause'){rect(0,0,432,720,'#2a1721df');text('ひとやすみ',216,310,35,gold);text('時計は止まっています',216,363,16)}
+}
+function resultArt(){return mode==='win'&&hits===20&&shots===20?2:3}
+function result(){
+ let won=mode==='win';portrait(resultArt(),216,8,resultArt()===2?338:258);board(390,330)
+ text(won?(shots===20?'全弾命中！':'全ステージクリア！'):phase===4?'逃げられた！':'時間切れ！',216,392,47,gold,ink,8,390)
+ text(won?time.toFixed(2)+' 秒':hits+' / 20 命中',216,470,39)
+ if(phase===4)text('最後の的  '+kinds[kind],216,432,16,gold)
+ text('発射 '+shots+' 発　　命中率 '+(shots?Math.round(hits/shots*100):0)+' %',216,536,19,gold)
+}
+function draw(ms){
+ let dt=last===undefined?0:Math.min(phase===4?Infinity:.25,(ms-last)/1000);last=ms;tick(dt)
+ sky()
+ if(mode==='title')cover();else if(mode==='guide')guide();else if(['win','lose'].includes(mode))result();else arena()
+ requestAnimationFrame(draw)
+}
+stageTime=0;show('title');requestAnimationFrame(draw)
+</script></html>

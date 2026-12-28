@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready" content="portrait">
+  <title>美空のパニックスラッシュ！</title>
+  <style>
+    :root {
+      --ink-deep: #070b14;
+      --ink-navy: #0e1628;
+      --ink-panel: rgba(11, 18, 34, 0.84);
+      --silver: #eef3fb;
+      --silver-dim: #b8c6de;
+      --gold: #f5c84c;
+      --gold-bright: #ffe68a;
+      --vermilion: #c92a2a;
+      --vermilion-bright: #e03b3b;
+      --sakura: #ffd1e6;
+      --font-brush: "Hiragino Mincho ProN", "Yu Mincho", "IPA PMincho", "Noto Serif JP", "IPAPGothic", "WenQuanYi Zen Hei", serif;
+      --font-ui: "Hiragino Kaku Gothic ProN", "Yu Gothic", "IPAPGothic", "WenQuanYi Zen Hei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #16223b 0%, #070b14 75%);
+      color: var(--silver);
+      font-family: var(--font-ui);
+      touch-action: none;
+    }
+
+    #viewport-root {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+
+    /* Strict 9:16 stage: fills phone screen, height-fitted and centered on desktop */
+    #stage-frame {
+      position: relative;
+      height: 100dvh;
+      max-height: 100%;
+      width: min(100vw, calc(100dvh * 9 / 16));
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background: var(--ink-navy);
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(210, 225, 250, 0.14);
+      touch-action: none;
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      #stage-frame {
+        width: 100vw;
+        height: min(100dvh, calc(100vw * 16 / 9));
+      }
+    }
+
+    #game-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Overlay container */
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= HUD ================= */
+    #hud-layer {
+      padding: 2.2% 3.5% 0;
+      justify-content: flex-start;
+      z-index: 12;
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .hud-box {
+      background: linear-gradient(180deg, rgba(10, 16, 30, 0.82), rgba(14, 22, 42, 0.72));
+      border: 1px solid rgba(226, 236, 255, 0.28);
+      border-radius: 10px;
+      padding: 5px 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .hud-timer-box {
+      justify-self: start;
+      min-width: 82px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hud-timer-box.frenzy {
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(245, 200, 76, 0.55);
+      background: linear-gradient(180deg, rgba(64, 34, 8, 0.88), rgba(26, 14, 10, 0.86));
+    }
+
+    .hud-label {
+      font-size: clamp(10px, 2.2vw, 12px);
+      color: var(--silver-dim);
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+    }
+
+    .hud-value {
+      font-family: var(--font-brush);
+      font-weight: 900;
+      font-size: clamp(18px, 4.6vw, 26px);
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-timer-box.frenzy .hud-value {
+      color: var(--gold-bright);
+    }
+
+    .hud-score-box {
+      justify-self: center;
+      min-width: 118px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hud-frenzy-pill {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b82222, #e69d1e);
+      color: #fffbe6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 10px rgba(245, 200, 76, 0.6);
+    }
+
+    .hud-right-col {
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .hud-pause-btn {
+      pointer-events: auto;
+      min-width: 46px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(235, 242, 255, 0.42);
+      background: linear-gradient(180deg, rgba(16, 26, 48, 0.88), rgba(9, 14, 28, 0.92));
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .hud-pause-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hud-combo-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(201, 42, 42, 0.9), rgba(120, 18, 28, 0.92));
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--font-brush);
+      font-weight: 900;
+      font-size: clamp(13px, 3.2vw, 17px);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ================= TITLE SCREEN ================= */
+    #title-layer {
+      z-index: 20;
+      justify-content: space-between;
+      padding: 3% 4.5% 3.5%;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.52) 0%, rgba(7, 11, 20, 0.08) 38%, rgba(7, 11, 20, 0.78) 82%, rgba(7, 11, 20, 0.94) 100%);
+    }
+
+    .title-header {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding-top: 2px;
+    }
+
+    .gold-slash-accent {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 52%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, #f5c84c 25%, #fff6c2 50%, #f5c84c 75%, transparent 100%);
+      transform: rotate(-7deg);
+      box-shadow: 0 0 14px rgba(245, 200, 76, 0.85);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .title-sub {
+      font-family: var(--font-brush);
+      font-size: clamp(11px, 2.6vw, 14px);
+      color: var(--sakura);
+      letter-spacing: 0.28em;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      margin-bottom: 2px;
+    }
+
+    .title-main-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .title-main {
+      margin: 0;
+      font-family: var(--font-brush);
+      font-weight: 900;
+      font-size: clamp(23px, 6.2vw, 34px);
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #ffffff 0%, #eaf2ff 52%, #b7c8e4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 0 rgba(7, 11, 20, 0.95)) drop-shadow(0 0 14px rgba(180, 210, 255, 0.45));
+    }
+
+    .hanko-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--vermilion-bright);
+      border-radius: 4px;
+      background: rgba(201, 42, 42, 0.92);
+      color: #fff5f5;
+      font-family: var(--font-brush);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.05;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      transform: rotate(6deg);
+      flex-shrink: 0;
+    }
+
+    /* Misora large showcase area — never hides face, never crops head */
+    .title-character-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      margin: -4px -2% -14px;
+      z-index: 2;
+    }
+
+    .title-character-img {
+      max-height: 100%;
+      max-width: 96%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: top center;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+    }
+
+    /* Bottom controls & top-5 ranking */
+    .title-bottom {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .title-btn-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-wafu {
+      pointer-events: auto;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: var(--font-brush);
+      font-weight: 900;
+      font-size: clamp(16px, 4vw, 20px);
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-wafu:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c92a2a 0%, #991b1b 55%, #7a1414 100%);
+      border: 2px solid var(--gold);
+      color: #fffdf5;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 240, 190, 0.5);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(170deg, transparent 47%, rgba(255, 230, 138, 0.78) 50%, transparent 53%);
+      pointer-events: none;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, rgba(20, 32, 58, 0.92), rgba(10, 17, 34, 0.95));
+      border: 1.5px solid rgba(215, 228, 250, 0.55);
+      color: var(--silver);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .ranking-card {
+      background: var(--ink-panel);
+      border: 1px solid rgba(226, 236, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 11px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(5px);
+    }
+
+    .ranking-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-brush);
+      font-size: clamp(12px, 2.9vw, 14px);
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid rgba(245, 200, 76, 0.3);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .ranking-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .ranking-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(210, 225, 250, 0.12);
+      border-radius: 6px;
+      padding: 3px 2px;
+      text-align: center;
+    }
+
+    .ranking-item.top1 {
+      border-color: rgba(245, 200, 76, 0.55);
+      background: rgba(245, 200, 76, 0.1);
+    }
+
+    .ranking-rank {
+      font-size: 10px;
+      color: var(--silver-dim);
+      line-height: 1.1;
+    }
+
+    .ranking-item.top1 .ranking-rank {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .ranking-score {
+      font-family: var(--font-brush);
+      font-size: clamp(11px, 2.7vw, 13px);
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    /* ================= MODAL (HOW TO PLAY & PAUSE) ================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(6, 10, 20, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5%;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-height: 92%;
+      background: linear-gradient(180deg, rgba(16, 25, 46, 0.97), rgba(9, 14, 28, 0.98));
+      border: 1.5px solid rgba(245, 200, 76, 0.6);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(245, 200, 76, 0.35);
+      padding-bottom: 7px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-brush);
+      font-size: clamp(20px, 5vw, 25px);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.12em;
+    }
+
+    .howto-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: clamp(12px, 3vw, 14px);
+      line-height: 1.48;
+      color: var(--silver);
+    }
+
+    .howto-row {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 7px 10px;
+    }
+
+    .howto-row.danger {
+      border-left-color: var(--vermilion-bright);
+      background: rgba(201, 42, 42, 0.14);
+    }
+
+    .howto-row.frenzy {
+      border-left-color: var(--sakura);
+      background: rgba(255, 209, 230, 0.1);
+    }
+
+    .howto-strong {
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .howto-danger {
+      color: #ff9494;
+      font-weight: 800;
+    }
+
+    .pause-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    /* ================= RESULT SCREEN ================= */
+    #result-layer {
+      z-index: 25;
+      justify-content: space-between;
+      padding: 3% 4.5% 4%;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.62) 0%, rgba(7, 11, 20, 0.15) 36%, rgba(7, 11, 20, 0.86) 72%, rgba(7, 11, 20, 0.96) 100%);
+    }
+
+    .result-header {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    .result-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-title {
+      margin: 0;
+      font-family: var(--font-brush);
+      font-size: clamp(24px, 6.2vw, 34px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .result-new-best {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c92a2a, #e59d1c);
+      color: #fffbe6;
+      font-family: var(--font-brush);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      box-shadow: 0 0 14px rgba(245, 200, 76, 0.7);
+    }
+
+    /* Misora large showcase on Result Screen — head & face 100% clear */
+    .result-character-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      margin: -4px -2% -16px;
+      z-index: 2;
+    }
+
+    .result-character-img {
+      max-height: 100%;
+      max-width: 92%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: top center;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.75));
+    }
+
+    .result-bottom {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-stats-card {
+      background: rgba(10, 17, 33, 0.9);
+      border: 1.5px solid rgba(245, 200, 76, 0.55);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+    }
+
+    .result-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(245, 200, 76, 0.3);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .result-total-label {
+      font-family: var(--font-brush);
+      font-size: clamp(14px, 3.6vw, 17px);
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+    }
+
+    .result-total-value {
+      font-family: var(--font-brush);
+      font-size: clamp(28px, 7.2vw, 38px);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(245, 200, 76, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .result-stat-cell {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(210, 225, 250, 0.14);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .result-stat-label {
+      font-size: clamp(10px, 2.5vw, 12px);
+      color: var(--silver-dim);
+      margin-bottom: 2px;
+    }
+
+    .result-stat-val {
+      font-family: var(--font-brush);
+      font-size: clamp(15px, 3.9vw, 20px);
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-btn-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport-root">
+    <div id="stage-frame">
+      <canvas id="game-canvas" width="540" height="960" aria-label="美空のパニックスラッシュ！"></canvas>
+
+      <!-- HUD Overlay -->
+      <div id="hud-layer" class="overlay-layer hidden">
+        <div class="hud-bar">
+          <div id="hud-timer-box" class="hud-box hud-timer-box">
+            <div class="hud-label">残時間</div>
+            <div id="hud-timer-val" class="hud-value">60.0</div>
+          </div>
+
+          <div class="hud-box hud-score-box">
+            <div class="hud-label">得点</div>
+            <div id="hud-score-val" class="hud-value">0</div>
+            <div id="hud-frenzy-pill" class="hud-frenzy-pill hidden">大乱舞 2倍</div>
+          </div>
+
+          <div class="hud-right-col">
+            <button id="btn-pause" class="hud-pause-btn" type="button">一時停止</button>
+            <div id="hud-combo-badge" class="hud-combo-badge hidden">0連斬</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="title-layer" class="overlay-layer">
+        <div class="title-header">
+          <div class="gold-slash-accent"></div>
+          <div class="title-sub">月下道場・一閃活劇</div>
+          <div class="title-main-row">
+            <h1 class="title-main">美空のパニックスラッシュ！</h1>
+            <span class="hanko-seal" aria-hidden="true">美<br>空</span>
+          </div>
+        </div>
+
+        <div class="title-character-stage">
+          <img id="title-misora-img" class="title-character-img" src="assets/images/misora_budo_gi_main40.webp" alt="道着姿の美空">
+        </div>
+
+        <div class="title-bottom">
+          <div class="title-btn-row">
+            <button id="btn-start" class="btn-wafu btn-primary" type="button">開始</button>
+            <button id="btn-howto" class="btn-wafu btn-secondary" type="button">遊び方</button>
+          </div>
+          <div class="ranking-card">
+            <div class="ranking-title">
+              <span>端末内上位5記録</span>
+              <span id="ranking-best-label">最高 0点</span>
+            </div>
+            <ol id="ranking-list" class="ranking-list"></ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Play Modal -->
+      <div id="howto-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="遊び方">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2 class="modal-title">遊び方</h2>
+            <span class="hanko-seal" aria-hidden="true">心<br>得</span>
+          </div>
+          <div class="howto-list">
+            <div class="howto-row">
+              <span class="howto-strong">操作：</span>指スワイプまたはマウス押しドラッグで飛び出す的を斬ろう！制限時間は<span class="howto-strong">60秒</span>。
+            </div>
+            <div class="howto-row">
+              <span class="howto-strong">高得点の的：</span>丸ごとパイナップル・5本つながった房バナナは<span class="howto-strong">200点</span>！縞スイカ・赤リンゴ・青竹・巻藁は<span class="howto-strong">100点</span>。
+            </div>
+            <div class="howto-row">
+              <span class="howto-strong">連斬ボーナス：</span>ひと筆で複数の的をまとめて斬ると<span class="howto-strong">○連斬</span>ボーナスが発生！
+            </div>
+            <div class="howto-row danger">
+              <span class="howto-danger">注意：</span>黒い導火線爆弾・赤いお守りを斬ると<span class="howto-danger">減点＆コンボ解除</span>！
+            </div>
+            <div class="howto-row frenzy">
+              <span class="howto-strong">最後10秒『大乱舞』：</span>美空のカットインとともに大量の果物が舞い、<span class="howto-strong">得点2倍</span>の好機！
+            </div>
+          </div>
+          <button id="btn-howto-close" class="btn-wafu btn-primary" type="button">閉じる</button>
+        </div>
+      </div>
+
+      <!-- Pause Modal -->
+      <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="一時停止">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2 class="modal-title">一時停止</h2>
+            <span class="hanko-seal" aria-hidden="true">休<br>止</span>
+          </div>
+          <div class="pause-actions">
+            <button id="btn-resume" class="btn-wafu btn-primary" type="button">再開</button>
+            <button id="btn-pause-retry" class="btn-wafu btn-secondary" type="button">再挑戦</button>
+            <button id="btn-pause-title" class="btn-wafu btn-secondary" type="button">タイトルへ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div id="result-layer" class="overlay-layer hidden">
+        <div class="result-header">
+          <div class="gold-slash-accent"></div>
+          <div class="result-title-row">
+            <h2 class="result-title">稽古終了</h2>
+            <span class="hanko-seal" aria-hidden="true">完<br>了</span>
+          </div>
+          <div>
+            <span id="result-new-best" class="result-new-best hidden">新記録達成！</span>
+          </div>
+        </div>
+
+        <div class="result-character-stage">
+          <img id="result-misora-img" class="result-character-img" src="assets/images/misora_budo_gi_main40.webp" alt="道着姿の美空">
+        </div>
+
+        <div class="result-bottom">
+          <div class="result-stats-card">
+            <div class="result-total-row">
+              <span class="result-total-label">合計得点</span>
+              <span id="res-score" class="result-total-value">0</span>
+            </div>
+            <div class="result-sub-grid">
+              <div class="result-stat-cell">
+                <div class="result-stat-label">斬った数</div>
+                <div id="res-sliced" class="result-stat-val">0</div>
+              </div>
+              <div class="result-stat-cell">
+                <div class="result-stat-label">最大連斬</div>
+                <div id="res-max-combo" class="result-stat-val">0</div>
+              </div>
+              <div class="result-stat-cell">
+                <div class="result-stat-label">ベスト</div>
+                <div id="res-best" class="result-stat-val">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-btn-row">
+            <button id="btn-retry" class="btn-wafu btn-primary" type="button">再挑戦</button>
+            <button id="btn-to-title" class="btn-wafu btn-secondary" type="button">タイトルへ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/bundle.js"></script>
+</body>
+</html>

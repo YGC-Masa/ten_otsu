@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready" content="any">
+  <title>琥珀の屋上パルクール！</title>
+  
+  <script type="importmap">
+  {"imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+    "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"
+  }}
+  </script>
+  <style>
+    @font-face {
+      font-family: 'ChakraPetch';
+      src: url('assets/fonts/ChakraPetch-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Meiryo", sans-serif;
+      --font-num: 'ChakraPetch', "Hiragino Kaku Gothic ProN", sans-serif;
+      --orange: #ff7a18;
+      --orange-bright: #ffa826;
+      --amber: #ffd13b;
+      --sky: #1e90ff;
+      --cyan: #00d4ff;
+      --ink: #121826;
+      --glass: rgba(12, 20, 38, 0.76);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #2b8be8;
+      font-family: var(--font-jp);
+      color: #fff;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      touch-action: none;
+    }
+
+    #ui-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ==================== TITLE SCREEN ==================== */
+    #title-screen {
+      position: fixed;
+      inset: 0;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      background: #1d7de0;
+      transition: opacity 0.35s ease;
+    }
+    #title-screen.hidden {
+      display: none;
+    }
+    .title-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 28%;
+    }
+    .title-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(10, 32, 74, 0.74) 0%,
+        rgba(14, 46, 98, 0.44) 44%,
+        rgba(14, 46, 98, 0.08) 72%,
+        rgba(14, 46, 98, 0.12) 100%
+      );
+    }
+    .title-content {
+      position: relative;
+      z-index: 2;
+      padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(48px, env(safe-area-inset-left));
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 122, 24, 0.92);
+      border: 2px solid #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .title-logo {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 54px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: #fff;
+      text-shadow:
+        0 3px 0 #d94f00,
+        0 6px 0 #7a2300,
+        0 10px 22px rgba(8, 20, 48, 0.65);
+    }
+    .title-logo .accent {
+      color: #ffe04d;
+    }
+    .title-sub {
+      margin: 0;
+      font-size: clamp(14px, 1.8vw, 17px);
+      font-weight: 700;
+      color: #eef7ff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      line-height: 1.5;
+    }
+    .title-tip {
+      margin: 0;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 42, 136, 0.88), rgba(255, 136, 0, 0.88));
+      border: 2px solid #ffe875;
+      font-size: clamp(12px, 1.5vw, 14px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.45;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .title-best {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1.5px solid rgba(255, 224, 77, 0.65);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffe88a;
+    }
+    .title-best.hidden {
+      display: none;
+    }
+    .start-btn {
+      margin-top: 4px;
+      align-self: flex-start;
+      min-width: 240px;
+      min-height: 62px;
+      padding: 14px 38px;
+      border: 3px solid #fff;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffae2b 0%, #ff6b00 100%);
+      color: #fff;
+      font-family: var(--font-jp);
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow:
+        0 6px 0 #b83d00,
+        0 12px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      text-shadow: 0 2px 4px rgba(120, 32, 0, 0.6);
+    }
+    .start-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+    .start-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b83d00, 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .start-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    @media (max-width: 680px) and (orientation: portrait) {
+      #title-screen {
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .title-bg {
+        object-position: 72% 18%;
+      }
+      .title-scrim {
+        background: linear-gradient(
+          0deg,
+          rgba(10, 28, 66, 0.88) 0%,
+          rgba(10, 28, 66, 0.55) 42%,
+          rgba(10, 28, 66, 0.05) 75%
+        );
+      }
+      .title-content {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        padding: 20px 20px max(34px, env(safe-area-inset-bottom));
+      }
+      .title-badge, .title-best, .start-btn {
+        align-self: center;
+      }
+      .start-btn {
+        width: min(290px, 84vw);
+      }
+    }
+
+    @media (max-height: 460px) and (orientation: landscape) {
+      .title-content {
+        padding: 12px 20px 12px max(54px, env(safe-area-inset-left));
+        gap: 6px;
+      }
+      .title-logo {
+        font-size: 28px;
+      }
+      .title-sub {
+        font-size: 12px;
+      }
+      .title-tip {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
+      .start-btn {
+        min-height: 46px;
+        min-width: 185px;
+        padding: 9px 26px;
+        font-size: 19px;
+      }
+    }
+
+    /* ==================== GAMEPLAY HUD ==================== */
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    #hud.visible {
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(56px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      background: var(--glass);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 5px 12px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 0 7px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item:last-child {
+      border-right: none;
+      padding-right: 2px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #a8d8ff;
+      white-space: nowrap;
+    }
+    .stat-value {
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stat-value.alt-val {
+      color: #ffd84d;
+    }
+    .stat-value.trick-val {
+      color: #5affb8;
+    }
+    .stat-unit {
+      font-size: 11px;
+      font-weight: 700;
+      color: #dbeeff;
+      margin-left: 1px;
+    }
+    .chain-pill {
+      display: none;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff8800, #ffd700);
+      color: #161616;
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .chain-pill.active {
+      display: inline-block;
+    }
+
+    .hud-actions {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+    .hud-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: var(--glass);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .hud-icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    @media (max-width: 600px) {
+      .hud-top {
+        left: max(50px, env(safe-area-inset-left));
+        right: 8px;
+      }
+      .hud-stats {
+        padding: 4px 8px;
+        gap: 2px 4px;
+      }
+      .stat-item {
+        padding: 0 4px;
+        gap: 3px;
+      }
+      .stat-label {
+        font-size: 10px;
+      }
+      .stat-value {
+        font-size: 15px;
+      }
+      .hud-icon-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+      }
+    }
+
+    /* Countdown */
+    #countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #countdown-text {
+      font-family: var(--font-num);
+      font-size: clamp(72px, 16vw, 148px);
+      font-weight: 900;
+      color: #ffe04d;
+      text-shadow:
+        0 6px 0 #d95200,
+        0 14px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: transform 0.16s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.16s ease;
+    }
+    #countdown-text.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    #countdown-text.go {
+      color: #5aff9c;
+      text-shadow:
+        0 6px 0 #008245,
+        0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Action / Checkpoint Toast */
+    #status-toast {
+      position: absolute;
+      top: max(68px, calc(env(safe-area-inset-top) + 58px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(255, 122, 24, 0.92);
+      border: 2px solid #fff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    #status-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #status-toast.cyan {
+      background: rgba(0, 168, 245, 0.92);
+    }
+    #status-toast.gold {
+      background: rgba(232, 168, 12, 0.95);
+    }
+    #status-toast.pink {
+      background: linear-gradient(90deg, #ff2a88, #ff8800);
+    }
+
+    /* Live Airborne Multi-Spin & Hang-Time Indicator */
+    #air-trick-live {
+      position: absolute;
+      top: max(106px, calc(env(safe-area-inset-top) + 94px));
+      left: 50%;
+      transform: translateX(-50%) scale(0.86);
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(14, 26, 52, 0.88);
+      border: 2px solid #ffe04d;
+      color: #fff6b8;
+      font-size: clamp(13px, 1.9vw, 17px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    #air-trick-live.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Trick Score Popup (加点表示) */
+    #trick-popup {
+      position: absolute;
+      top: max(148px, calc(env(safe-area-inset-top) + 136px));
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      padding: 7px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 166, 0, 0.95), rgba(255, 86, 0, 0.95));
+      border: 2.5px solid #fff38a;
+      color: #fff;
+      font-size: clamp(14px, 2.2vw, 20px);
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(255, 136, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+    #trick-popup.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    #trick-popup.golden {
+      background: linear-gradient(135deg, rgba(255, 224, 60, 0.98), rgba(255, 148, 0, 0.98));
+      border-color: #ffffff;
+      color: #241300;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 30px rgba(255, 210, 0, 0.68);
+    }
+
+    /* Giant Heart Ring +1,000,000 Celebration Banner */
+    #heart-banner {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      padding: 12px 28px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 36, 134, 0.96), rgba(255, 164, 0, 0.96));
+      border: 3px solid #fff6a6;
+      color: #fff;
+      font-size: clamp(19px, 3.2vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 8px rgba(90, 0, 42, 0.65);
+      box-shadow: 0 12px 36px rgba(255, 42, 136, 0.68);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
+      z-index: 20;
+    }
+    #heart-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Persistent Non-Obstructive Control Guide */
+    #control-hint {
+      position: absolute;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(12, 20, 36, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 12px;
+      font-weight: 700;
+      color: #eef7ff;
+      text-align: center;
+      max-width: min(94vw, 840px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #control-hint.mobile-mode {
+      bottom: auto;
+      top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      font-size: 11px;
+      padding: 4px 10px;
+      opacity: 0.86;
+    }
+    #control-hint.hidden {
+      display: none;
+    }
+
+    /* ==================== MOBILE TOUCH CONTROLS ==================== */
+    #touch-controls {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 15;
+    }
+    #touch-controls.active {
+      display: block;
+    }
+
+    #stick-zone {
+      position: absolute;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      width: 132px;
+      height: 132px;
+      pointer-events: auto;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #stick-base {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(16, 26, 46, 0.36);
+      border: 2.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #stick-nub {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffbe4d, #ff6d00);
+      border: 2.5px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transform: translate(0px, 0px);
+      will-change: transform;
+    }
+
+    #action-pad {
+      position: absolute;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .touch-btn {
+      pointer-events: auto;
+      touch-action: none;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      color: #fff;
+      font-family: var(--font-jp);
+      font-weight: 900;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+      transition: transform 0.08s ease;
+    }
+    .touch-btn small {
+      font-size: 9px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+    .touch-btn.pressed {
+      transform: scale(0.91);
+      filter: brightness(1.15);
+    }
+    #btn-slide {
+      width: 68px;
+      height: 68px;
+      font-size: 11px;
+      background: rgba(0, 168, 245, 0.76);
+    }
+    #btn-jump {
+      width: 84px;
+      height: 84px;
+      font-size: 14px;
+      background: rgba(255, 118, 16, 0.84);
+    }
+
+    @media (max-height: 440px) {
+      #stick-zone { width: 112px; height: 112px; }
+      #stick-base { width: 96px; height: 96px; }
+      #stick-nub { width: 42px; height: 42px; }
+      #btn-slide { width: 62px; height: 62px; font-size: 10px; }
+      #btn-jump { width: 74px; height: 74px; font-size: 13px; }
+      #action-pad { gap: 8px; }
+    }
+
+    /* ==================== GOAL SCREEN ==================== */
+    #goal-screen {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      background: rgba(10, 28, 62, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 25;
+    }
+    #goal-screen.visible {
+      display: flex;
+      pointer-events: auto;
+    }
+    .goal-card {
+      width: min(700px, 94vw);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(16, 36, 74, 0.95) 0%, rgba(12, 22, 46, 0.97) 100%);
+      border: 3px solid #ffd13b;
+      border-radius: 24px;
+      padding: 20px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .goal-portrait-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .goal-portrait {
+      width: 192px;
+      height: 192px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+    .goal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .goal-tier-badge {
+      align-self: flex-start;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffb800, #ff7a00);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .goal-tier-badge.silver {
+      background: linear-gradient(90deg, #a8c0d8, #6d89a8);
+    }
+    .goal-tier-badge.bronze {
+      background: linear-gradient(90deg, #d4894a, #9e5620);
+    }
+    .goal-title {
+      margin: 0;
+      font-size: clamp(22px, 3.4vw, 32px);
+      font-weight: 900;
+      color: #ffe259;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .goal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .goal-stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+    .goal-stat-box.primary {
+      grid-column: 1 / -1;
+      border-color: rgba(255, 215, 0, 0.65);
+      background: rgba(255, 200, 30, 0.16);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .goal-stat-box.full {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-color: rgba(120, 200, 255, 0.42);
+      background: rgba(60, 140, 255, 0.12);
+    }
+    .goal-stat-k {
+      font-size: 12px;
+      font-weight: 800;
+      color: #a8d8ff;
+    }
+    .goal-stat-v {
+      font-family: var(--font-num);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .goal-stat-box.primary .goal-stat-v {
+      font-size: 30px;
+      color: #ffe04d;
+    }
+    .goal-new-best {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ff4757;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      margin-left: 8px;
+    }
+    .goal-new-best.hidden {
+      display: none;
+    }
+    .goal-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .retry-btn {
+      flex: 1 1 160px;
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2.5px solid #fff;
+      background: linear-gradient(180deg, #ffae2b 0%, #ff6b00 100%);
+      color: #fff;
+      font-family: var(--font-jp);
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #b83d00, 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+    .retry-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b83d00;
+    }
+    .title-back-btn {
+      flex: 0 1 130px;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: var(--font-jp);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 620px) {
+      .goal-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 16px;
+        gap: 12px;
+      }
+      .goal-portrait {
+        width: 140px;
+        height: 140px;
+      }
+      .goal-tier-badge {
+        align-self: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="ui-root">
+    <!-- Title Screen -->
+    <div id="title-screen">
+      <img class="title-bg" src="assets/ui/title_keyvisual.png" alt="春日原琥珀 屋上パルクール">
+      <div class="title-scrim"></div>
+      <div class="title-content">
+        <div class="title-badge">5層直進型・高速480mパルクール</div>
+        <h1 class="title-logo">琥珀の<br><span class="accent">屋上パルクール！</span></h1>
+        <p class="title-sub">GOから自動で16m/s高速ダッシュ！左右操舵(A/D・←/→・左スティック)とジャンプで壁蹴り＆上層へ！<br>空中回転は回転完了ごとに連続入力で連発ボーナス、5F左右交互の黄金足場なら+5,000点！</p>
+        <p class="title-tip">💖 100万点の狙い方：5Fから高空ジャンプ台を乗り継ぎ、最後の大ジャンプでゴール前の巨大ハートを上からくぐれ！</p>
+        <div id="title-best" class="title-best hidden"></div>
+        <button id="start-btn" class="start-btn" data-gate="loading" disabled>準備中...</button>
+      </div>
+    </div>
+
+    <!-- Gameplay HUD -->
+    <div id="hud">
+      <div class="hud-top">
+        <div class="hud-stats">
+          <div class="stat-item">
+            <span class="stat-label">残り距離</span>
+            <span id="hud-dist" class="stat-value">480</span><span class="stat-unit">m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">現在層</span>
+            <span id="hud-sec" class="stat-value alt-val">1F</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">倍率</span>
+            <span id="hud-mult" class="stat-value alt-val">×1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">タイム</span>
+            <span id="hud-time" class="stat-value">0.00</span><span class="stat-unit">秒</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">点数</span>
+            <span id="hud-trick" class="stat-value trick-val">0</span>
+            <span id="hud-chain" class="chain-pill">2連続</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" class="hud-icon-btn" aria-label="音声切替" title="音声切替">🔊</button>
+          <button id="btn-restart" class="hud-icon-btn" aria-label="やり直す" title="やり直す">↻</button>
+        </div>
+      </div>
+
+      <div id="countdown-overlay">
+        <div id="countdown-text">3</div>
+      </div>
+
+      <div id="status-toast"></div>
+      <div id="air-trick-live"></div>
+      <div id="trick-popup"></div>
+      <div id="heart-banner"></div>
+      <div id="control-hint"></div>
+    </div>
+
+    <!-- Mobile Multi-Touch Controls -->
+    <div id="touch-controls">
+      <div id="stick-zone">
+        <div id="stick-base">
+          <div id="stick-nub"></div>
+        </div>
+      </div>
+      <div id="action-pad">
+        <button id="btn-slide" class="touch-btn" type="button">スライド<small>空中:連発回転</small></button>
+        <button id="btn-jump" class="touch-btn" type="button">ジャンプ<small>壁蹴/2段</small></button>
+      </div>
+    </div>
+
+    <!-- Goal Screen -->
+    <div id="goal-screen">
+      <div class="goal-card">
+        <div class="goal-portrait-wrap">
+          <img class="goal-portrait" src="assets/ui/kohaku_goal_smile.png" alt="笑顔の春日原琥珀">
+        </div>
+        <div class="goal-info">
+          <div id="goal-tier-badge" class="goal-tier-badge">🏆 5F ゴール達成！</div>
+          <h2 id="goal-title" class="goal-title">5F ゴール！</h2>
+          <div class="goal-stats">
+            <div class="goal-stat-box primary">
+              <div class="goal-stat-k">ゴール層</div>
+              <div id="goal-floor" class="goal-stat-v">5F (×5)</div>
+            </div>
+            <div class="goal-stat-box">
+              <div class="goal-stat-k">合計点数</div>
+              <div id="goal-trick" class="goal-stat-v" style="color:#5affb8;">0点</div>
+            </div>
+            <div class="goal-stat-box">
+              <div class="goal-stat-k">タイム</div>
+              <div id="goal-time" class="goal-stat-v">28.40秒</div>
+            </div>
+            <div class="goal-stat-box full" style="flex-direction:column; align-items:stretch; gap:4px;">
+              <div class="goal-stat-k">スコア内訳</div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:#eef7ff;">
+                <span>トリック点</span>
+                <span id="goal-breakdown-trick" style="font-family:var(--font-num); color:#5affb8;">0点</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:#ffd6ec;">
+                <span>💖 高空ハートリング</span>
+                <span id="goal-breakdown-heart" style="font-family:var(--font-num); color:#ffb3d9;">未達成 (0点)</span>
+              </div>
+            </div>
+            <div class="goal-stat-box full">
+              <div>
+                <div class="goal-stat-k">480m自己ベスト <span id="goal-new-best" class="goal-new-best hidden">自己ベスト更新！</span></div>
+                <div id="goal-best-val" class="goal-stat-v" style="font-size:16px;">--</div>
+              </div>
+            </div>
+          </div>
+          <div class="goal-buttons">
+            <button id="retry-btn" class="retry-btn" type="button">再挑戦</button>
+            <button id="title-back-btn" class="title-back-btn" type="button">タイトルへ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/bundle.js"></script>
+</body>
+</html>

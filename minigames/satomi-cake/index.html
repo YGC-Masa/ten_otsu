@@ -1,0 +1,1617 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="pillowfort:mobile-ready" content="portrait">
+    <title>里美の「限定チョコケーキまで、あと60秒！」</title>
+    <style>
+      @font-face {
+        font-family: 'Varela Round';
+        src: url('assets/fonts/VarelaRound-Regular.ttf') format('truetype');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --strawberry: #e6485c;
+        --strawberry-dark: #c42d42;
+        --strawberry-soft: #ff9eaa;
+        --vanilla: #fff8ec;
+        --vanilla-warm: #ffeed2;
+        --choco: #4a2b1d;
+        --choco-mid: #6e4532;
+        --mint: #7bd3b6;
+        --mint-dark: #3f9c7f;
+        --gold: #d4af37;
+        --gold-light: #f9df7b;
+        --font-round: 'Varela Round', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN',
+          'Yu Gothic', 'BIZ UDPGothic', 'Meiryo', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100dvh;
+        height: 100vh;
+        overflow: hidden;
+        font-family: var(--font-round);
+        color: var(--choco);
+        /* Warm strawberry-vanilla gingham backdrop outside the 9:16 box on PC */
+        background-color: #fff3e2;
+        background-image:
+          linear-gradient(90deg, rgba(230, 72, 92, 0.14) 50%, transparent 50%),
+          linear-gradient(rgba(230, 72, 92, 0.14) 50%, transparent 50%);
+        background-size: 36px 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Strict 9:16 stage that fits any mobile or PC viewport with zero scrolling */
+      #game-stage {
+        position: relative;
+        width: min(100vw, calc(100dvh * 9 / 16));
+        height: min(100dvh, calc(100vw * 16 / 9));
+        max-width: 100vw;
+        max-height: 100dvh;
+        aspect-ratio: 9 / 16;
+        overflow: hidden;
+        background: var(--vanilla);
+        box-shadow:
+          0 12px 40px rgba(74, 43, 29, 0.28),
+          0 0 0 4px var(--vanilla),
+          0 0 0 7px var(--gold);
+        border-radius: clamp(0px, 1.5vh, 18px);
+        container-type: size;
+      }
+
+      #game-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Scalloped whipped cream decorative strip */
+      .whip-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2.2cqh;
+        background:
+          radial-gradient(circle at 50% 0, var(--vanilla) 58%, transparent 62%) repeat-x;
+        background-size: 5.5cqw 2.2cqh;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* ================= TITLE SCREEN ================= */
+      #screen-title {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3.4cqh 4.5cqw 3.2cqh;
+        background:
+          radial-gradient(circle at 50% 34%, rgba(255, 250, 240, 0.96) 0%, rgba(255, 238, 210, 0.9) 55%, rgba(255, 219, 224, 0.92) 100%),
+          linear-gradient(90deg, rgba(230, 72, 92, 0.1) 50%, transparent 50%),
+          linear-gradient(rgba(230, 72, 92, 0.1) 50%, transparent 50%);
+        background-size: 100% 100%, 24px 24px, 24px 24px;
+      }
+
+      .title-frame {
+        width: 100%;
+        text-align: center;
+        position: relative;
+        z-index: 3;
+      }
+
+      .store-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.5cqw;
+        background: var(--mint);
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 3.1cqw;
+        padding: 0.6cqh 4cqw;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        box-shadow: 0 3px 0 var(--mint-dark);
+        letter-spacing: 0.06em;
+        margin-bottom: 1cqh;
+      }
+
+      .title-card {
+        background: var(--vanilla);
+        border: 3px solid var(--strawberry);
+        outline: 2px dashed var(--gold);
+        outline-offset: -7px;
+        border-radius: 18px;
+        padding: 1.5cqh 3cqw 1.6cqh;
+        box-shadow: 0 6px 0 rgba(74, 43, 29, 0.16);
+      }
+
+      .title-sub {
+        font-size: 3.9cqw;
+        font-weight: 900;
+        color: var(--choco);
+        margin-bottom: 0.3cqh;
+      }
+
+      .title-main {
+        font-size: 6.1cqw;
+        font-weight: 900;
+        line-height: 1.2;
+        color: var(--strawberry);
+        text-shadow:
+          0 2px 0 #ffffff,
+          0 3px 0 rgba(74, 43, 29, 0.22);
+      }
+
+      .title-hero {
+        position: relative;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        margin: 0.8cqh 0;
+      }
+
+      .hero-halo {
+        position: absolute;
+        width: 72cqw;
+        height: 72cqw;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 232, 200, 0.65) 55%,
+          rgba(230, 72, 92, 0) 72%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .satomi-title-img {
+        position: relative;
+        z-index: 2;
+        max-height: 100%;
+        max-width: 78cqw;
+        width: auto;
+        height: 46cqh;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 12px rgba(74, 43, 29, 0.22));
+      }
+
+      .title-cake-wrap {
+        position: absolute;
+        right: 1.5cqw;
+        bottom: 1.5cqh;
+        z-index: 3;
+        width: 28cqw;
+        height: 28cqw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 6px 8px rgba(74, 43, 29, 0.24));
+        animation: cakeFloat 2.8s ease-in-out infinite;
+      }
+
+      @keyframes cakeFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-3deg);
+        }
+        50% {
+          transform: translateY(-6px) rotate(2deg);
+        }
+      }
+
+      .best-pill {
+        background: linear-gradient(180deg, #fffdf6 0%, #ffefc7 100%);
+        border: 2px solid var(--gold);
+        color: var(--choco);
+        font-weight: 900;
+        font-size: 3.4cqw;
+        padding: 0.65cqh 4.5cqw;
+        border-radius: 999px;
+        margin-bottom: 1.2cqh;
+        box-shadow: 0 3px 0 rgba(212, 175, 55, 0.35);
+      }
+
+      .title-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.3cqh;
+        z-index: 4;
+      }
+
+      .btn-primary {
+        width: 100%;
+        min-height: 7.4cqh;
+        border: 3px solid #ffffff;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #ff697c 0%, var(--strawberry) 100%);
+        color: #ffffff;
+        font-family: var(--font-round);
+        font-size: 6cqw;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        box-shadow:
+          0 5px 0 var(--strawberry-dark),
+          0 8px 18px rgba(230, 72, 92, 0.35);
+        transition: transform 0.08s ease;
+      }
+
+      .btn-primary:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 var(--strawberry-dark);
+      }
+
+      .btn-secondary {
+        width: 100%;
+        min-height: 5.8cqh;
+        border: 3px solid var(--choco);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--vanilla-warm) 100%);
+        color: var(--choco);
+        font-family: var(--font-round);
+        font-size: 4.4cqw;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        box-shadow: 0 4px 0 rgba(74, 43, 29, 0.28);
+        transition: transform 0.08s ease;
+      }
+
+      .btn-secondary:active {
+        transform: translateY(2px);
+      }
+
+      /* ================= HUD ================= */
+      #game-hud {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 12;
+        padding: 1.5cqh 3cqw 0;
+        pointer-events: none;
+      }
+
+      .hud-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2cqw;
+      }
+
+      .hud-card {
+        flex: 1;
+        background: rgba(255, 248, 236, 0.94);
+        border: 2.5px solid var(--strawberry);
+        border-radius: 14px;
+        padding: 0.7cqh 2.5cqw;
+        box-shadow: 0 3px 0 rgba(74, 43, 29, 0.18);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hud-card.dist-card {
+        border-color: var(--mint-dark);
+      }
+
+      .hud-label {
+        font-size: 2.6cqw;
+        font-weight: 900;
+        color: var(--choco-mid);
+        line-height: 1.1;
+      }
+
+      .hud-value {
+        font-size: 5.4cqw;
+        font-weight: 900;
+        color: var(--choco);
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hud-value.urgent {
+        color: var(--strawberry);
+        animation: urgentPulse 0.45s ease-in-out infinite;
+      }
+
+      @keyframes urgentPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.07);
+        }
+      }
+
+      .hud-unit {
+        font-size: 3cqw;
+        font-weight: 900;
+        margin-left: 0.5cqw;
+      }
+
+      #btn-pause {
+        pointer-events: auto;
+        width: 12cqw;
+        min-width: 44px;
+        height: 12cqw;
+        min-height: 44px;
+        border-radius: 14px;
+        border: 2.5px solid var(--choco);
+        background: var(--vanilla);
+        color: var(--choco);
+        font-family: var(--font-round);
+        font-size: 2.8cqw;
+        font-weight: 900;
+        line-height: 1.1;
+        cursor: pointer;
+        box-shadow: 0 3px 0 rgba(74, 43, 29, 0.25);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .progress-bar-wrap {
+        margin-top: 1cqh;
+        background: rgba(255, 248, 236, 0.94);
+        border: 2px solid var(--gold);
+        border-radius: 999px;
+        padding: 0.55cqh 3cqw;
+        display: flex;
+        align-items: center;
+        gap: 2cqw;
+        box-shadow: 0 2px 0 rgba(74, 43, 29, 0.14);
+      }
+
+      .progress-track {
+        position: relative;
+        flex: 1;
+        height: 1.2cqh;
+        background: #f0dec6;
+        border-radius: 999px;
+        overflow: visible;
+      }
+
+      #hud-progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--mint) 0%, var(--strawberry) 100%);
+      }
+
+      #hud-progress-runner {
+        position: absolute;
+        top: 50%;
+        left: 0%;
+        transform: translate(-50%, -50%);
+        width: 4.5cqw;
+        height: 4.5cqw;
+        border-radius: 50%;
+        background: var(--strawberry);
+        border: 2px solid #ffffff;
+        box-shadow: 0 2px 4px rgba(74, 43, 29, 0.3);
+      }
+
+      .progress-goal-tag {
+        font-size: 2.8cqw;
+        font-weight: 900;
+        color: var(--strawberry-dark);
+        white-space: nowrap;
+      }
+
+      .status-badge {
+        margin: 0.9cqh auto 0;
+        width: fit-content;
+        padding: 0.45cqh 4cqw;
+        border-radius: 999px;
+        font-size: 3.4cqw;
+        font-weight: 900;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        box-shadow: 0 3px 8px rgba(74, 43, 29, 0.25);
+      }
+
+      .status-badge.boost {
+        background: linear-gradient(90deg, var(--strawberry), var(--gold));
+      }
+
+      .status-badge.stun {
+        background: var(--choco-mid);
+      }
+
+      .status-badge.inv {
+        background: var(--mint-dark);
+      }
+
+      /* ================= BOTTOM CONTROLS ================= */
+      #game-controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 12;
+        padding: 0 3.2cqw 2cqh;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1cqh;
+        pointer-events: none;
+      }
+
+      .special-row {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      #special-gain-pop {
+        position: absolute;
+        top: -3.8cqh;
+        left: 50%;
+        transform: translateX(-50%) scale(0.8);
+        pointer-events: none;
+        background: linear-gradient(180deg, #eafff7 0%, var(--mint) 100%);
+        color: #164939;
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 3px 10px rgba(71, 168, 138, 0.55);
+        border-radius: 999px;
+        padding: 0.25cqh 3.2cqw;
+        font-size: 3.4cqw;
+        font-weight: 900;
+        white-space: nowrap;
+        opacity: 0;
+        z-index: 5;
+      }
+
+      #special-gain-pop.pop {
+        animation: gainSparklePop 0.9s ease-out forwards;
+      }
+
+      @keyframes gainSparklePop {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, 6px) scale(0.75);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(-50%, -4px) scale(1.12);
+        }
+        75% {
+          opacity: 1;
+          transform: translate(-50%, -10px) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -18px) scale(0.95);
+        }
+      }
+
+      #btn-special {
+        pointer-events: auto;
+        width: 93cqw;
+        min-height: 8.2cqh;
+        padding: 0.55cqh 2.8cqw 0.65cqh;
+        border-radius: 18px;
+        border: 3px solid var(--gold-light);
+        background: linear-gradient(180deg, #ff6378 0%, #d42641 100%);
+        color: #ffffff;
+        font-family: var(--font-round);
+        font-weight: 900;
+        cursor: pointer;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45cqh;
+        box-shadow:
+          0 4px 0 #8a1628,
+          0 0 14px rgba(249, 223, 123, 0.8);
+        touch-action: manipulation;
+        transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      #btn-special.ready.stage-1 {
+        animation: specialReadyGlow 1.15s ease-in-out infinite;
+      }
+
+      #btn-special.ready.stage-2 {
+        background: linear-gradient(180deg, #ff7a45 0%, #d9333f 100%);
+        border-color: #fff0a8;
+        box-shadow:
+          0 4px 0 #8f1c24,
+          0 0 18px rgba(255, 200, 92, 0.9);
+        animation: specialReadyGlow 0.95s ease-in-out infinite;
+      }
+
+      #btn-special.ready.stage-3 {
+        background: linear-gradient(180deg, #ff4e8a 0%, #e02944 52%, #c98612 100%);
+        border-color: #ffffff;
+        box-shadow:
+          0 4px 0 #7a1426,
+          0 0 22px rgba(255, 236, 128, 1);
+        animation: specialReadyGlow 0.78s ease-in-out infinite;
+      }
+
+      @keyframes specialReadyGlow {
+        0%,
+        100% {
+          box-shadow:
+            0 4px 0 #8a1628,
+            0 0 12px rgba(249, 223, 123, 0.75);
+        }
+        50% {
+          box-shadow:
+            0 4px 0 #8a1628,
+            0 0 24px rgba(255, 240, 145, 1),
+            0 0 34px rgba(230, 72, 92, 0.75);
+        }
+      }
+
+      #btn-special:active:not(:disabled) {
+        transform: translateY(2px);
+      }
+
+      #btn-special.charging,
+      #btn-special:disabled {
+        background: linear-gradient(180deg, #9f9086 0%, #7d6e65 100%);
+        border-color: #dfd4cb;
+        box-shadow: 0 3px 0 #5b4f47;
+        opacity: 0.94;
+        cursor: default;
+        animation: none;
+      }
+
+      #btn-special.dashing {
+        background: linear-gradient(180deg, #f9df7b 0%, #e09a2b 100%);
+        border-color: #ffffff;
+        color: #4a2b1d;
+        box-shadow: 0 3px 0 #996215, 0 0 16px rgba(249, 223, 123, 0.9);
+        opacity: 1;
+        animation: none;
+      }
+
+      .special-top-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.4cqw;
+        width: 100%;
+      }
+
+      .special-title {
+        font-size: 3.6cqw;
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .special-meta-pills {
+        display: flex;
+        align-items: center;
+        gap: 1.2cqw;
+        margin-left: auto;
+      }
+
+      .special-duration {
+        font-size: 3.1cqw;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        background: rgba(255, 248, 236, 0.22);
+        padding: 0.18cqh 1.8cqw;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.75);
+      }
+
+      #btn-special.ready .special-duration {
+        background: #fff8dc;
+        color: #9e1b30;
+        border-color: #ffffff;
+      }
+
+      #btn-special.dashing .special-duration {
+        background: #4a2b1d;
+        color: #fff6cf;
+        border-color: #fff8ec;
+      }
+
+      .special-pct {
+        font-size: 3.1cqw;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        background: rgba(74, 43, 29, 0.36);
+        padding: 0.18cqh 1.7cqw;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
+      }
+
+      #btn-special.dashing .special-pct {
+        background: rgba(255, 255, 255, 0.65);
+        color: #4a2b1d;
+        border-color: #4a2b1d;
+      }
+
+      .special-key {
+        font-size: 2.5cqw;
+        line-height: 1.1;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 0.16cqh 1.4cqw;
+        border-radius: 7px;
+        border: 1.5px solid rgba(255, 255, 255, 0.7);
+      }
+
+      #btn-special.dashing .special-key {
+        background: rgba(74, 43, 29, 0.18);
+        border-color: rgba(74, 43, 29, 0.5);
+        color: #4a2b1d;
+      }
+
+      .special-stages {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.4cqw;
+      }
+
+      .gauge-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 0.22cqh;
+        padding: 0.24cqh 1.1cqw 0.3cqh;
+        border-radius: 9px;
+        background: rgba(45, 22, 14, 0.34);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      #btn-special.dashing .gauge-stage {
+        background: rgba(74, 43, 29, 0.22);
+        border-color: rgba(74, 43, 29, 0.38);
+      }
+
+      .gauge-stage.stage-full {
+        background: rgba(255, 250, 224, 0.22);
+        border-color: #fff6b8;
+        box-shadow: 0 0 8px rgba(255, 240, 145, 0.55);
+      }
+
+      .gauge-stage[data-stage='2'].stage-full {
+        border-color: #ffd38c;
+        box-shadow: 0 0 8px rgba(255, 190, 96, 0.65);
+      }
+
+      .gauge-stage[data-stage='3'].stage-full {
+        border-color: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 232, 130, 0.85);
+      }
+
+      .stage-label {
+        font-size: 2.25cqw;
+        line-height: 1.05;
+        text-align: center;
+        letter-spacing: 0.02em;
+        opacity: 0.88;
+        white-space: nowrap;
+      }
+
+      .gauge-stage.stage-full .stage-label {
+        opacity: 1;
+        color: #fff9d2;
+      }
+
+      #btn-special.dashing .stage-label {
+        color: #4a2b1d;
+        opacity: 0.92;
+      }
+
+      .stage-ticks {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.55cqw;
+      }
+
+      .gauge-seg {
+        height: 0.95cqh;
+        min-height: 6px;
+        border-radius: 999px;
+        background: rgba(35, 18, 12, 0.48);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        transition: background 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      #btn-special.dashing .gauge-seg:not(.filled) {
+        background: rgba(74, 43, 29, 0.34);
+        border-color: rgba(74, 43, 29, 0.45);
+      }
+
+      .gauge-seg.filled {
+        background: linear-gradient(90deg, #98f2d4 0%, #4ddbb0 100%);
+        border-color: #ffffff;
+        box-shadow: 0 0 6px rgba(123, 211, 182, 0.85);
+      }
+
+      #btn-special.dashing .gauge-seg.filled {
+        background: linear-gradient(90deg, #6ef2c4 0%, #27b88c 100%);
+        border-color: #ffffff;
+        box-shadow: 0 0 6px rgba(39, 184, 140, 0.85);
+      }
+
+      .gauge-stage[data-stage='1'].stage-full .gauge-seg.filled {
+        background: linear-gradient(90deg, #fff6b8 0%, #ffd24c 100%);
+        box-shadow: 0 0 7px rgba(255, 238, 135, 0.92);
+      }
+
+      .gauge-stage[data-stage='2'].stage-full .gauge-seg.filled {
+        background: linear-gradient(90deg, #ffe08c 0%, #ff8b3d 100%);
+        box-shadow: 0 0 7px rgba(255, 168, 84, 0.92);
+      }
+
+      .gauge-stage[data-stage='3'].stage-full .gauge-seg.filled {
+        background: linear-gradient(90deg, #ff9ebb 0%, #ffe66d 100%);
+        box-shadow: 0 0 8px rgba(255, 224, 128, 0.98);
+      }
+
+      .move-row {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 1fr;
+        gap: 2.4cqw;
+        pointer-events: none;
+      }
+
+      .ctrl-btn {
+        pointer-events: auto;
+        min-height: 8.2cqh;
+        border-radius: 18px;
+        border: 3px solid var(--choco);
+        background: linear-gradient(180deg, #ffffff 0%, var(--vanilla-warm) 100%);
+        color: var(--choco);
+        font-family: var(--font-round);
+        font-size: 4.5cqw;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 5px 0 rgba(74, 43, 29, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        touch-action: manipulation;
+      }
+
+      .ctrl-btn.jump-btn {
+        background: linear-gradient(180deg, #98e6cc 0%, var(--mint) 100%);
+        border-color: #2c745d;
+        color: #1f4f3f;
+        box-shadow: 0 5px 0 #2c745d;
+      }
+
+      .ctrl-btn:active {
+        transform: translateY(3px);
+      }
+
+      /* ================= COUNTDOWN ================= */
+      #overlay-countdown {
+        position: absolute;
+        inset: 0;
+        z-index: 18;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(74, 43, 29, 0.24);
+        pointer-events: none;
+      }
+
+      .countdown-badge {
+        width: 34cqw;
+        height: 34cqw;
+        border-radius: 50%;
+        background: var(--vanilla);
+        border: 5px solid var(--strawberry);
+        box-shadow:
+          0 0 0 5px var(--gold-light),
+          0 10px 24px rgba(74, 43, 29, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #countdown-number {
+        font-size: 18cqw;
+        font-weight: 900;
+        color: var(--strawberry);
+        line-height: 1;
+      }
+
+      .countdown-caption {
+        margin-top: 2cqh;
+        background: var(--choco);
+        color: var(--vanilla);
+        font-size: 4cqw;
+        font-weight: 900;
+        padding: 0.7cqh 5cqw;
+        border-radius: 999px;
+        border: 2px solid var(--gold-light);
+      }
+
+      /* ================= SPECIAL CUT-IN (NON-BLOCKING SKY STRIP) ================= */
+      #overlay-cutin {
+        position: absolute;
+        top: 14.0cqh;
+        left: 0;
+        right: 0;
+        height: 7.0cqh;
+        z-index: 11;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      #cutin-band {
+        --streak-a: #a6ffe2;
+        --streak-b: #7cf0ca;
+        --streak-c: #ffd95e;
+        --streak-d: #fff9d6;
+        --streak-e: #ffffff;
+        --cutin-glow: rgba(255, 248, 236, 0.92);
+        --cutin-shadow: rgba(74, 43, 29, 0.28);
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(63, 156, 127, 0.88) 0%,
+          rgba(123, 211, 182, 0.92) 32%,
+          rgba(249, 223, 123, 0.9) 68%,
+          rgba(212, 175, 55, 0.88) 100%
+        );
+        border-top: 2.5px solid #fff8ec;
+        border-bottom: 2.5px solid var(--gold-light);
+        box-shadow:
+          0 3px 12px rgba(63, 156, 127, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        will-change: transform, opacity;
+      }
+
+      /* 真剣：赤金 (Red + Gold) */
+      #cutin-band[data-expr='determined'] {
+        --streak-a: #ff5e72;
+        --streak-b: #ff8c9b;
+        --streak-c: #ffd54f;
+        --streak-d: #fff1a8;
+        --streak-e: #fffdf2;
+        --cutin-glow: rgba(255, 234, 170, 0.94);
+        --cutin-shadow: rgba(120, 20, 32, 0.34);
+        background: linear-gradient(
+          90deg,
+          rgba(186, 30, 52, 0.9) 0%,
+          rgba(232, 64, 84, 0.92) 32%,
+          rgba(249, 214, 96, 0.92) 68%,
+          rgba(212, 156, 30, 0.9) 100%
+        );
+        border-top-color: #fff4dc;
+        border-bottom-color: #f9df7b;
+        box-shadow:
+          0 3px 14px rgba(204, 38, 60, 0.42),
+          inset 0 1px 0 rgba(255, 244, 214, 0.75);
+      }
+
+      /* 照れ：桃色 (Pink) */
+      #cutin-band[data-expr='shy'] {
+        --streak-a: #ff99be;
+        --streak-b: #ffb8d4;
+        --streak-c: #ff78aa;
+        --streak-d: #ffe2ee;
+        --streak-e: #ffffff;
+        --cutin-glow: rgba(255, 232, 244, 0.96);
+        --cutin-shadow: rgba(150, 56, 92, 0.28);
+        background: linear-gradient(
+          90deg,
+          rgba(232, 116, 158, 0.9) 0%,
+          rgba(255, 166, 198, 0.93) 34%,
+          rgba(255, 200, 220, 0.92) 68%,
+          rgba(242, 134, 174, 0.9) 100%
+        );
+        border-top-color: #fff5f9;
+        border-bottom-color: #ffb8d2;
+        box-shadow:
+          0 3px 14px rgba(235, 115, 160, 0.4),
+          inset 0 1px 0 rgba(255, 245, 250, 0.8);
+      }
+
+      /* にっこり：オレンジ金 (Orange + Gold) */
+      #cutin-band[data-expr='smile'] {
+        --streak-a: #ffa347;
+        --streak-b: #ffc26b;
+        --streak-c: #ffd95e;
+        --streak-d: #fff3b8;
+        --streak-e: #ffffff;
+        --cutin-glow: rgba(255, 244, 200, 0.95);
+        --cutin-shadow: rgba(138, 68, 16, 0.28);
+        background: linear-gradient(
+          90deg,
+          rgba(230, 116, 30, 0.9) 0%,
+          rgba(255, 162, 64, 0.93) 32%,
+          rgba(255, 220, 108, 0.92) 68%,
+          rgba(224, 168, 36, 0.9) 100%
+        );
+        border-top-color: #fff8e6;
+        border-bottom-color: #ffe078;
+        box-shadow:
+          0 3px 14px rgba(235, 130, 32, 0.4),
+          inset 0 1px 0 rgba(255, 248, 224, 0.78);
+      }
+
+      #cutin-streaks {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -20%;
+        width: 165%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      #cutin-streaks .streak-a {
+        fill: var(--streak-a);
+      }
+      #cutin-streaks .streak-b {
+        fill: var(--streak-b);
+      }
+      #cutin-streaks .streak-c {
+        fill: var(--streak-c);
+      }
+      #cutin-streaks .streak-d {
+        fill: var(--streak-d);
+      }
+      #cutin-streaks .streak-e {
+        fill: var(--streak-e);
+      }
+
+      .cutin-eyes-img {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        width: auto;
+        max-width: 96%;
+        object-fit: contain;
+        display: none;
+        pointer-events: none;
+        filter: drop-shadow(0 0 6px var(--cutin-glow))
+          drop-shadow(0 2px 5px var(--cutin-shadow));
+      }
+
+      #cutin-band[data-expr='expectation'] .cutin-eyes-img[data-expr='expectation'],
+      #cutin-band[data-expr='determined'] .cutin-eyes-img[data-expr='determined'],
+      #cutin-band[data-expr='shy'] .cutin-eyes-img[data-expr='shy'],
+      #cutin-band[data-expr='smile'] .cutin-eyes-img[data-expr='smile'] {
+        display: block;
+      }
+
+      /* ================= MODALS (HOWTO / PAUSE) ================= */
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background: rgba(74, 43, 29, 0.56);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4cqw;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-height: 92cqh;
+        overflow-y: auto;
+        background: var(--vanilla);
+        border: 4px solid var(--strawberry);
+        outline: 2px dashed var(--gold);
+        outline-offset: -8px;
+        border-radius: 22px;
+        padding: 1.8cqh 4.2cqw 2cqh;
+        box-shadow: 0 12px 30px rgba(74, 43, 29, 0.35);
+      }
+
+      .modal-title {
+        text-align: center;
+        font-size: 5cqw;
+        font-weight: 900;
+        color: var(--strawberry);
+        margin-bottom: 1cqh;
+      }
+
+      .howto-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.72cqh;
+        margin-bottom: 1.2cqh;
+      }
+
+      .howto-item {
+        background: #ffffff;
+        border: 2px solid var(--vanilla-warm);
+        border-left: 6px solid var(--mint);
+        border-radius: 12px;
+        padding: 0.68cqh 2.6cqw;
+      }
+
+      .howto-item.accent {
+        border-left-color: var(--strawberry);
+      }
+
+      .howto-heading {
+        font-size: 3.35cqw;
+        font-weight: 900;
+        color: var(--choco);
+        margin-bottom: 0.2cqh;
+      }
+
+      .howto-body {
+        font-size: 2.85cqw;
+        font-weight: 700;
+        color: var(--choco-mid);
+        line-height: 1.32;
+      }
+
+      .modal-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1.3cqh;
+      }
+
+      /* ================= RESULT SCREENS ================= */
+      .result-screen {
+        position: absolute;
+        inset: 0;
+        z-index: 22;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2.8cqh 4.5cqw 2.8cqh;
+        background:
+          radial-gradient(circle at 50% 38%, rgba(255, 252, 245, 0.97) 0%, rgba(255, 236, 212, 0.95) 65%, rgba(255, 214, 222, 0.95) 100%);
+      }
+
+      #screen-timeup {
+        background:
+          radial-gradient(circle at 50% 38%, rgba(255, 250, 244, 0.96) 0%, rgba(242, 227, 214, 0.96) 100%);
+      }
+
+      .result-header {
+        width: 100%;
+        text-align: center;
+      }
+
+      .goal-ribbon {
+        display: inline-block;
+        background: linear-gradient(180deg, #ff697c 0%, var(--strawberry) 100%);
+        color: #ffffff;
+        font-size: 5.1cqw;
+        font-weight: 900;
+        padding: 0.8cqh 5.2cqw;
+        border-radius: 999px;
+        border: 3px solid var(--gold-light);
+        box-shadow: 0 4px 0 var(--strawberry-dark);
+        white-space: nowrap;
+      }
+
+      .soldout-tag {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--vanilla);
+        border: 4px solid var(--strawberry-dark);
+        border-radius: 14px;
+        padding: 0.7cqh 7cqw;
+        transform: rotate(-2deg);
+        box-shadow: 0 5px 0 rgba(74, 43, 29, 0.2);
+      }
+
+      .soldout-main {
+        font-size: 7.2cqw;
+        font-weight: 900;
+        color: var(--strawberry-dark);
+        letter-spacing: 0.2em;
+        line-height: 1.1;
+      }
+
+      .soldout-sub {
+        font-size: 3cqw;
+        font-weight: 900;
+        color: var(--choco-mid);
+      }
+
+      .result-stats {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5cqw;
+        margin-top: 1cqh;
+      }
+
+      .stat-box {
+        flex: 1;
+        background: #ffffff;
+        border: 2.5px solid var(--gold);
+        border-radius: 14px;
+        padding: 0.7cqh 2cqw;
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 2.8cqw;
+        font-weight: 900;
+        color: var(--choco-mid);
+      }
+
+      .stat-val {
+        font-size: 5cqw;
+        font-weight: 900;
+        color: var(--strawberry-dark);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .new-record-badge {
+        display: inline-block;
+        margin-top: 0.7cqh;
+        background: var(--gold);
+        color: #ffffff;
+        font-size: 3cqw;
+        font-weight: 900;
+        padding: 0.35cqh 3.5cqw;
+        border-radius: 999px;
+      }
+
+      .result-stage {
+        position: relative;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        margin: 0.6cqh 0;
+      }
+
+      .result-satomi-img {
+        max-height: 100%;
+        max-width: 84cqw;
+        width: auto;
+        height: 46cqh;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 12px rgba(74, 43, 29, 0.22));
+      }
+
+      #screen-goal .result-stage {
+        align-items: center;
+        justify-content: center;
+        margin: 0.8cqh 0;
+        padding: 0;
+      }
+
+      #screen-goal .result-satomi-img {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center center;
+        display: block;
+      }
+
+      .two-cakes-row {
+        position: absolute;
+        bottom: 0.5cqh;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1cqw;
+        pointer-events: none;
+      }
+
+      .cake-badge {
+        width: 22cqw;
+        height: 22cqw;
+        filter: drop-shadow(0 5px 8px rgba(74, 43, 29, 0.25));
+      }
+
+      .dialogue-bubble {
+        width: 100%;
+        background: #ffffff;
+        border: 3px solid var(--choco);
+        border-radius: 18px;
+        padding: 1.2cqh 2.5cqw;
+        text-align: center;
+        font-size: 3.55cqw;
+        font-weight: 900;
+        color: var(--choco);
+        box-shadow: 0 4px 0 rgba(74, 43, 29, 0.16);
+        margin-bottom: 1.2cqh;
+        white-space: nowrap;
+      }
+
+      .result-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1cqh;
+      }
+
+      /* Hide desktop key hint on touch devices */
+      @media (pointer: coarse) {
+        .special-key {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="game-stage" aria-label="里美の「限定チョコケーキまで、あと60秒！」">
+      <canvas id="game-canvas" width="540" height="960"></canvas>
+
+      <!-- ================= TITLE SCREEN ================= -->
+      <section id="screen-title">
+        <div class="whip-top"></div>
+        <div class="title-frame">
+          <div class="store-badge">★ ひだまりストア ミニゲーム ★</div>
+          <div class="title-card">
+            <div class="title-sub">里美の</div>
+            <h1 class="title-main">「限定チョコケーキまで、<br>あと60秒！」</h1>
+          </div>
+        </div>
+
+        <div class="title-hero">
+          <div class="hero-halo"></div>
+          <img class="satomi-title-img" src="assets/images/al_satomi_expression_11_expectation.webp" alt="限定チョコケーキを楽しみにする里美">
+          <div class="title-cake-wrap" aria-hidden="true">
+            <!-- Glossy Dark Chocolate Whole Cake with Chocolate Ribbon & Gold Leaf SVG -->
+            <svg viewBox="0 0 140 140" width="100%" height="100%">
+              <defs>
+                <linearGradient id="chocoBodyGrad" x1="0%" y1="0%" x2="100%" y2="20%">
+                  <stop offset="0%" stop-color="#603018" />
+                  <stop offset="42%" stop-color="#3B190B" />
+                  <stop offset="82%" stop-color="#280F06" />
+                  <stop offset="100%" stop-color="#1E0A03" />
+                </linearGradient>
+                <radialGradient id="chocoTopGrad" cx="35%" cy="35%" r="68%">
+                  <stop offset="0%" stop-color="#7B4326" />
+                  <stop offset="50%" stop-color="#451E0D" />
+                  <stop offset="100%" stop-color="#240D05" />
+                </radialGradient>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9B5E38" />
+                  <stop offset="45%" stop-color="#6A371D" />
+                  <stop offset="100%" stop-color="#3E1B0C" />
+                </linearGradient>
+                <radialGradient id="pearlGrad" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#FFE0AE" />
+                  <stop offset="45%" stop-color="#C88246" />
+                  <stop offset="100%" stop-color="#643215" />
+                </radialGradient>
+              </defs>
+              <!-- Scalloped cream & gold plate -->
+              <ellipse cx="70" cy="114" rx="60" ry="17" fill="#FFF8EC" stroke="#D4AF37" stroke-width="3" />
+              <ellipse cx="70" cy="111" rx="50" ry="12" fill="#FFEED2" stroke="#E8C66A" stroke-width="1.5" />
+              <!-- Round dark chocolate whole cake body -->
+              <path d="M25 65 L115 65 L115 101 A45 14 0 0 1 25 101 Z" fill="url(#chocoBodyGrad)" stroke="#240E06" stroke-width="2.6" />
+              <!-- Hazelnut crunch base trim -->
+              <g fill="#C6894C" stroke="#542A12" stroke-width="0.9">
+                <circle cx="31" cy="103" r="3" />
+                <circle cx="39" cy="107" r="3.1" />
+                <circle cx="48" cy="110" r="3.2" />
+                <circle cx="58" cy="112" r="3.2" />
+                <circle cx="68" cy="113" r="3.2" />
+                <circle cx="78" cy="112" r="3.2" />
+                <circle cx="88" cy="110" r="3.2" />
+                <circle cx="97" cy="107" r="3.1" />
+                <circle cx="105" cy="103" r="3" />
+              </g>
+              <!-- Glossy top chocolate glaze -->
+              <ellipse cx="70" cy="65" rx="45" ry="15" fill="url(#chocoTopGrad)" stroke="#240E06" stroke-width="2.6" />
+              <!-- Mirror glaze specular highlights -->
+              <ellipse cx="38" cy="84" rx="6.5" ry="16" transform="rotate(-6 38 84)" fill="#FFFFFF" opacity="0.24" />
+              <ellipse cx="48" cy="86" rx="2.5" ry="13" transform="rotate(-4 48 86)" fill="#FFE6CC" opacity="0.18" />
+              <path d="M36 62 Q48 54 66 56" fill="none" stroke="#FFE9D2" stroke-width="3.2" stroke-linecap="round" opacity="0.48" />
+              <!-- Chocolate ribbon tails -->
+              <path d="M62 56 L47 73 L57 72 L67 60 Z" fill="url(#ribbonGrad)" stroke="#2B1207" stroke-width="2" stroke-linejoin="round" />
+              <path d="M74 56 L86 72 L77 73 L69 60 Z" fill="url(#ribbonGrad)" stroke="#2B1207" stroke-width="2" stroke-linejoin="round" />
+              <!-- Sculpted chocolate ribbon loops -->
+              <path d="M66 52 C48 34 33 44 43 56 C49 62 60 58 66 54 Z" fill="url(#ribbonGrad)" stroke="#2B1207" stroke-width="2.2" />
+              <path d="M72 52 C90 34 105 44 95 56 C89 62 78 58 72 54 Z" fill="url(#ribbonGrad)" stroke="#2B1207" stroke-width="2.2" />
+              <path d="M66 50 C58 26 78 24 72 50 Z" fill="url(#ribbonGrad)" stroke="#2B1207" stroke-width="2.2" />
+              <!-- Ribbon satin shine -->
+              <path d="M44 48 Q51 42 60 47" fill="none" stroke="#DFAB7D" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+              <path d="M94 48 Q87 42 78 47" fill="none" stroke="#DFAB7D" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+              <!-- Glossy bronze-chocolate pearl -->
+              <circle cx="71" cy="54" r="7.2" fill="url(#pearlGrad)" stroke="#3A1A0B" stroke-width="1.8" />
+              <circle cx="68.5" cy="51.5" r="2" fill="#FFF6E0" opacity="0.9" />
+              <!-- Gold leaf flakes -->
+              <polygon points="88,63 94,61 96,66 90,68" fill="#F9DF7B" stroke="#C99A22" stroke-width="0.7" />
+              <polygon points="97,68 102,67 101,71 96,71" fill="#FFEFA8" />
+              <polygon points="83,68 87,67 86,71 82,70" fill="#E6B83C" />
+              <polygon points="41,67 46,66 45,70 40,69" fill="#F9DF7B" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="title-best-wrap" class="best-pill hidden">
+          自己ベスト：<span id="title-best-value">--.--秒</span>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn-primary" type="button">スタート</button>
+          <button id="btn-howto" class="btn-secondary" type="button">遊び方</button>
+        </div>
+      </section>
+
+      <!-- ================= HUD ================= -->
+      <header id="game-hud" class="hidden">
+        <div class="hud-top-row">
+          <div class="hud-card">
+            <span class="hud-label">残り時間</span>
+            <div>
+              <span id="hud-time" class="hud-value">60.00</span><span class="hud-unit">秒</span>
+            </div>
+          </div>
+          <div class="hud-card dist-card">
+            <span class="hud-label">洋菓子店まで</span>
+            <div>
+              <span class="hud-unit">あと</span><span id="hud-dist" class="hud-value">300</span><span class="hud-unit">m</span>
+            </div>
+          </div>
+          <button id="btn-pause" type="button" aria-label="一時停止">一時<br>停止</button>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-track">
+            <div id="hud-progress-fill"></div>
+            <div id="hud-progress-runner"></div>
+          </div>
+          <span class="progress-goal-tag">洋菓子店</span>
+        </div>
+
+        <div id="hud-status-badge" class="status-badge hidden"></div>
+      </header>
+
+      <!-- ================= COUNTDOWN ================= -->
+      <div id="overlay-countdown" class="hidden">
+        <div class="countdown-badge">
+          <span id="countdown-number">3</span>
+        </div>
+        <div class="countdown-caption">限定チョコケーキまで全速力！</div>
+      </div>
+
+      <!-- ================= SPECIAL CUT-IN (NON-BLOCKING SKY STRIP) ================= -->
+      <div id="overlay-cutin" class="hidden" aria-hidden="true">
+        <div id="cutin-band" data-expr="expectation">
+          <svg id="cutin-streaks" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="streak-d" x="20" y="7" width="210" height="4" rx="2" opacity="0.9" />
+            <rect class="streak-a" x="310" y="13" width="280" height="6" rx="3" opacity="0.88" />
+            <rect class="streak-c" x="660" y="9" width="230" height="4" rx="2" opacity="0.92" />
+            <rect class="streak-e" x="940" y="16" width="210" height="5" rx="2.5" opacity="0.82" />
+            <rect class="streak-c" x="90" y="27" width="320" height="7" rx="3.5" opacity="0.88" />
+            <rect class="streak-b" x="490" y="30" width="260" height="5" rx="2.5" opacity="0.92" />
+            <rect class="streak-d" x="820" y="26" width="300" height="6" rx="3" opacity="0.88" />
+            <rect class="streak-a" x="10" y="45" width="270" height="5" rx="2.5" opacity="0.9" />
+            <rect class="streak-c" x="360" y="48" width="340" height="7" rx="3.5" opacity="0.9" />
+            <rect class="streak-e" x="780" y="44" width="250" height="5" rx="2.5" opacity="0.8" />
+            <rect class="streak-b" x="150" y="62" width="260" height="5" rx="2.5" opacity="0.9" />
+            <rect class="streak-d" x="510" y="66" width="290" height="4" rx="2" opacity="0.92" />
+            <rect class="streak-c" x="870" y="61" width="280" height="6" rx="3" opacity="0.88" />
+          </svg>
+          <img class="cutin-eyes-img" data-expr="expectation" src="assets/images/cutin_satomi_test.webp" alt="期待する目元の里美">
+          <img class="cutin-eyes-img" data-expr="determined" src="assets/images/cutin_satomi_determined.webp" alt="真剣な目元の里美">
+          <img class="cutin-eyes-img" data-expr="shy" src="assets/images/cutin_satomi_shy.webp" alt="照れた目元の里美">
+          <img class="cutin-eyes-img" data-expr="smile" src="assets/images/cutin_satomi_smile.webp" alt="にっこりした目元の里美">
+        </div>
+      </div>
+
+      <!-- ================= BOTTOM CONTROLS ================= -->
+      <div id="game-controls" class="hidden">
+        <div class="special-row">
+          <div id="special-gain-pop" aria-hidden="true">✨ +25% ✨</div>
+          <button id="btn-special" type="button">
+            <span class="special-top-line">
+              <span id="special-title" class="special-title">里美の本気！</span>
+              <span class="special-meta-pills">
+                <span id="special-duration" class="special-duration">1段 3秒</span>
+                <span id="special-pct" class="special-pct">100%</span>
+                <span class="special-key">B</span>
+              </span>
+            </span>
+            <span class="special-stages" aria-hidden="true">
+              <span class="gauge-stage stage-full" data-stage="1">
+                <span class="stage-label">1段 3秒</span>
+                <span class="stage-ticks">
+                  <span class="gauge-seg filled"></span>
+                  <span class="gauge-seg filled"></span>
+                  <span class="gauge-seg filled"></span>
+                  <span class="gauge-seg filled"></span>
+                </span>
+              </span>
+              <span class="gauge-stage" data-stage="2">
+                <span class="stage-label">2段 7.5秒</span>
+                <span class="stage-ticks">
+                  <span class="gauge-seg"></span>
+                  <span class="gauge-seg"></span>
+                  <span class="gauge-seg"></span>
+                  <span class="gauge-seg"></span>
+                </span>
+              </span>
+              <span class="gauge-stage" data-stage="3">
+                <span class="stage-label">3段 12秒</span>
+                <span class="stage-ticks">
+                  <span class="gauge-seg"></span>
+                  <span class="gauge-seg"></span>
+                  <span class="gauge-seg"></span>
+                  <span class="gauge-seg"></span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="move-row">
+          <button id="btn-left" class="ctrl-btn" type="button">◀ 左</button>
+          <button id="btn-jump" class="ctrl-btn jump-btn" type="button">ジャンプ</button>
+          <button id="btn-right" class="ctrl-btn" type="button">右 ▶</button>
+        </div>
+      </div>
+
+      <!-- ================= HOW TO PLAY MODAL ================= -->
+      <div id="modal-howto" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <h2 class="modal-title">遊び方</h2>
+          <ul class="howto-list">
+            <li class="howto-item accent">
+              <div class="howto-heading">目標：60秒以内に300m先の洋菓子店へ！</div>
+              <div class="howto-body">
+                限定チョコケーキが売り切れる前に、商店街を駆け抜けましょう。
+              </div>
+            </li>
+            <li class="howto-item">
+              <div class="howto-heading">操作方法</div>
+              <div class="howto-body">
+                左右移動：左右スワイプ / 矢印キー / 「左・右」ボタン<br>
+                ジャンプ：上スワイプ / タップ / スペース / 「ジャンプ」
+              </div>
+            </li>
+            <li class="howto-item">
+              <div class="howto-heading">商店街の障害物と避け方</div>
+              <div class="howto-body">
+                木箱・水たまり・猫・犬・<strong>鳩</strong>（低空を斜め飛行）：ジャンプでも左右でも回避！（同レーンで跳ぶと本気+25%）<br>
+                看板・おじさん・速いそば出前自転車（ベル予告に注意！）：左右移動で回避！<br>
+                <strong>カラス</strong>（頭の高さを「↔」でうろうろ）：ジャンプ不可！足元の影と「↔」を見て左右移動で回避！
+              </div>
+            </li>
+            <li class="howto-item accent">
+              <div class="howto-heading">必殺技『里美の本気』（最大300%・3段ストック！）</div>
+              <div class="howto-body">
+                開始・再挑戦時は100%（1段）！ジャンプ成功と走路の「⚡＋」各+25%で最大300%まで貯められます。<br>
+                ボタン／B発動で満タン段数分だけ消費し、<strong>1段3秒・2段7.5秒・3段12秒</strong>の無敵加速！（生き物や人は安全に道をあけます）<br>
+                100%未満の端数は次に必ず持ち越し、ダッシュ中の「⚡＋」回復もそのまま上乗せされます！
+              </div>
+            </li>
+          </ul>
+          <button id="btn-howto-close" class="btn-primary" type="button">とじる</button>
+        </div>
+      </div>
+
+      <!-- ================= PAUSE MODAL ================= -->
+      <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <h2 class="modal-title">一時停止</h2>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn-primary" type="button">再開する</button>
+            <button id="btn-pause-retry" class="btn-secondary" type="button">最初からやり直す</button>
+            <button id="btn-pause-title" class="btn-secondary" type="button">タイトルへ戻る</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= GOAL SCREEN ================= -->
+      <section id="screen-goal" class="result-screen hidden">
+        <div class="whip-top"></div>
+        <div class="result-header">
+          <div class="goal-ribbon">限定チョコケーキ獲得！</div>
+          <div class="result-stats">
+            <div class="stat-box">
+              <div class="stat-label">到着タイム</div>
+              <div id="goal-time-value" class="stat-val">48.25秒</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">自己ベスト</div>
+              <div id="goal-best-value" class="stat-val">48.25秒</div>
+            </div>
+          </div>
+          <div id="goal-new-record" class="new-record-badge hidden">★ 自己ベスト更新！ ★</div>
+        </div>
+
+        <div class="result-stage">
+          <img class="result-satomi-img" src="assets/images/satomi-chocolat.png" alt="限定チョコケーキを食べて目を閉じて笑う里美">
+        </div>
+
+        <div class="dialogue-bubble">「ふふっ、店長の分も買ってきましたよぉ♡」</div>
+
+        <div class="result-actions">
+          <button id="btn-goal-retry" class="btn-primary" type="button">再挑戦</button>
+          <button id="btn-goal-title" class="btn-secondary" type="button">タイトルへ戻る</button>
+        </div>
+      </section>
+
+      <!-- ================= TIME UP SCREEN ================= -->
+      <section id="screen-timeup" class="result-screen hidden">
+        <div class="whip-top"></div>
+        <div class="result-header">
+          <div class="soldout-tag">
+            <span class="soldout-main">完売</span>
+            <span class="soldout-sub">本日分の限定チョコケーキは終了しました</span>
+          </div>
+          <div style="margin-top: 1cqh; font-size: 3.8cqw; font-weight: 900; color: var(--choco-mid);">
+            <span id="timeup-remain-value">あと 45.0m でした…</span>
+          </div>
+        </div>
+
+        <div class="result-stage">
+          <img class="result-satomi-img" src="assets/images/al_satomi_expression_06_sadness.webp" alt="悲しそうな里美">
+        </div>
+
+        <div class="dialogue-bubble">「……明日も、出ますよね？」</div>
+
+        <div class="result-actions">
+          <button id="btn-timeup-retry" class="btn-primary" type="button">再挑戦</button>
+          <button id="btn-timeup-title" class="btn-secondary" type="button">タイトルへ戻る</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="dist/bundle.js"></script>
+  </body>
+</html>
