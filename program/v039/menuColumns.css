@@ -78,9 +78,6 @@ body .tenotsu-menu-finder .tenotsu-shop-exchange-card-head { flex-wrap:wrap; gap
 body .tenotsu-menu-finder .tenotsu-shop-exchange-card-head > div { min-width:0; overflow-wrap:anywhere; }
 body .tenotsu-menu-finder .tenotsu-shop-exchange-card { min-width:0; padding:8px; }
 body .tenotsu-menu-finder .tenotsu-member-story-head { flex-wrap:wrap; }
-body .tenotsu-menu-finder .tenotsu-member-story-block-nav { display:flex !important; flex-wrap:wrap; gap:4px; padding:5px; }
-body .tenotsu-menu-finder .tenotsu-member-story-block-nav > div { width:100%; order:-1; }
-body .tenotsu-menu-finder .tenotsu-member-story-block-nav button { flex:1; }
 .tenotsu-menu-finder .tenotsu-menu-feedback { flex-basis:100%; width:100%; max-height:4.5em; overflow-y:auto; font-size:11px; line-height:1.5; color:#d9e3eb; overflow-wrap:anywhere; }
 
 .tenotsu-town-heading {
@@ -134,4 +131,18 @@ body .tenotsu-members-panel.tenotsu-menu-finder .member-category {
   .tenotsu-members-panel.tenotsu-menu-finder .tenotsu-menu-heading {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
+}
+
+body .tenotsu-menu-finder [data-member-story-box] { padding: 6px; }
+body .tenotsu-menu-finder button.tenotsu-member-story-slot.locked:disabled {
+  background: #2b3036 !important;
+  border-color: #454b52 !important;
+  color: #adb3bb !important;
+  opacity: 1 !important;
+  filter: grayscale(1);
+  cursor: default;
+}
+body .tenotsu-menu-finder .tenotsu-member-story-slot.locked :is(.slot-label,small,b) {
+  color: inherit !important;
+  opacity: 1;
 }

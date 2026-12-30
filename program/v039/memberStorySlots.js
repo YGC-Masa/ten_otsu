@@ -15,17 +15,7 @@
     const p = plan();
     return p && p.getBlockForLevel ? p.getBlockForLevel(affection) : Math.ceil(affection / 10);
   }
-  function getViewingBlock(characterId){
-    ns.state = ns.state || {};
-    ns.state.memberStoryBlockByCharacter = ns.state.memberStoryBlockByCharacter || {};
-    return clampBlock(ns.state.memberStoryBlockByCharacter[characterId] || currentAffectionBlock(characterId));
-  }
-  function setViewingBlock(characterId, block){
-    ns.state = ns.state || {};
-    ns.state.memberStoryBlockByCharacter = ns.state.memberStoryBlockByCharacter || {};
-    ns.state.memberStoryBlockByCharacter[characterId] = clampBlock(block);
-    return ns.state.memberStoryBlockByCharacter[characterId];
-  }
+  const scrollPositions = new Map();
 
   ns.findMemberStoryForSlot = function findMemberStoryForSlot(characterId, slot){
     const cfg = cfgFor(characterId);
@@ -37,11 +27,11 @@
   ns.getMemberStorySlots = function getMemberStorySlots(characterId, block){
     const p = plan();
     const affection = typeof ns.getAffectionLevel === "function" ? ns.getAffectionLevel(characterId) : 1;
-    const targetBlock = clampBlock(block || getViewingBlock(characterId));
+    const targetBlock = clampBlock(block || currentAffectionBlock(characterId));
     const slots = p && p.makeSlotsForBlock ? p.makeSlotsForBlock(targetBlock) : [];
     return slots.map((slot) => {
       const story = ns.findMemberStoryForSlot(characterId, slot);
-      const unlockLevel = story?.memberUnlockLevel ?? slot.unlockLevel;
+      const unlockLevel = story?.memberUnlockLevel ?? story?.unlockLevel ?? slot.unlockLevel;
       const unlocked = ns.replayAll || affection >= unlockLevel && (!story || typeof ns.isStoryUnlocked !== "function" || ns.isStoryUnlocked(story));
       const cleared = story && typeof ns.isStoryCleared === "function" ? ns.isStoryCleared(story.id) : false;
       return Object.assign({}, slot, { story, unlockLevel, unlocked, cleared, affectionLevel: affection, block: targetBlock });
@@ -51,16 +41,13 @@
   ns.renderMemberStorySlots = function renderMemberStorySlots(member){
     if (!member || !member.id) return "";
     const affection = typeof ns.getAffectionLevel === "function" ? ns.getAffectionLevel(member.id) : 1;
-    const p = plan();
-    const currentBlock = currentAffectionBlock(member.id);
-    const block = getViewingBlock(member.id);
-    const min = (block - 1) * 10 + 1;
-    const max = block * 10;
-    const slots = ns.getMemberStorySlots(member.id, block);
+    const slots = Array.from({length:maxBlock()}, (_, i) => ns.getMemberStorySlots(member.id, i + 1))
+      .flat().filter(slot => slot.story?.scenario)
+      .sort((a,b) => a.unlockLevel - b.unlockLevel);
     const cards = slots.map((slot) => {
       const story = slot.story;
-      const state = story ? (slot.cleared ? "読了" : (slot.unlocked ? "再生可" : `親愛Lv.${slot.unlockLevel}`)) : "未登録";
-      const disabled = !story?.scenario || !slot.unlocked;
+      const disabled = !slot.unlocked;
+      const state = disabled ? (affection < slot.unlockLevel ? "親愛不足" : "条件未達") : slot.cleared ? "読了" : "再生可";
       const lvLabel = story && story.affectionLabel ? story.affectionLabel : `親愛Lv.${slot.unlockLevel}`;
       const titleLabel = story ? (story.rawTitle || story.title || "シナリオ未登録") : "シナリオ未登録";
       return `
@@ -78,30 +65,32 @@
           <div>
             <span class="tenotsu-member-story-label">親愛ストーリー</span>
             <b>親愛Lv.${esc(affection)}</b>
-            <small>表示段：Lv.${esc(min)}〜${esc(max)} / 現在段：${esc(currentBlock)}</small>
+            <small>全${slots.length}話</small>
           </div>
           <div class="tenotsu-member-story-debug">
             <button type="button" data-affection-debug="down" data-character-id="${esc(member.id)}">-1</button>
             <button type="button" data-affection-debug="up" data-character-id="${esc(member.id)}">+1</button>
           </div>
         </div>
-        <div class="tenotsu-member-story-block-nav" aria-label="親愛ストーリー段切替">
-          <button type="button" data-story-block-nav="prev" data-character-id="${esc(member.id)}" ${block <= 1 ? "disabled" : ""}>◀</button>
-          <div>
-            <b>Lv.${esc(min)}〜${esc(max)}</b>
-            <small>10Lv単位で表示切替</small>
-          </div>
-          <button type="button" data-story-block-nav="next" data-character-id="${esc(member.id)}" ${block >= maxBlock() ? "disabled" : ""}>▶</button>
-          <button type="button" class="current" data-story-block-nav="current" data-character-id="${esc(member.id)}">現在Lv段</button>
-        </div>
-        <div class="tenotsu-member-story-slot-grid">${cards}</div>
-        <div class="tenotsu-member-story-note">親愛Lvとは別に、左右ボタンでLv.1〜10 / 11〜20 / 21〜30……を切り替えられます。</div>
+        <div class="tenotsu-member-story-slot-grid">${cards || '<p>親愛ストーリーは準備中です。</p>'}</div>
       </div>
     `;
   };
 
   ns.bindMemberStorySlots = function bindMemberStorySlots(detail, member, rerender){
     if (!detail || !member) return;
+    const pane = detail.closest(".tenotsu-menu-column-scroll") || detail;
+    // The menu resets its detail column after selection. Restore only this member's position.
+    const box = detail.querySelector("[data-member-story-box]");
+    if (box && !detail.hidden) {
+      pane.onscroll = () => {
+        if (box.isConnected && detail.offsetHeight) scrollPositions.set(member.id, pane.scrollTop);
+      };
+      const top = scrollPositions.get(member.id) || 0;
+      requestAnimationFrame(() => {
+        if (box.isConnected && !detail.hidden) pane.scrollTop = top;
+      });
+    }
     detail.querySelectorAll("[data-member-story-id]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
         ev.preventDefault();
@@ -109,17 +98,6 @@
         if (!story || !story.scenario || (!ns.replayAll && typeof ns.isStoryUnlocked === "function" && !ns.isStoryUnlocked(story))) return;
         if (!ns.replayAll && typeof ns.markStoryRead === "function") ns.markStoryRead(story.id);
         if (typeof ns.startStory === "function") ns.startStory(story.scenario, { mode: "members", memberId: member.id, storyId: story.id });
-      });
-    });
-    detail.querySelectorAll("[data-story-block-nav]").forEach((btn) => {
-      btn.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        const action = btn.dataset.storyBlockNav;
-        const current = getViewingBlock(member.id);
-        if (action === "prev") setViewingBlock(member.id, current - 1);
-        else if (action === "next") setViewingBlock(member.id, current + 1);
-        else if (action === "current") setViewingBlock(member.id, currentAffectionBlock(member.id));
-        if (typeof rerender === "function") rerender(member);
       });
     });
     detail.querySelectorAll("[data-affection-debug]").forEach((btn) => {
