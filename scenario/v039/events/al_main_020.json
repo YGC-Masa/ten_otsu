@@ -1,0 +1,460 @@
+{
+  "id": "al_main_020",
+  "title": "二人飲みの楽しみ",
+  "format": "v039_steps",
+  "episode": 8,
+  "affection": 20,
+  "location": "事務所から向かいの居酒屋",
+  "cgStep": 95,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "約束の金曜。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "里美",
+      "text": "あと一分ですよ～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "終わった！"
+    },
+    {
+      "speaker": "",
+      "text": "書類を棚に滑り込ませる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "合格です～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "で、どこへ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "お魚はお好きですか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "大好き。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お酒は？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "今日は飲みたい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "では、ご案内します～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……地図は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日は大丈夫です！"
+    },
+    {
+      "speaker": "店長",
+      "text": "なぜ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "窓から見えてます。"
+    },
+    {
+      "speaker": "",
+      "text": "向かいの路地の赤提灯。",
+      "bg": "images/assets/bg/bg_tomizaka_retro_yokocho_entrance_evening.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "店長",
+      "text": "あそこか！"
+    },
+    {
+      "speaker": "里美",
+      "text": "一度、ご一緒したくて。"
+    },
+    {
+      "speaker": "店長",
+      "text": "行こう。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が嬉しそうに鞄を抱えた。"
+    },
+    {
+      "speaker": "",
+      "text": "引き戸を開けると炭の匂い。",
+      "bg": "images/assets/bg/bg_ayame_beer_bar_night.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "店長",
+      "text": "座敷とカウンター、どっち？"
+    },
+    {
+      "speaker": "里美",
+      "text": "カウンターで。"
+    },
+    {
+      "speaker": "店長",
+      "text": "即決だな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "焼いてるとこが見えます～。"
+    },
+    {
+      "speaker": "",
+      "text": "並んで腰を下ろす。"
+    },
+    {
+      "speaker": "店長",
+      "text": "何にする？"
+    },
+    {
+      "speaker": "里美",
+      "text": "まず、お水を二つ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "おっ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "長く楽しむコツですよ～。"
+    },
+    {
+      "speaker": "",
+      "text": "壁に短冊がずらりと並ぶ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日は、てんちょ～が食べたいもの、全部どうぞ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "合わせますよ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それ、困るんだよな。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が水を持ったまま固まった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "一人じゃ絶対選ばないもんが出てくる。二人飲みの楽しみだろ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……じゃあ、鯖。皮まで食べたいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "決まり。ほかは？"
+    },
+    {
+      "speaker": "",
+      "text": "里美は店の奥まで見渡して、にやっと笑った。"
+    },
+    {
+      "speaker": "里美",
+      "text": "待ってください、まだあります。"
+    },
+    {
+      "speaker": "里美",
+      "text": "本日のおすすめがまだです。"
+    },
+    {
+      "speaker": "",
+      "text": "里美の指の先に白い板。"
+    },
+    {
+      "speaker": "店長",
+      "text": "銀だら西京焼きか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "これ、最後の一切れみたいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃ、それを。"
+    },
+    {
+      "speaker": "里美",
+      "text": "鯖は？"
+    },
+    {
+      "speaker": "店長",
+      "text": "次回。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が注文する手を止めた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "次回、あるんですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "嫌か？"
+    },
+    {
+      "speaker": "里美",
+      "text": "いえいえいえ～！"
+    },
+    {
+      "speaker": "店長",
+      "text": "声でかいぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……えへへ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "お通しの枝豆が来た。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お酒どうする？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ここの地酒、ぬる燗で。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "詳しいんだな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "一人で時々。"
+    },
+    {
+      "speaker": "店長",
+      "text": "一人で？"
+    },
+    {
+      "speaker": "里美",
+      "text": "意外ですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "結構、勇気いるだろ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "最初は入口を三往復しました。"
+    },
+    {
+      "speaker": "店長",
+      "text": "わかる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "でも一度入っちゃえば。"
+    },
+    {
+      "speaker": "店長",
+      "text": "暖簾をくぐるまでが勝負か。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お魚は美味しいし。"
+    },
+    {
+      "speaker": "店長",
+      "text": "炭の匂いに負けるよなぁ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "隣の人の注文、真似できますし。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それで銀だらか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。"
+    },
+    {
+      "speaker": "",
+      "text": "焼き網の上で脂が弾けた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今日は往復しなかったな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "二人ですから～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺も入りやすかったよ。"
+    },
+    {
+      "speaker": "",
+      "text": "ふと里美が水の縁をなぞる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ん？"
+    },
+    {
+      "speaker": "里美",
+      "text": "せっかくの金曜ですけど。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分でよかったですか～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺、今日何時に来たと思う？"
+    },
+    {
+      "speaker": "里美",
+      "text": "八時過ぎ？"
+    },
+    {
+      "speaker": "店長",
+      "text": "七時半。"
+    },
+    {
+      "speaker": "里美",
+      "text": "早っ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "定時に上がりたくてさ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……そんなに？"
+    },
+    {
+      "speaker": "店長",
+      "text": "塩むすびのお礼もしたかったし。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あれはもう。"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美と飲んでみたかったんだよ。"
+    },
+    {
+      "speaker": "",
+      "text": "耳まで赤くなった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……それ、先に聞きたかったです～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "悪い悪い。"
+    },
+    {
+      "speaker": "",
+      "text": "銀だらと、小ぶりな徳利が届く。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が盃をこちらに掲げた。",
+      "bg": "images/assets/bgev/al_020.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "里美",
+      "text": "じゃあ、今日は何に？"
+    },
+    {
+      "speaker": "店長",
+      "text": "二人の定時退社に。"
+    },
+    {
+      "speaker": "里美",
+      "text": "次の鯖にも～！"
+    },
+    {
+      "speaker": "店長",
+      "text": "乾杯。"
+    },
+    {
+      "speaker": "",
+      "text": "ちん、と小さな音がした。"
+    },
+    {
+      "speaker": "",
+      "text": "俺はもう、次の金曜を数えていた。"
+    }
+  ]
+}

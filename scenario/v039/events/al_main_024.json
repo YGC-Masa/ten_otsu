@@ -1,0 +1,435 @@
+{
+  "id": "al_main_024",
+  "title": "先に埋まる休日",
+  "format": "v039_steps",
+  "episode": 10,
+  "affection": 24,
+  "location": "事務所・洋服店前",
+  "cgStep": null,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "昨日、里美が勧めてくれたプリンの店を地図で探した。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "隣は洋服屋。その先は、休日の人通りが絶えない花屋だ。"
+    },
+    {
+      "speaker": "",
+      "text": "誘うなら今日だな、と決めた途端。"
+    },
+    {
+      "speaker": "",
+      "text": "朝礼で妙な音がした。"
+    },
+    {
+      "speaker": "",
+      "text": "机の上を転がる黒い粒。"
+    },
+    {
+      "speaker": "店長",
+      "text": "あ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～、止まって～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "どうした？"
+    },
+    {
+      "speaker": "里美",
+      "text": "袖、見てください。"
+    },
+    {
+      "speaker": "",
+      "text": "糸が一本、風に揺れている。"
+    },
+    {
+      "speaker": "店長",
+      "text": "取れたか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "回収しました～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "助かった。"
+    },
+    {
+      "speaker": "",
+      "text": "昼休み。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そのままですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "家で付けるよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "針、あります？"
+    },
+    {
+      "speaker": "店長",
+      "text": "……たぶん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "糸は？"
+    },
+    {
+      "speaker": "店長",
+      "text": "白なら。"
+    },
+    {
+      "speaker": "里美",
+      "text": "黒い袖に？"
+    },
+    {
+      "speaker": "店長",
+      "text": "個性的だろ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お貸しください～。"
+    },
+    {
+      "speaker": "",
+      "text": "里美の筆箱から小さな缶。"
+    },
+    {
+      "speaker": "店長",
+      "text": "またお菓子？"
+    },
+    {
+      "speaker": "里美",
+      "text": "惜しいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "元お菓子か。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。"
+    },
+    {
+      "speaker": "",
+      "text": "中には糸と針と小さな鋏。"
+    },
+    {
+      "speaker": "店長",
+      "text": "脱いだ方がいい？"
+    },
+    {
+      "speaker": "里美",
+      "text": "上着だけお願いします。"
+    },
+    {
+      "speaker": "",
+      "text": "背もたれにシャツ一枚で座る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "なんか落ち着かないな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "寒いですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "いや、美容院みたいで。"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日はどうなさいます～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "短めで。"
+    },
+    {
+      "speaker": "里美",
+      "text": "袖を？"
+    },
+    {
+      "speaker": "店長",
+      "text": "やめてくれ。"
+    },
+    {
+      "speaker": "",
+      "text": "糸が一度で針穴を通る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "おお。"
+    },
+    {
+      "speaker": "里美",
+      "text": "拍手はまだ早いですよ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "見てていいか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "どうぞ。"
+    },
+    {
+      "speaker": "",
+      "text": "古い糸を抜いて布目を整える。"
+    },
+    {
+      "speaker": "店長",
+      "text": "穴、広がってる？"
+    },
+    {
+      "speaker": "里美",
+      "text": "少しだけ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "よく引っ掛けるんだ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "机の角ですね。"
+    },
+    {
+      "speaker": "店長",
+      "text": "なんでわかった？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ここ、糸がついてます。"
+    },
+    {
+      "speaker": "",
+      "text": "机の下に小さな黒い毛玉。"
+    },
+    {
+      "speaker": "店長",
+      "text": "探偵みたいだ。"
+    },
+    {
+      "speaker": "",
+      "text": "ボタンと布の間に爪楊枝。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それ、何用？"
+    },
+    {
+      "speaker": "里美",
+      "text": "隙間を作ります。"
+    },
+    {
+      "speaker": "店長",
+      "text": "隙間？"
+    },
+    {
+      "speaker": "里美",
+      "text": "生地が厚いでしょう？"
+    },
+    {
+      "speaker": "店長",
+      "text": "ああ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ぴったりだと留めにくいんです。"
+    },
+    {
+      "speaker": "",
+      "text": "爪楊枝を抜いて糸を巻く。"
+    },
+    {
+      "speaker": "里美",
+      "text": "足の出来上がりです～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ボタンにも足があるのか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "動ける余裕があると長持ちします。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺にも欲しいな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "余裕？"
+    },
+    {
+      "speaker": "店長",
+      "text": "五分でいいから分けてくれ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日の午後ならありますよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "え？"
+    },
+    {
+      "speaker": "里美",
+      "text": "会議、明日に変わりましたから。"
+    },
+    {
+      "speaker": "店長",
+      "text": "本当か！"
+    },
+    {
+      "speaker": "里美",
+      "text": "朝礼で言いました～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ボタン追ってた頃か。"
+    },
+    {
+      "speaker": "",
+      "text": "最後の結び目が布の裏に隠れる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、試着を～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お、留めやすい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "手首、回してみて。"
+    },
+    {
+      "speaker": "店長",
+      "text": "こう？"
+    },
+    {
+      "speaker": "里美",
+      "text": "大丈夫そうですね。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が袖口をそっと引く。"
+    },
+    {
+      "speaker": "",
+      "text": "顔が思いのほか近い。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……てんちょ～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "あ、ありがとう。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今日、帰りに寄り道しないか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "鯖ですか～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "プリン。昨日の店。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……昨日、自分、どこまで言いました？"
+    },
+    {
+      "speaker": "店長",
+      "text": "次のお休み、よかったら。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あああ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "困るなら、また今度で。"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日にしてください。お休みだと、先に埋まっちゃうから。"
+    },
+    {
+      "speaker": "",
+      "text": "店を出た途端、ぽつりと雨が当たった。",
+      "bg": "images/assets/bg/bg_hidamari_shopping_arcade_day.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "里美の携帯に、また同じ番号が浮かぶ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "すみません、五分だけ。"
+    },
+    {
+      "speaker": "",
+      "text": "軒下で、一人で待った。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……うん、一人だけ足りないのはわかってるよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "だから、あの日以来、一度も……。"
+    },
+    {
+      "speaker": "",
+      "text": "大粒の雨に、あとの言葉は消えた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お待たせしました～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "残念なお知らせだ。プリン、売り切れ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "じゃあ、もう少し付き合ってもらっていいですか？"
+    },
+    {
+      "speaker": "",
+      "text": "里美の指が、隣の店のガラスに触れる。"
+    },
+    {
+      "speaker": "",
+      "text": "飾り窓の中、白い襟のワンピースが一着、雨を映していた。"
+    }
+  ]
+}

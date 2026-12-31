@@ -1,0 +1,457 @@
+{
+  "id": "al_main_070",
+  "title": "消えた呼び声",
+  "format": "v039_steps",
+  "episode": 28,
+  "affection": 70,
+  "location": "事務所・夜",
+  "cgStep": 91,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "朝、里美が出勤する。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "店長",
+      "text": "おはよう。"
+    },
+    {
+      "speaker": "里美",
+      "text": "おはようございます～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "鞄を置いて、こちらへ来た。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの、昨日のお返事。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ごめんなさい、日曜、忙しくて。"
+    },
+    {
+      "speaker": "店長",
+      "text": "そっか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、また今度な。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が一度、唇を開いた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……はい。"
+    },
+    {
+      "speaker": "",
+      "text": "いつもなら手帳が出る。"
+    },
+    {
+      "speaker": "",
+      "text": "今日は出なかった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お茶、俺がやるよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ありがとうございます。"
+    },
+    {
+      "speaker": "店長",
+      "text": "濃いめ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "普通で～。"
+    },
+    {
+      "speaker": "",
+      "text": "二つの湯呑みに同じ色。"
+    },
+    {
+      "speaker": "",
+      "text": "俺だけがそれを気にしている。"
+    },
+    {
+      "speaker": "",
+      "text": "昼、里美が小包を待つ間に、俺は屋上へ出た。",
+      "bg": "images/assets/bgev/bg_rooftop.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "風に飛ばされた紙コップを、フェンスの際で拾う。"
+    },
+    {
+      "speaker": "",
+      "text": "空のゴミ箱まで、三歩とちょっと。"
+    },
+    {
+      "speaker": "",
+      "text": "手首を返した。外れた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……効率、悪いな。"
+    },
+    {
+      "speaker": "",
+      "text": "拾って歩いたところで、扉が開いた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あ、てんちょ～。お弁当、下に置いたままですよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "助かった。一緒にどうだ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "……郵便、来たので。"
+    },
+    {
+      "speaker": "",
+      "text": "俺が事務所に戻ると、里美は包みを膝に乗せていた。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "戻ると小包が届いている。"
+    },
+    {
+      "speaker": "店長",
+      "text": "来たんだ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、刺繍糸です～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今度は何作るの？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ハンカチに、小さいお花を。"
+    },
+    {
+      "speaker": "店長",
+      "text": "日曜に？"
+    },
+    {
+      "speaker": "里美",
+      "text": "……ええと。"
+    },
+    {
+      "speaker": "店長",
+      "text": "悪い、詮索した。"
+    },
+    {
+      "speaker": "里美",
+      "text": "いえ。"
+    },
+    {
+      "speaker": "",
+      "text": "糸の袋がかさりと鳴る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "予定、全部言わなくていいからな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……はい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺も寝て過ごす日あるし。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ふふ、そうでした。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "やっと少し笑った。"
+    },
+    {
+      "speaker": "店長",
+      "text": "あのお店、冬のメニュー出たぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そうなんですか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "林檎のプリン。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……林檎。"
+    },
+    {
+      "speaker": "店長",
+      "text": "好きだろ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、大好きです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "今度、暇な時に。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの、てんちょ～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "待たなくても、大丈夫ですよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "え？"
+    },
+    {
+      "speaker": "里美",
+      "text": "ほかの方と行ってください～。"
+    },
+    {
+      "speaker": "",
+      "text": "軽い声が妙に響いた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……俺は里美を誘ったんだけど。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……すみません。"
+    },
+    {
+      "speaker": "",
+      "text": "しまった、と思った。"
+    },
+    {
+      "speaker": "店長",
+      "text": "謝ることじゃないよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "行きたい時に行こう。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……はい。"
+    },
+    {
+      "speaker": "",
+      "text": "刺繍糸が引き出しにしまわれる。"
+    },
+    {
+      "speaker": "",
+      "text": "話はそこで途切れた。"
+    },
+    {
+      "speaker": "",
+      "text": "午後、仕事はいつも通り進んだ。"
+    },
+    {
+      "speaker": "",
+      "text": "いつもより少し早いくらいに。"
+    },
+    {
+      "speaker": "",
+      "text": "時計が六時を回る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "もう上がれるか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "もう少しだけ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "手伝う？"
+    },
+    {
+      "speaker": "里美",
+      "text": "大丈夫です～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ、俺、先に出るぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お疲れさまでした。"
+    },
+    {
+      "speaker": "",
+      "text": "入口で一度だけ振り向いた。",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "里美の手が携帯へ伸びる。"
+    },
+    {
+      "speaker": "",
+      "text": "俺はドアを閉めた。"
+    },
+    {
+      "speaker": "",
+      "text": "階段の踊り場で足が止まった。"
+    },
+    {
+      "speaker": "",
+      "text": "ポケットに事務所の鍵。"
+    },
+    {
+      "speaker": "",
+      "text": "最後の人に渡さないと。"
+    },
+    {
+      "speaker": "",
+      "text": "戻ってノックしかけた。"
+    },
+    {
+      "speaker": "",
+      "text": "ガラス越しに里美が見える。"
+    },
+    {
+      "speaker": "",
+      "text": "机の灯りだけがついていた。"
+    },
+    {
+      "speaker": "",
+      "text": "頬杖をついて、小さな画面を見ている。"
+    },
+    {
+      "speaker": "",
+      "text": "打っては止まり、また打っている。"
+    },
+    {
+      "speaker": "",
+      "text": "俺の携帯が一度震えた。"
+    },
+    {
+      "speaker": "",
+      "text": "「てんちょ～」"
+    },
+    {
+      "speaker": "",
+      "text": "それだけだった。"
+    },
+    {
+      "speaker": "",
+      "text": "里美がそっと目を伏せた。",
+      "bg": "images/assets/bgev/al_070.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "画面の文字が送信取消に変わる。"
+    },
+    {
+      "speaker": "",
+      "text": "俺は扉を二度叩いた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美、鍵。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……あ、はい～。"
+    },
+    {
+      "speaker": "",
+      "text": "いつもの声に戻るまで、ほんの一呼吸。"
+    },
+    {
+      "speaker": "店長",
+      "text": "気をつけて帰れよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～も。"
+    },
+    {
+      "speaker": "",
+      "text": "何を言おうとしてたんだろう。"
+    },
+    {
+      "speaker": "",
+      "text": "消えた呼び声が夜通し頭を離れなかった。"
+    }
+  ]
+}

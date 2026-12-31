@@ -1,0 +1,484 @@
+{
+  "id": "al_main_010",
+  "title": "向こう岸まで",
+  "format": "v039_steps",
+  "episode": 4,
+  "affection": 10,
+  "location": "商店街の路地",
+  "cgStep": 92,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "午後の集金帰り。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bg/bg_hidamari_shopping_arcade_day.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "里美",
+      "text": "近道があるんですよ～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ほんとか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "お任せください。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_12_proud.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "里美が折り畳んだ地図を出す。"
+    },
+    {
+      "speaker": "店長",
+      "text": "用意がいいな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "前に一度通りました。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "どっちから？"
+    },
+    {
+      "speaker": "里美",
+      "text": "……向こうから？"
+    },
+    {
+      "speaker": "店長",
+      "text": "急に不安だ。"
+    },
+    {
+      "speaker": "",
+      "text": "白い塀沿いを進む。"
+    },
+    {
+      "speaker": "店長",
+      "text": "目印は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "青い屋根です。"
+    },
+    {
+      "speaker": "店長",
+      "text": "あれか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あれです～。"
+    },
+    {
+      "speaker": "",
+      "text": "角を曲がる。"
+    },
+    {
+      "speaker": "",
+      "text": "青い屋根が三つ並んでいた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "さて。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ええと～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "どの青？"
+    },
+    {
+      "speaker": "里美",
+      "text": "いちばん青いやつです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "感覚で来たな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あっ、猫ちゃん。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "三毛猫が路地へ消える。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ついてくなよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ちょっとだけ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "里美。"
+    },
+    {
+      "speaker": "里美",
+      "text": "は～い。"
+    },
+    {
+      "speaker": "",
+      "text": "返事とは逆に足が進む。"
+    },
+    {
+      "speaker": "店長",
+      "text": "おいおい。"
+    },
+    {
+      "speaker": "",
+      "text": "路地の奥は小さな花屋だった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "こんな所に。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あ、ここ知ってます～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "来たことある？"
+    },
+    {
+      "speaker": "里美",
+      "text": "写真で。"
+    },
+    {
+      "speaker": "店長",
+      "text": "頼もしいなぁ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あのお花、見てください。"
+    },
+    {
+      "speaker": "店長",
+      "text": "紫陽花か。"
+    },
+    {
+      "speaker": "里美",
+      "text": "一株で二色ですよ～。"
+    },
+    {
+      "speaker": "",
+      "text": "里美がしゃがみ込む。"
+    },
+    {
+      "speaker": "里美",
+      "text": "事務所に飾りたいです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "机の上に？"
+    },
+    {
+      "speaker": "里美",
+      "text": "窓辺に。"
+    },
+    {
+      "speaker": "店長",
+      "text": "日が入らないぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "朝は入りますよ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "そうなのか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "八時四十分まで。"
+    },
+    {
+      "speaker": "店長",
+      "text": "そんな早く来てるのか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "お湯を沸かしに。"
+    },
+    {
+      "speaker": "店長",
+      "text": "明日は俺がやるよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "えっ？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "たまには座って待てよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "じゃあ、濃いめでお願いします～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "一本だけ花を包んでもらう。"
+    },
+    {
+      "speaker": "店長",
+      "text": "で、ここはどこだ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そうでした。"
+    },
+    {
+      "speaker": "",
+      "text": "地図を広げ直す。"
+    },
+    {
+      "speaker": "店長",
+      "text": "北は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "上です～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "地図の方はな。"
+    },
+    {
+      "speaker": "",
+      "text": "踏切の向こうから、黄色いボールが転がってきた。"
+    },
+    {
+      "speaker": "",
+      "text": "追いかけてきた子供が、川の対岸で手を振っている。"
+    },
+    {
+      "speaker": "店長",
+      "text": "橋まで持ってってやるか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "坊や～、そこのお兄ちゃんに渡すね～！"
+    },
+    {
+      "speaker": "",
+      "text": "向こう岸で背の高い少年が両手を上げた。"
+    },
+    {
+      "speaker": "",
+      "text": "里美は花を俺に預け、二歩踏み込んだ。"
+    },
+    {
+      "speaker": "",
+      "text": "ボールが低く川を渡る。少年の胸元で、ぱんっと鳴った。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……届くのか、ここから。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あっち、風下ですから～。"
+    },
+    {
+      "speaker": "",
+      "text": "と、対岸の少年が店の方を指差した。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……あれ？　自分たち、川の反対側にいます～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "戻るか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "すみません～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "花は買えたし。"
+    },
+    {
+      "speaker": "里美",
+      "text": "でも、お時間が。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "次の予定まで四十分。"
+    },
+    {
+      "speaker": "里美",
+      "text": "間に合います？"
+    },
+    {
+      "speaker": "店長",
+      "text": "普通なら。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……自分だと？"
+    },
+    {
+      "speaker": "店長",
+      "text": "一緒なら大丈夫。"
+    },
+    {
+      "speaker": "",
+      "text": "里美の眉が少し上がった。"
+    },
+    {
+      "speaker": "",
+      "text": "橋の向こうに店の看板が見えた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ほらな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "わぁ、あそこです～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ここまで来ればわかるか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、もちろん。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が先に立つ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "道、覚えた？"
+    },
+    {
+      "speaker": "里美",
+      "text": "花屋さんまでなら。"
+    },
+    {
+      "speaker": "店長",
+      "text": "そこから先は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～がいますから。"
+    },
+    {
+      "speaker": "",
+      "text": "十字路で里美が振り返った。",
+      "bg": "images/assets/bgev/al_010.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "なんだ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ひとつ、ご相談が～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "右だぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "まだ何も言ってませんよぉ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "地図が逆さま。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……えへへ。"
+    },
+    {
+      "speaker": "",
+      "text": "明日の朝は八時半に来よう。"
+    },
+    {
+      "speaker": "",
+      "text": "二色の紫陽花に日が当たるところを見たい。"
+    }
+  ]
+}

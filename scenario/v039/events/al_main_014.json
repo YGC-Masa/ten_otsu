@@ -1,0 +1,462 @@
+{
+  "id": "al_main_014",
+  "title": "お風呂では全戦全勝",
+  "format": "v039_steps",
+  "episode": 6,
+  "affection": 14,
+  "location": "売場・事務所",
+  "cgStep": null,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "売場で紙の束が落ちた。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bg/bg_hidamari_store_salesfloor_day.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "新人の子が頭を下げる。"
+    },
+    {
+      "speaker": "",
+      "text": "電話口から大きな声が漏れた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺が代わるよ。"
+    },
+    {
+      "speaker": "",
+      "text": "その前に里美が受話器を取った。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お電話代わりました～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "取引先かららしい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、納品の件ですね。"
+    },
+    {
+      "speaker": "",
+      "text": "メモを俺に回す。"
+    },
+    {
+      "speaker": "",
+      "text": "指定時刻と到着時刻。"
+    },
+    {
+      "speaker": "",
+      "text": "確かに二時間のずれ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "こちらの控えを確認します。"
+    },
+    {
+      "speaker": "",
+      "text": "保留音。"
+    },
+    {
+      "speaker": "店長",
+      "text": "控えは？"
+    },
+    {
+      "speaker": "里美",
+      "text": "昨日のメールをお願いします。"
+    },
+    {
+      "speaker": "店長",
+      "text": "わかった。"
+    },
+    {
+      "speaker": "",
+      "text": "新人の手が震えている。"
+    },
+    {
+      "speaker": "店長",
+      "text": "君は座ってて。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お水、そこですよ～。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が背中をさする。"
+    },
+    {
+      "speaker": "",
+      "text": "メールは十六時指定。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今、十四時だよな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "先方の勘違いか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "変更の電話があったそうです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "誰に？"
+    },
+    {
+      "speaker": "里美",
+      "text": "それを今から。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "里美が受話器を戻す。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お待たせしました。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お電話は何時頃でしょうか。"
+    },
+    {
+      "speaker": "",
+      "text": "相手の声が一段高くなる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……はい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……いいえ。"
+    },
+    {
+      "speaker": "",
+      "text": "里美の指がペンを置いた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "その言い方は、おやめください。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_04_anger.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "思わず顔を見た。"
+    },
+    {
+      "speaker": "",
+      "text": "目の奥が赤い。"
+    },
+    {
+      "speaker": "里美",
+      "text": "新人かどうかは関係ありません。"
+    },
+    {
+      "speaker": "里美",
+      "text": "受けた者の名前を伺っています。"
+    },
+    {
+      "speaker": "",
+      "text": "向こうが静かになった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、駅前店。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……そちらは別のお店です。"
+    },
+    {
+      "speaker": "",
+      "text": "俺も伝票の店番を指差す。"
+    },
+    {
+      "speaker": "里美",
+      "text": "こちらはひだまりストアです。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "運転手さんには自分から。"
+    },
+    {
+      "speaker": "里美",
+      "text": "それから、一つお願いします。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が新人を見る。"
+    },
+    {
+      "speaker": "里美",
+      "text": "先ほどの子にも、今のお話を。"
+    },
+    {
+      "speaker": "",
+      "text": "小さく頷くのを待って電話を渡した。"
+    },
+    {
+      "speaker": "",
+      "text": "数分後。"
+    },
+    {
+      "speaker": "",
+      "text": "新人の顔がようやく緩んだ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "よく頑張ったな。"
+    },
+    {
+      "speaker": "",
+      "text": "運転手には俺が事情を伝えた。"
+    },
+    {
+      "speaker": "",
+      "text": "事務所に戻ると里美がいない。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美～？"
+    },
+    {
+      "speaker": "里美",
+      "text": "……はぁい。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "また机の下？"
+    },
+    {
+      "speaker": "里美",
+      "text": "今日は流しです～。"
+    },
+    {
+      "speaker": "",
+      "text": "冷たい缶を目に当てている。"
+    },
+    {
+      "speaker": "店長",
+      "text": "大丈夫か？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "怖かった？"
+    },
+    {
+      "speaker": "里美",
+      "text": "……腹が立ちました。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの子、何度も確認したんです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "見てたよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "それなのに、役立たずだなんて。"
+    },
+    {
+      "speaker": "",
+      "text": "缶がぺこんと鳴った。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それは俺も腹立つな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分、声、大きかったですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "静かだった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ほんとに？"
+    },
+    {
+      "speaker": "店長",
+      "text": "だから効いた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "怒ると顔に出ちゃうんですよ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "目、赤くなってた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "やっぱり。"
+    },
+    {
+      "speaker": "店長",
+      "text": "前から？"
+    },
+    {
+      "speaker": "里美",
+      "text": "なぜか、たまに～。"
+    },
+    {
+      "speaker": "",
+      "text": "本人にも謎らしい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……言えるんですよねぇ、こういう時は。"
+    },
+    {
+      "speaker": "店長",
+      "text": "どういう時？"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの子が言えなくて困ってたら、すぐ。"
+    },
+    {
+      "speaker": "",
+      "text": "里美は缶のへこみに親指を当てた。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分の番だと、あとでお風呂に入ってる時に思いつくんです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "風呂場で反論か。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。そこではもう、全戦全勝です。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今日のも立派な一勝だよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの子、明日も電話取ってくれますかねぇ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺たちが隣に座ろう。最初の一本だけ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……はい。それがいいです。"
+    },
+    {
+      "speaker": "",
+      "text": "ドアの隙間から紙袋が差し出された。"
+    },
+    {
+      "speaker": "",
+      "text": "新人の子からだ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お礼だって。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そんな、いいのに～。"
+    },
+    {
+      "speaker": "",
+      "text": "中には小さな赤い林檎。"
+    },
+    {
+      "speaker": "店長",
+      "text": "目と同じ色。"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "ごめん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ふふ、半分むきますね。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "今度の赤は、頬の方だった。"
+    }
+  ]
+}

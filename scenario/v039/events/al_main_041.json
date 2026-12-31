@@ -1,0 +1,448 @@
+{
+  "id": "al_main_041",
+  "title": "焦げたクッキー",
+  "format": "v039_steps",
+  "episode": 17,
+  "affection": 41,
+  "location": "事務所・屋上",
+  "cgStep": null,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "川沿いを歩いた翌朝。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "机の端に庭園のパンフレット。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お、これか。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ああっ、まだです～！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "里美が慌てて回収した。"
+    },
+    {
+      "speaker": "店長",
+      "text": "まだ？"
+    },
+    {
+      "speaker": "里美",
+      "text": "順番があります。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ見なかった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "本当ですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "表紙だけ。"
+    },
+    {
+      "speaker": "",
+      "text": "里美の携帯が震える。俺の方が先に気づいた。"
+    },
+    {
+      "speaker": "",
+      "text": "待ち受けの上に、体育館の写真が出ている。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……てんちょ～、ちょっと。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺、当てていいか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい？"
+    },
+    {
+      "speaker": "店長",
+      "text": "右のリボンに、薔薇の蕾。"
+    },
+    {
+      "speaker": "里美",
+      "text": "残念でした～。今日は昨日とおんなじです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "まいった。気になってさ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……ちゃんと見てくれてたから、半分正解にします。"
+    },
+    {
+      "speaker": "",
+      "text": "写真は、七人の笑顔と、焦げたクッキーだった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ふふ。人数、揃ったって。"
+    },
+    {
+      "speaker": "",
+      "text": "昼休みになった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今日は屋上行くけど。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あ、今日もお弁当ですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "風、弱そうだし。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "来る？"
+    },
+    {
+      "speaker": "里美",
+      "text": "行きますっ。"
+    },
+    {
+      "speaker": "",
+      "text": "弁当袋の下に見覚えのある緑色。"
+    },
+    {
+      "speaker": "",
+      "text": "今度こそ見なかったことにする。"
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃ、先行ってる。"
+    },
+    {
+      "speaker": "",
+      "text": "屋上のベンチ。",
+      "bg": "images/assets/bgev/bg_rooftop.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "里美が隣で深呼吸をした。"
+    },
+    {
+      "speaker": "里美",
+      "text": "あの。"
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "日曜と、その次の水曜。"
+    },
+    {
+      "speaker": "",
+      "text": "続きが出るまで、俺は弁当の蓋を開けなかった。"
+    },
+    {
+      "speaker": "里美",
+      "text": "どちらか、お休み空いてますか～？"
+    },
+    {
+      "speaker": "店長",
+      "text": "日曜。"
+    },
+    {
+      "speaker": "里美",
+      "text": "は、早いです。"
+    },
+    {
+      "speaker": "店長",
+      "text": "空いてるからな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "自分とお花を見に行きませんか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "行く。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そのあとプリンも。"
+    },
+    {
+      "speaker": "店長",
+      "text": "食う。"
+    },
+    {
+      "speaker": "里美",
+      "text": "無理ならまた今度でも……。"
+    },
+    {
+      "speaker": "店長",
+      "text": "行くって。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……あれ？"
+    },
+    {
+      "speaker": "",
+      "text": "台本を読んでいたらしい。"
+    },
+    {
+      "speaker": "店長",
+      "text": "今どこまで聞いた？"
+    },
+    {
+      "speaker": "里美",
+      "text": "日曜、からもう一度～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "日曜、里美と庭園に行く。"
+    },
+    {
+      "speaker": "里美",
+      "text": "十時より前は寝てて大丈夫ですよ～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "プリンも食べる。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そこは外せません～。"
+    },
+    {
+      "speaker": "店長",
+      "text": "楽しみにしてる。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が弁当袋に顔を伏せた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "おーい。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……よかったぁ。"
+    },
+    {
+      "speaker": "",
+      "text": "肩からふっと力が抜ける。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お疲れさん。"
+    },
+    {
+      "speaker": "店長",
+      "text": "相談、役に立ったか？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい、とっても。"
+    },
+    {
+      "speaker": "店長",
+      "text": "相手の返事は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "えへへ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "報告してくれるんだろ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "即答でした～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "いい奴だな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい。"
+    },
+    {
+      "speaker": "",
+      "text": "まっすぐ頷かれてしまった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……飯食うか。"
+    },
+    {
+      "speaker": "",
+      "text": "パンフレットを二人の間に広げた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "入口、三つあるぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "中央がいいですね。"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美、大丈夫？"
+    },
+    {
+      "speaker": "里美",
+      "text": "今回は調べました。"
+    },
+    {
+      "speaker": "店長",
+      "text": "目印は？"
+    },
+    {
+      "speaker": "里美",
+      "text": "大きな時計。"
+    },
+    {
+      "speaker": "店長",
+      "text": "駅前にもあるぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……駅前にしましょうか。"
+    },
+    {
+      "speaker": "店長",
+      "text": "迎えに行くよ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "そこまでしてもらうのは。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺も迷うからさ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "てんちょ～が？"
+    },
+    {
+      "speaker": "店長",
+      "text": "一緒に確認してくれ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～！"
+    },
+    {
+      "speaker": "",
+      "text": "手帳の予定欄に丸がつく。"
+    },
+    {
+      "speaker": "店長",
+      "text": "何時にする？"
+    },
+    {
+      "speaker": "里美",
+      "text": "十時。"
+    },
+    {
+      "speaker": "店長",
+      "text": "了解。"
+    },
+    {
+      "speaker": "里美",
+      "text": "寝坊、禁止ですよ～。"
+    },
+    {
+      "speaker": "",
+      "text": "日曜の欄に金魚のシール。"
+    },
+    {
+      "speaker": "店長",
+      "text": "これ、予定の印？"
+    },
+    {
+      "speaker": "里美",
+      "text": "特別な日用です。"
+    },
+    {
+      "speaker": "店長",
+      "text": "へえ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "初めて使いました。"
+    },
+    {
+      "speaker": "",
+      "text": "さっきまでの余裕が消し飛んだ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……日曜、晴れるといいな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "はいっ。"
+    },
+    {
+      "speaker": "",
+      "text": "その夜、目覚ましを二つかけた。"
+    },
+    {
+      "speaker": "",
+      "text": "結局、鳴る前に起きた。"
+    }
+  ]
+}

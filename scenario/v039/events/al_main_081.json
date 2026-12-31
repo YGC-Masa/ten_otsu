@@ -1,0 +1,451 @@
+{
+  "id": "al_main_081",
+  "title": "鯖をひとりで",
+  "format": "v039_steps",
+  "episode": 33,
+  "affection": 81,
+  "location": "事務所・居酒屋・自宅",
+  "cgStep": null,
+  "steps": [
+    {
+      "speaker": "",
+      "text": "それから十日ほど経った。",
+      "clearStorySprites": true,
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "里美はいつも通り出勤した。"
+    },
+    {
+      "speaker": "",
+      "text": "俺もいつも通り仕事をした。"
+    },
+    {
+      "speaker": "",
+      "text": "朝礼のあと、担当を割り振る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "里美、銀行頼める？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "帰りに切手も。"
+    },
+    {
+      "speaker": "里美",
+      "text": "何枚です？"
+    },
+    {
+      "speaker": "店長",
+      "text": "十枚で。"
+    },
+    {
+      "speaker": "里美",
+      "text": "承知しました。"
+    },
+    {
+      "speaker": "",
+      "text": "それだけで会話は済む。"
+    },
+    {
+      "speaker": "",
+      "text": "昼、廊下でばったり会った。"
+    },
+    {
+      "speaker": "店長",
+      "text": "お疲れ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "お疲れさまです～。"
+    },
+    {
+      "speaker": "",
+      "text": "互いに右によける。"
+    },
+    {
+      "speaker": "",
+      "text": "左にも重なった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……どうぞ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "ありがとうございます。"
+    },
+    {
+      "speaker": "",
+      "text": "ふっと笑いそうになった。"
+    },
+    {
+      "speaker": "",
+      "text": "その前にすれ違った。",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "金曜の夜。"
+    },
+    {
+      "speaker": "",
+      "text": "向かいの赤提灯に灯が入る。"
+    },
+    {
+      "speaker": "",
+      "text": "一人で暖簾をくぐった。",
+      "bg": "images/assets/bg/bg_ayame_beer_bar_night.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "",
+      "text": "カウンターの端に二席。"
+    },
+    {
+      "speaker": "",
+      "text": "いつも里美が座る方が空いている。"
+    },
+    {
+      "speaker": "",
+      "text": "俺は奥に座った。"
+    },
+    {
+      "speaker": "",
+      "text": "短冊に鯖の文字。"
+    },
+    {
+      "speaker": "",
+      "text": "頼んだのは茄子と冷奴。"
+    },
+    {
+      "speaker": "",
+      "text": "なんとなく、今日はやめた。"
+    },
+    {
+      "speaker": "",
+      "text": "隣の椅子に上着を置く。"
+    },
+    {
+      "speaker": "",
+      "text": "一人で飲む酒も悪くない。"
+    },
+    {
+      "speaker": "",
+      "text": "注文は自分のペース。"
+    },
+    {
+      "speaker": "",
+      "text": "皮だって全部食える。"
+    },
+    {
+      "speaker": "",
+      "text": "誰にも急かされない。"
+    },
+    {
+      "speaker": "",
+      "text": "そこで箸が止まった。"
+    },
+    {
+      "speaker": "",
+      "text": "急かされたこと、あったか？"
+    },
+    {
+      "speaker": "",
+      "text": "思い出すのは魚を眺める横顔。"
+    },
+    {
+      "speaker": "",
+      "text": "まだかな、と二人で待つ時間。"
+    },
+    {
+      "speaker": "",
+      "text": "焼けた時の、あの声。"
+    },
+    {
+      "speaker": "",
+      "text": "俺は水を頼んだ。"
+    },
+    {
+      "speaker": "",
+      "text": "携帯を開くと、あの後輩から店のアカウントに写真が届いていた。"
+    },
+    {
+      "speaker": "後輩",
+      "text": "次に集まった時の写真です。先輩には内緒でお願いします！"
+    },
+    {
+      "speaker": "後輩",
+      "text": "これ、先輩には内緒でお願いします。"
+    },
+    {
+      "speaker": "後輩",
+      "text": "次はちゃんと焼いて、びっくりさせるので！"
+    },
+    {
+      "speaker": "店長",
+      "text": "……もう写真、見てたぞ。"
+    },
+    {
+      "speaker": "後輩",
+      "text": "うそ！！　誰ですか送ったの！"
+    },
+    {
+      "speaker": "",
+      "text": "次々と飛んでくる、犯人捜しのスタンプ。"
+    },
+    {
+      "speaker": "",
+      "text": "里美が来なかった日曜にも、あの子たちの時間は続いていた。"
+    },
+    {
+      "speaker": "",
+      "text": "俺は隣に置いた上着を膝に戻し、初めて一人で鯖を頼んだ。"
+    },
+    {
+      "speaker": "",
+      "text": "半身を一人で食べきった。うまかった。……今度は、ちゃんと誘おう。"
+    },
+    {
+      "speaker": "",
+      "text": "帰り道、雑貨屋に寄る。"
+    },
+    {
+      "speaker": "",
+      "text": "売場の奥に小さな手帳。"
+    },
+    {
+      "speaker": "",
+      "text": "ずっと買いそびれていた。"
+    },
+    {
+      "speaker": "",
+      "text": "茶色の隣の紺を選ぶ。"
+    },
+    {
+      "speaker": "",
+      "text": "ペンは太い青。"
+    },
+    {
+      "speaker": "",
+      "text": "ついでに小さなシール。"
+    },
+    {
+      "speaker": "",
+      "text": "魚のがなかったので、星にした。"
+    },
+    {
+      "speaker": "",
+      "text": "家で一ページ目を開く。"
+    },
+    {
+      "speaker": "",
+      "text": "最初に書いたのは日付。"
+    },
+    {
+      "speaker": "",
+      "text": "その下に、鯖。"
+    },
+    {
+      "speaker": "",
+      "text": "翌朝、里美がその文字を見た。",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "bgMode": "replace"
+    },
+    {
+      "speaker": "里美",
+      "text": "……鯖？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ああ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "入荷予定ですか？"
+    },
+    {
+      "speaker": "店長",
+      "text": "うち、魚屋になったっけ。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……ふふっ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "やっと笑った。"
+    },
+    {
+      "speaker": "里美",
+      "text": "手帳、始めたんですか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "うん。"
+    },
+    {
+      "speaker": "里美",
+      "text": "続くといいですねぇ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺もそう思う。"
+    },
+    {
+      "speaker": "里美",
+      "text": "書くこと、あります？"
+    },
+    {
+      "speaker": "店長",
+      "text": "あるよ、毎日。"
+    },
+    {
+      "speaker": "里美",
+      "text": "たとえば？"
+    },
+    {
+      "speaker": "店長",
+      "text": "今日は、里美が笑った。"
+    },
+    {
+      "speaker": "",
+      "text": "口に出してから後悔した。"
+    },
+    {
+      "speaker": "里美",
+      "text": "……それは。"
+    },
+    {
+      "speaker": "店長",
+      "text": "悪い、変だよな。"
+    },
+    {
+      "speaker": "里美",
+      "text": "いえ。"
+    },
+    {
+      "speaker": "",
+      "text": "少し考えて、里美が言った。"
+    },
+    {
+      "speaker": "里美",
+      "text": "日付、忘れないでくださいね。"
+    },
+    {
+      "speaker": "",
+      "text": "茶色の手帳がちらりと見える。"
+    },
+    {
+      "speaker": "店長",
+      "text": "忘れるとどうなる？"
+    },
+    {
+      "speaker": "里美",
+      "text": "いつのことか探すの、大変ですよ。"
+    },
+    {
+      "speaker": "店長",
+      "text": "経験者？"
+    },
+    {
+      "speaker": "里美",
+      "text": "はい～。"
+    },
+    {
+      "speaker": "",
+      "text": "それだけ言って席に戻った。"
+    },
+    {
+      "speaker": "",
+      "text": "俺は今日の日付を確かめる。"
+    },
+    {
+      "speaker": "",
+      "text": "余白に一行、さっきのこと。"
+    },
+    {
+      "speaker": "",
+      "text": "もう一行、書きたいことがある。"
+    },
+    {
+      "speaker": "",
+      "text": "少し迷ってペンを置いた。"
+    },
+    {
+      "speaker": "",
+      "text": "午後三時の隣の席。"
+    },
+    {
+      "speaker": "",
+      "text": "今日も空いている。"
+    },
+    {
+      "speaker": "",
+      "text": "でも、いつ誰が座ってもいいように。"
+    },
+    {
+      "speaker": "",
+      "text": "置いていた上着を片付けた。"
+    },
+    {
+      "speaker": "",
+      "text": "手帳をもう一度開く。"
+    },
+    {
+      "speaker": "",
+      "text": "里美といると、嬉しい。"
+    },
+    {
+      "speaker": "",
+      "text": "今日までの俺はそればかり伝えてきた。"
+    },
+    {
+      "speaker": "",
+      "text": "じゃあ、俺はどうしたい？"
+    },
+    {
+      "speaker": "",
+      "text": "青い字で一行書く。"
+    },
+    {
+      "speaker": "",
+      "text": "今度は、俺から。"
+    }
+  ]
+}
