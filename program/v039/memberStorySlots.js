@@ -68,8 +68,12 @@
             <small>全${slots.length}話</small>
           </div>
           <div class="tenotsu-member-story-debug">
-            <button type="button" data-affection-debug="down" data-character-id="${esc(member.id)}">-1</button>
-            <button type="button" data-affection-debug="up" data-character-id="${esc(member.id)}">+1</button>
+            <div role="group" aria-label="親愛レベルを増減">
+              ${[-10,-1,1,10].map(delta => `<button type="button" data-affection-delta="${delta}">${delta > 0 ? "+" : ""}${delta}</button>`).join("")}
+            </div>
+            <div role="group" aria-label="親愛レベルを指定">
+              ${[1,50,100].map(level => `<button type="button" data-affection-level="${level}" aria-pressed="${affection === level}">${level === 100 ? "MAX" : level}</button>`).join("")}
+            </div>
           </div>
         </div>
         <div class="tenotsu-member-story-slot-grid">${cards || '<p>親愛ストーリーは準備中です。</p>'}</div>
@@ -100,11 +104,14 @@
         if (typeof ns.startStory === "function") ns.startStory(story.scenario, { mode: "members", memberId: member.id, storyId: story.id });
       });
     });
-    detail.querySelectorAll("[data-affection-debug]").forEach((btn) => {
+    detail.querySelectorAll("[data-affection-delta], [data-affection-level]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
         ev.preventDefault();
-        const delta = btn.dataset.affectionDebug === "up" ? 1 : -1;
-        if (typeof ns.addAffectionLevel === "function") ns.addAffectionLevel(member.id, delta);
+        if (btn.hasAttribute("data-affection-delta")) {
+          ns.addAffectionLevel(member.id, Number(btn.dataset.affectionDelta));
+        } else {
+          ns.setAffectionLevel(member.id, Number(btn.dataset.affectionLevel));
+        }
         if (typeof rerender === "function") rerender(member);
       });
     });
