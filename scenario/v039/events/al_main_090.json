@@ -4,15 +4,15 @@
   "format": "v039_steps",
   "episode": 36,
   "affection": 90,
-  "location": "花屋の前",
-  "cgStep": 84,
+  "location": "駅前の本屋・オフィス街の花屋",
+  "cgStep": 1,
   "steps": [
     {
       "speaker": "",
-      "text": "土曜の昼。",
-      "clearStorySprites": true,
-      "bg": "images/assets/bg/bg_minato_shiki_flower_market_day.webp",
-      "bgMode": "replace"
+      "text": "土曜の昼。駅前の本屋で、釣りの本を一冊買った。",
+      "bg": "images/assets/bgev/al_090_001.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -48,14 +48,17 @@
     },
     {
       "speaker": "",
-      "text": "あの路地だ。"
+      "text": "駅前のオフィス街を一本入った、あの花屋だ。",
+      "bg": "images/assets/bgev/al_090_010.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
-      "text": "俺は花屋に向かう角で、後輩とばったり会った。"
+      "text": "花屋に向かう角で、いずみちゃんとばったり会った。"
     },
     {
-      "speaker": "後輩",
+      "speaker": "いずみ",
       "text": "あれ、店長さん。先輩ですか？"
     },
     {
@@ -63,7 +66,7 @@
       "text": "うん。あの、今度の体育館、俺も混ぜてもらっていいか？"
     },
     {
-      "speaker": "後輩",
+      "speaker": "いずみ",
       "text": "もちろん！　あ、でも私が決めちゃだめだ。"
     },
     {
@@ -71,7 +74,7 @@
       "text": "何で？"
     },
     {
-      "speaker": "後輩",
+      "speaker": "いずみ",
       "text": "みんなで決めたんです。誘う時は、先輩の返事を待つこと。"
     },
     {
@@ -79,7 +82,7 @@
       "text": "……ああ。じゃ、あとで本人に聞くよ。"
     },
     {
-      "speaker": "後輩",
+      "speaker": "いずみ",
       "text": "それと、今日の先輩、ちゃんと見てあげてくださいね！"
     },
     {
@@ -124,7 +127,10 @@
     },
     {
       "speaker": "",
-      "text": "鉢植えに向き直る。"
+      "text": "鉢植えに向き直る。",
+      "bg": "images/assets/bgev/al_090_029.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -336,14 +342,7 @@
     },
     {
       "speaker": "里美",
-      "text": "てんちょ～。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "てんちょ～。"
     },
     {
       "speaker": "里美",
@@ -358,7 +357,7 @@
     },
     {
       "speaker": "",
-      "text": "午後の日差しの中、白い花の襟。"
+      "text": "キャメルのコートの前を開いて、里美が立っていた。襟元に、白い花の刺繍。"
     },
     {
       "speaker": "",
@@ -390,7 +389,7 @@
     },
     {
       "speaker": "",
-      "text": "里美が両手で裾を少し持ち上げた。"
+      "text": "里美がコートの両端をつまんで、もう少しだけ広げた。"
     },
     {
       "speaker": "里美",

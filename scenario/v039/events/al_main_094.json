@@ -4,26 +4,19 @@
   "format": "v039_steps",
   "episode": 38,
   "affection": 94,
-  "location": "公園",
-  "cgStep": null,
+  "location": "喫茶店の軒先・冬の公園",
+  "cgStep": 1,
   "steps": [
     {
       "speaker": "",
       "text": "喫茶店の軒先。",
-      "clearStorySprites": true,
-      "bg": "images/assets/bg/bg_hiyorizaka_bookcafe_street_day.webp",
-      "bgMode": "replace"
+      "bg": "images/assets/bgev/al_091_094.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
-      "text": "先、いいですか～？",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "先、いいですか～？"
     },
     {
       "speaker": "店長",
@@ -43,7 +36,10 @@
     },
     {
       "speaker": "",
-      "text": "里美が公園の方へ歩く。"
+      "text": "里美が公園の方へ歩く。",
+      "bg": "images/assets/bgev/al_094_007.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",
@@ -51,14 +47,7 @@
     },
     {
       "speaker": "里美",
-      "text": "ふふ、ありがとうございます。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
-        }
-      ]
+      "text": "ふふ、ありがとうございます。"
     },
     {
       "speaker": "",
@@ -66,9 +55,7 @@
     },
     {
       "speaker": "",
-      "text": "公園の噴水は冬休み。",
-      "bg": "images/assets/bgev/bg_park_winter.webp",
-      "bgMode": "replace"
+      "text": "公園の噴水は冬休み。"
     },
     {
       "speaker": "",
@@ -80,14 +67,7 @@
     },
     {
       "speaker": "里美",
-      "text": "立っててもいいですか。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "立っててもいいですか。"
     },
     {
       "speaker": "店長",
@@ -99,7 +79,10 @@
     },
     {
       "speaker": "",
-      "text": "両手を空けて、俺に向き直る。"
+      "text": "両手を空けて、俺に向き直る。",
+      "bg": "images/assets/bgev/al_094_017.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -219,7 +202,10 @@
     },
     {
       "speaker": "",
-      "text": "里美が一歩踏み出した。"
+      "text": "里美が一歩踏み出した。",
+      "bg": "images/assets/bgev/al_094_047.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -235,7 +221,7 @@
     },
     {
       "speaker": "",
-      "text": "薔薇色の裾を握っていた手が緩んだ。"
+      "text": "胸元で握りしめていた指が、少し緩んだ。"
     },
     {
       "speaker": "里美",
@@ -315,18 +301,14 @@
     },
     {
       "speaker": "里美",
-      "text": "……えっ。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_08_agitated.webp"
-        }
-      ]
+      "text": "……えっ。"
     },
     {
       "speaker": "",
-      "text": "里美の顔から笑みが消えた。"
+      "text": "里美の顔から笑みが消えた。",
+      "bg": "images/assets/bgev/al_094_072.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",
@@ -438,7 +420,10 @@
     },
     {
       "speaker": "",
-      "text": "薔薇色の袖が、俺の背中に回った。"
+      "text": "コートの袖が、俺の背中に回った。",
+      "bg": "images/assets/bgev/al_094_100.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",

@@ -4,15 +4,15 @@
   "format": "v039_steps",
   "episode": 37,
   "affection": 91,
-  "location": "花屋から喫茶店",
-  "cgStep": null,
+  "location": "花屋・オフィス街・喫茶店",
+  "cgStep": 1,
   "steps": [
     {
       "speaker": "",
       "text": "シャッターを切ってから、もう十五分。",
-      "clearStorySprites": true,
-      "bg": "images/assets/bg/bg_minato_shiki_flower_market_day.webp",
-      "bgMode": "replace"
+      "bg": "images/assets/bgev/al_090.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -24,14 +24,7 @@
     },
     {
       "speaker": "里美",
-      "text": "あっ、ごめんなさい～。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
-        }
-      ]
+      "text": "あっ、ごめんなさい～。"
     },
     {
       "speaker": "店長",
@@ -39,14 +32,7 @@
     },
     {
       "speaker": "里美",
-      "text": "……自分も、そのつもりでした。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "……自分も、そのつもりでした。"
     },
     {
       "speaker": "",
@@ -62,7 +48,10 @@
     },
     {
       "speaker": "",
-      "text": "石畳に二つの影が落ちる。"
+      "text": "里美がコートの前を合わせる。雪の残る歩道に、二つの影が並んだ。",
+      "bg": "images/assets/bgev/al_091_010.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -82,7 +71,7 @@
     },
     {
       "speaker": "里美",
-      "text": "あの子、なんて？"
+      "text": "いずみちゃん、なんて？"
     },
     {
       "speaker": "店長",
@@ -134,7 +123,10 @@
     },
     {
       "speaker": "",
-      "text": "里美が手帳を開く。"
+      "text": "里美が手帳を開く。",
+      "bg": "images/assets/bgev/al_091_028.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -246,7 +238,10 @@
     },
     {
       "speaker": "",
-      "text": "里美の声を遮らないように、俺は足を止めた。"
+      "text": "里美の声を遮らないように、俺は足を止めた。",
+      "bg": "images/assets/bgev/al_091_010.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -330,20 +325,11 @@
     },
     {
       "speaker": "里美",
-      "text": "ふふ、ありがとうございます～。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
-        }
-      ]
+      "text": "ふふ、ありがとうございます～。"
     },
     {
       "speaker": "",
-      "text": "路地の先、見慣れた喫茶店。",
-      "bg": "images/assets/bg/bg_lumiere_cafe_interior_day.webp",
-      "bgMode": "replace"
+      "text": "路地の先、見慣れた喫茶店。"
     },
     {
       "speaker": "店長",
@@ -351,18 +337,14 @@
     },
     {
       "speaker": "里美",
-      "text": "……はいっ。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "……はいっ。"
     },
     {
       "speaker": "",
-      "text": "窓際の丸いテーブル。"
+      "text": "コートを脱いで、窓際の丸いテーブルへ。",
+      "bg": "images/assets/bgev/al_091_081.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -414,9 +396,10 @@
     },
     {
       "speaker": "",
-      "text": "店を出ても里美が立ち止まっている。",
-      "bg": "images/assets/bg/bg_hiyorizaka_bookcafe_street_day.webp",
-      "bgMode": "replace"
+      "text": "コートに袖を通して店を出た里美が、軒先で立ち止まった。",
+      "bg": "images/assets/bgev/al_091_094.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",

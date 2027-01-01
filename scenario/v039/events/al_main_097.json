@@ -4,15 +4,15 @@
   "format": "v039_steps",
   "episode": 39,
   "affection": 97,
-  "location": "公園",
-  "cgStep": null,
+  "location": "冬の公園・夕暮れ",
+  "cgStep": 1,
   "steps": [
     {
       "speaker": "",
       "text": "一歩、後ろによろけた。",
-      "clearStorySprites": true,
-      "bg": "images/assets/bgev/bg_park_winter.webp",
-      "bgMode": "replace"
+      "bg": "images/assets/bgev/al_094_100.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "",
@@ -20,7 +20,7 @@
     },
     {
       "speaker": "",
-      "text": "胸元に茶色いリボン。"
+      "text": "胸元を、里美の髪を結んだ茶色いリボンがくすぐった。"
     },
     {
       "speaker": "",
@@ -32,14 +32,7 @@
     },
     {
       "speaker": "里美",
-      "text": "もう……。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_19_tearful_smile.webp"
-        }
-      ]
+      "text": "もう……。"
     },
     {
       "speaker": "",
@@ -79,7 +72,10 @@
     },
     {
       "speaker": "",
-      "text": "少しだけ顔が上がった。"
+      "text": "少しだけ顔が上がった。",
+      "bg": "images/assets/bgev/al_097_016.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -95,7 +91,10 @@
     },
     {
       "speaker": "",
-      "text": "また顔が埋まった。"
+      "text": "また顔が埋まった。",
+      "bg": "images/assets/bgev/al_094_100.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -207,7 +206,10 @@
     },
     {
       "speaker": "",
-      "text": "里美が顔を上げた。"
+      "text": "里美が顔を上げた。",
+      "bg": "images/assets/bgev/al_097_016.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -235,7 +237,10 @@
     },
     {
       "speaker": "",
-      "text": "両腕で、しっかりと抱きしめた。"
+      "text": "両腕で、しっかりと抱きしめた。",
+      "bg": "images/assets/bgev/al_097_055.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",
@@ -255,14 +260,7 @@
     },
     {
       "speaker": "里美",
-      "text": "これからも、餅月里美をよろしくお願いします。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "これからも、餅月里美をよろしくお願いします。"
     },
     {
       "speaker": "",
@@ -306,14 +304,7 @@
     },
     {
       "speaker": "里美",
-      "text": "手を取ったら、そこで終わっちゃいそうで。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "手を取ったら、そこで終わっちゃいそうで。"
     },
     {
       "speaker": "店長",
@@ -353,7 +344,10 @@
     },
     {
       "speaker": "",
-      "text": "ようやく少し体を離した。"
+      "text": "ようやく少し体を離した。",
+      "bg": "images/assets/bgev/al_094_047.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",
@@ -369,7 +363,10 @@
     },
     {
       "speaker": "",
-      "text": "大きな瞳にまた涙がたまる。"
+      "text": "大きな瞳にまた涙がたまる。",
+      "bg": "images/assets/bgev/al_097_085.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -381,14 +378,7 @@
     },
     {
       "speaker": "里美",
-      "text": "自分も、てんちょ～が好きです。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
-        }
-      ]
+      "text": "自分も、てんちょ～が好きです。"
     },
     {
       "speaker": "",
@@ -404,14 +394,7 @@
     },
     {
       "speaker": "里美",
-      "text": "うちで、ご飯にしませんか～。",
-      "storySprites": [
-        {
-          "id": "al",
-          "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
-        }
-      ]
+      "text": "うちで、ご飯にしませんか～。"
     },
     {
       "speaker": "店長",
@@ -431,7 +414,10 @@
     },
     {
       "speaker": "",
-      "text": "空いた手が俺に向かって伸びる。"
+      "text": "空いた手が俺に向かって伸びる。",
+      "bg": "images/assets/bgev/al_097_097.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
