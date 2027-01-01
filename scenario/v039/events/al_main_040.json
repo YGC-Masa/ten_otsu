@@ -4,19 +4,32 @@
   "format": "v039_steps",
   "episode": 16,
   "affection": 40,
-  "location": "夜の川沿い",
+  "location": "夜の川沿い・紅葉の遊歩道",
   "cgStep": 92,
   "steps": [
     {
       "speaker": "",
-      "text": "二度目の赤提灯。",
-      "clearStorySprites": true,
-      "bg": "images/assets/bg/bg_hiyorizaka_sports_park_midnight.webp",
-      "bgMode": "replace"
+      "text": "川沿いの遊歩道に出ても、振り返るとまだ、あの店の赤提灯が見えた。",
+      "bg": "images/assets/bgev/bg_al_040_river.webp",
+      "bgMode": "replace",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "約束の鯖は売り切れだった。"
+      "text": "二度目の今夜、、約束の鯖は売り切れだった。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -31,283 +44,773 @@
     },
     {
       "speaker": "店長",
-      "text": "今度は予約するか。"
+      "text": "今度は予約するか。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "お魚を？"
+      "text": "お魚を？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "鯖様ご一行で。"
+      "text": "鯖様ご一行で。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "二名様ですね～。"
+      "text": "二名様ですね～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "暖簾の外で笑い合う。"
+      "text": "笑いながら歩くたび、濡れた石畳で二人の靴音が重なる。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "冷えるな。"
+      "text": "冷えるな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "もう秋の匂いです。"
+      "text": "もう秋の匂いです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "駅まで送るよ。今日はまっすぐ帰りたい？"
+      "text": "駅まで送るよ。今日はまっすぐ帰りたい？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……また聞いてくれた。"
+      "text": "……また聞いてくれた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "以前は聞かなかったからな。"
+      "text": "以前は聞かなかったからな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "あの日、自分も、ひとつ言いそびれました。"
+      "text": "あの日、自分も、ひとつ言いそびれました。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "何を？"
+      "text": "何を？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "今はまだ怒ってます、のあとです。"
+      "text": "今はまだ怒ってます、のあとです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "横断歩道で、里美が一歩近づいた。"
+      "text": "川沿いの柵に沿って歩いていた里美が、俺に一歩近づいた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "明日も明後日も、隣でお茶は飲みたいですって。"
+      "text": "明日も明後日も、隣でお茶は飲みたいですって。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "……それ、聞きたかったなぁ。"
+      "text": "……それ、聞きたかったなぁ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "だから、明日の分まで、少しだけ遠回りしませんか～？"
+      "text": "だから、明日の分まで、少しだけ遠回りしませんか～？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "街灯が水面で長く伸びる。"
+      "text": "紅葉の下に並ぶ街灯の明かりが、川面に長く伸びていた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "あの橋、覚えてる？"
+      "text": "あの橋、覚えてる？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "紫陽花の日ですね。"
+      "text": "紫陽花の日ですね。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "あれから迷ってない？"
+      "text": "あれから迷ってない？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "昨日、一度。"
+      "text": "昨日、一度。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "どこで。"
+      "text": "どこで。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "地下街です～。"
+      "text": "地下街です～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "あそこは俺も迷う。"
+      "text": "あそこは俺も迷う。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "出口、十六個もあるんですよ。"
+      "text": "出口、十六個もあるんですよ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "多いよな。"
+      "text": "多いよな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "番号に頼るとだめです。"
+      "text": "番号に頼るとだめです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "じゃあ何を？"
+      "text": "じゃあ何を？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "パン屋さんの匂い。"
+      "text": "パン屋さんの匂い。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "それ、閉店後は？"
+      "text": "それ、閉店後は？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……昨日はそれで。"
+      "text": "……昨日はそれで。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "落ち葉が一枚、里美の肩に乗る。"
+      "text": "落ち葉が一枚、里美の肩に乗る。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "じっとして。"
+      "text": "じっとして。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "はい？"
+      "text": "はい？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "指でつまんで見せる。"
+      "text": "指でつまんで見せる。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "わぁ、真っ赤。"
+      "text": "わぁ、真っ赤。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "持って帰る？"
+      "text": "持って帰る？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "押し葉にします～。"
+      "text": "押し葉にします～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "手帳の間にそっと挟む。"
+      "text": "手帳の間にそっと挟む。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "金魚、まだいる？"
+      "text": "金魚、まだいる？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "もちろん。"
+      "text": "もちろん。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "色褪せてないか？"
+      "text": "色褪せてないか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "ちょっと泳げるようになりました。"
+      "text": "ちょっと泳げるようになりました。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "え？"
+      "text": "え？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "開くと青い波が描き足されていた。"
+      "text": "開くと青い波が描き足されていた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "いい海だ。"
+      "text": "いい海だ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "次の橋を渡る。"
+      "text": "次の橋を渡る。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "そろそろ駅か。"
+      "text": "そろそろ駅か。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……そうですね。"
+      "text": "……そうですね。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "足音がゆっくりになる。"
+      "text": "足音がゆっくりになる。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "靴、痛い？"
+      "text": "靴、痛い？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "いえ。"
+      "text": "いえ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "寒いか？"
+      "text": "寒いか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "少し。"
+      "text": "少し。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "あったかいの買う？"
+      "text": "あったかいの買う？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "はいっ。"
+      "text": "はいっ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "自販機の缶を両手でくるむ里美。"
+      "text": "自販機の缶を両手でくるむ里美。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "そうだ。ワンピースの、あの白い襟。"
+      "text": "そうだ。ワンピースの、あの白い襟。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "里美のリボンの葉っぱと合うなって。"
+      "text": "里美のリボンの葉っぱと合うなって。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……あ。"
+      "text": "……あ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "思っただけ。"
+      "text": "思っただけ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "そこまで見てたんですか。"
+      "text": "そこまで見てたんですか。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "教わったからな。"
+      "text": "教わったからな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "じゃあ蕾も足そうかな。薔薇色の、小さなやつ。"
+      "text": "じゃあ蕾も足そうかな。薔薇色の、小さなやつ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "次に会ったら当ててみせるよ。"
+      "text": "次に会ったら当ててみせるよ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "明日、寝不足だったら、てんちょ～のせいですよ。"
+      "text": "明日、寝不足だったら、てんちょ～のせいですよ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "俺たちは笑いながら、もう一つ向こうの橋を渡った。"
+      "text": "俺たちは笑いながら、もう一つ向こうの橋を渡った。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "駅の時計が見えた。"
+      "text": "駅の時計が見えた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "次、何分？"
+      "text": "次、何分？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -322,35 +825,91 @@
     },
     {
       "speaker": "店長",
-      "text": "間に合うな。"
+      "text": "間に合うな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "間に合っちゃいますねぇ。"
+      "text": "間に合っちゃいますねぇ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "また足が止まる。"
+      "text": "また足が止まる。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "乗らないの？"
+      "text": "乗らないの？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "次の次でも。"
+      "text": "次の次でも。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "何か寄る？"
+      "text": "何か寄る？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……いえ。"
+      "text": "……いえ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "じゃあ、もう一周するか。"
+      "text": "じゃあ、もう一周するか。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_10_shy.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -365,7 +924,14 @@
     },
     {
       "speaker": "店長",
-      "text": "俺、まだお茶熱くて。"
+      "text": "俺、まだお茶熱くて。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -380,31 +946,73 @@
     },
     {
       "speaker": "店長",
-      "text": "そういうこと。"
+      "text": "そういうこと。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "缶はもうぬるい。"
+      "text": "缶はもうぬるい。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "里美もわかってるらしい。"
+      "text": "里美もわかってるらしい。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "てんちょ～、それ。"
+      "text": "てんちょ～、それ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "うん？"
+      "text": "うん？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "もう半分飲んでます～。"
+      "text": "もう半分飲んでます～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "街灯の下で里美が俺を見上げた。",
+      "text": "ベンチの脇の街灯の下で、里美が俺を見上げた。",
       "bg": "images/assets/bgev/al_040.webp",
       "bgMode": "replace",
       "clearStorySprites": true
