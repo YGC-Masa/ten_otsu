@@ -63,6 +63,53 @@
     };
   }
 
+  const games = [
+      ["緋奈のまかないカレー", "hinaCurry", "hina-curry"],
+      ["チャコの にゃんにゃん大襲来！", "chakoNyan", "chako-nyan"],
+      ["荒野のマナカ", "manakaWest", "manaka-west"],
+      ["限定チョコケーキまで、あと60秒！", "satomiCake", "satomi-cake"],
+      ["キャプテン雪乃の大航海！", "yukinoVoyage", "yukino-voyage"],
+      ["美空のパニックスラッシュ", "misoraPanic", "misora-panic"],
+      ["美空の一刀入魂", "misoraItto", "misora-itto"],
+      ["夜空のハートを穿つ流星⭐️", "yozora100m", "yozora-100m"],
+      ["こがねの『スマホの電波がとどかない！』", "koganeSignal", "kogane-30-100"],
+      ["琥珀の屋上パルクール！", "kohakuParkour", "kohaku-parkour"],
+      ["翠の『キミに解けるかな？』 DATA RESCUE", "midoriRescue", "midori-rescue"],
+      ["萌の森ガール・パンツァー！", "moePanzer", "moe-panzer"],
+      ["藍の「本棚整理！」", "aiBookshelf", "ai-bookshelf"],
+      ["桃の配信リアクションコーナー！", "momoReaction", "momo-reaction"],
+      ["彩愛の薙刀絵巻 〜桜花疾走〜", "ayameNaginata", "ayame-naginata"]
+  ];
+
+  function openGameMenu() {
+    const menu = document.createElement("dialog");
+    menu.setAttribute("aria-label", "ゲーム");
+    menu.style.cssText = "width:min(36rem,88vw);max-height:82dvh;overflow:auto;background:#19232e;color:white;border:1px solid #637889;border-radius:12px";
+    const header = document.createElement("header");
+    header.style.cssText = "display:flex;align-items:center;justify-content:space-between;margin-bottom:12px";
+    const heading = document.createElement("strong");
+    heading.textContent = "ゲーム";
+    const back = document.createElement("button");
+    back.className = "tenotsu-office-menu-button";
+    back.textContent = "事務所に戻る";
+    back.onclick = () => menu.close();
+    header.append(heading, back);
+    const list = document.createElement("div");
+    list.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px";
+    for (const [title, action, id] of games) {
+      const button = document.createElement("button");
+      button.className = "tenotsu-office-menu-button";
+      button.dataset.action = action;
+      button.textContent = title;
+      button.onclick = () => openMinigame(id, title);
+      list.append(button);
+    }
+    menu.append(header, list);
+    menu.onclose = () => menu.remove();
+    document.body.append(menu);
+    menu.showModal();
+  }
+
   function openMinigame(id, title) {
     if (document.querySelector("dialog[data-minigame]")) return;
     const dialog = document.createElement("dialog");
@@ -75,7 +122,7 @@
     bar.textContent = title;
     const back = document.createElement("button");
     back.type = "button";
-    back.textContent = "事務所に戻る";
+    back.textContent = "ゲーム一覧に戻る";
     back.style.cssText = "min-height:44px;background:#ffe5aa;color:#452914;border:none;border-radius:10px;padding:0 15px;font-weight:bold";
     if (id === "kogane-30-100" || id === "midori-rescue") back.style.whiteSpace = "nowrap";
     back.onclick = () => dialog.close();
@@ -119,21 +166,7 @@
       ["メンバー", "members"],
       ["店舗営業（バトル）", "sales"],
       ["外回り", "town"],
-      ["緋奈のまかないカレー", "hinaCurry", "hina-curry"],
-      ["チャコの にゃんにゃん大襲来！", "chakoNyan", "chako-nyan"],
-      ["荒野のマナカ", "manakaWest", "manaka-west"],
-      ["限定チョコケーキまで、あと60秒！", "satomiCake", "satomi-cake"],
-      ["キャプテン雪乃の大航海！", "yukinoVoyage", "yukino-voyage"],
-      ["美空のパニックスラッシュ", "misoraPanic", "misora-panic"],
-      ["美空の一刀入魂", "misoraItto", "misora-itto"],
-      ["夜空のハートを穿つ流星⭐️", "yozora100m", "yozora-100m"],
-      ["こがねの『スマホの電波がとどかない！』", "koganeSignal", "kogane-30-100"],
-      ["琥珀の屋上パルクール！", "kohakuParkour", "kohaku-parkour"],
-      ["翠の『キミに解けるかな？』 DATA RESCUE", "midoriRescue", "midori-rescue"],
-      ["萌の森ガール・パンツァー！", "moePanzer", "moe-panzer"],
-      ["藍の「本棚整理！」", "aiBookshelf", "ai-bookshelf"],
-      ["桃の配信リアクションコーナー！", "momoReaction", "momo-reaction"],
-      ["彩愛の薙刀絵巻 〜桜花疾走〜", "ayameNaginata", "ayame-naginata"],
+      ["ゲーム", "games"],
       ["回想アルバム", "storyMenu"],
       ["チューニング", "tuning"],
       ["ショップ", "shop"],
@@ -168,13 +201,13 @@
     grid.className = "tenotsu-office-menu-grid";
     layers.menu.appendChild(grid);
 
-    items.forEach(([label, action, gameId]) => {
+    items.forEach(([label, action]) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tenotsu-office-menu-button";
       btn.dataset.action = action;
       btn.textContent = label;
-      btn.addEventListener("click", gameId ? () => openMinigame(gameId, label) : () => ns.handleOfficeMenu(action));
+      btn.addEventListener("click", action === "games" ? openGameMenu : () => ns.handleOfficeMenu(action));
       grid.appendChild(btn);
     });
   };
