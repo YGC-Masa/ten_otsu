@@ -1,0 +1,161 @@
+{
+  "id": "hina_hero_090",
+  "title": "拍手の行方",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "拍手の行方",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "事務所のモニターにも本番が流れる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、音、来てます？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "来てる。ちゃんと聞こえる。"
+    },
+    {
+      "speaker": "",
+      "text": "最初の手が紙を折る。"
+    },
+    {
+      "speaker": "",
+      "text": "売場の向こうから小さな笑い。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あ、テープのとこだ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "眉毛の犠牲は無駄じゃなかった。"
+    },
+    {
+      "speaker": "",
+      "text": "続いて風車が回る。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は祈るように手を組んだ。"
+    },
+    {
+      "speaker": "",
+      "text": "最後の三秒。"
+    },
+    {
+      "speaker": "",
+      "text": "画面の指先が拍手する。"
+    },
+    {
+      "speaker": "",
+      "text": "差し出した手で映像が終わった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……静かですね。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "扉の外で音がした。"
+    },
+    {
+      "speaker": "",
+      "text": "ぱち、ぱち、とばらばらの音。"
+    },
+    {
+      "speaker": "",
+      "text": "やがて一つの大きな拍手になる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、聞こえます？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "聞こえてるよ。"
+    },
+    {
+      "speaker": "",
+      "text": "誰かが扉の隙間から紙吹雪を投げた。"
+    },
+    {
+      "speaker": "",
+      "text": "机いっぱいに色が降る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "監督、ひと言。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたし……。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈が両手を握って跳ねた。",
+      "bg": "images/assets/bgev/hero_90.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "みんな、もう一回見よっ！",
+      "bg": "images/assets/bgev/hero_90.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

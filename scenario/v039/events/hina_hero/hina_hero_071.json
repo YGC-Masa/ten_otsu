@@ -1,0 +1,193 @@
+{
+  "id": "hina_hero_071",
+  "title": "二人の合図",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "二人の合図",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "翌朝、緋奈が事務所に駆け込む。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "て、店長！　おはようございます！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "おはよう。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……普通ですね。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "内心はすごいぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしも。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "名札を裏返しにつけていた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "勤務中はいつもの二人でいよう。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "はい、えこひいき禁止。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "困ったら？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ちゃんと相談する。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺もだ。"
+    },
+    {
+      "speaker": "",
+      "text": "内線が二本鳴る。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたし売場出ます！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "助かる、こっちは任せろ。"
+    },
+    {
+      "speaker": "",
+      "text": "一時間後、机に小さな丸。"
+    },
+    {
+      "speaker": "店長",
+      "text": "これ何だ？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "今なら交代できます、の印。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ五分頼む。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "初めてですね、店長から。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "約束したからな。"
+    },
+    {
+      "speaker": "",
+      "text": "戻ると丸が星に変わっていた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "休憩できたご褒美です。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "子供扱いも悪くなかった。"
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

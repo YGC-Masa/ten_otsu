@@ -1,0 +1,206 @@
+{
+  "id": "hina_hero_020",
+  "title": "風の色",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "風の色",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "事務所のテレビに公園が広がった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "二台、見比べてください。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "右が鮮やかだな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "左は木陰の奥まで見えるでしょ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ほんとだ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "どっちが正解だと思います？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺は左かな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしは右！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "顔を見合わせる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長と意見割れちゃった。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "お客さんにも選んでもらうか。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "好みを聞く売場にするんですね。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "二台分の台札を裏返した。"
+    },
+    {
+      "speaker": "店長",
+      "text": "値段を最後に見せるのか。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "最初に見ると、つい高いほう選んじゃうから。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "予算は先に聞こうな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "そこ大事！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "再生すると俺の声がした。"
+    },
+    {
+      "speaker": "店長",
+      "text": "これ残したのか！"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、ほんとに楽しそうだったし。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "照れるから店では消してくれ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "じゃあ元データだけ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈が画面の中の光を指す。",
+      "bg": "images/assets/bgev/hero_20.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ね、あの風、ちゃんと撮れたでしょ！",
+      "bg": "images/assets/bgev/hero_20.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

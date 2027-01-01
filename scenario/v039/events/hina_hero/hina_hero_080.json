@@ -1,0 +1,188 @@
+{
+  "id": "hina_hero_080",
+  "title": "お茶が冷めるまで",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "お茶が冷めるまで",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "翌日の閉店後、電話を置いた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "……終わったよ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "お疲れさまです。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "取り替えた品、ちゃんと動いたって。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "よかった。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "笑った途端、どっと疲れた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "お茶、淹れますね。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "湯呑みにお湯を移す音がする。"
+    },
+    {
+      "speaker": "店長",
+      "text": "覚えてるか、最初の一杯。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ござる、の話は禁止です。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "俺が笑うと緋奈も笑った。"
+    },
+    {
+      "speaker": "店長",
+      "text": "あの日さ、一人で立ち向かうなって言ったろ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "うん。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "言った俺が一番難しかった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……知ってました。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "参ったな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、今日はあたしに頼めたね。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ありがとな、緋奈。"
+    },
+    {
+      "speaker": "店長",
+      "text": "ほかにも頼んでいいか？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "どうぞ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_02.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "お茶が冷めるまで、隣にいてくれ。"
+    },
+    {
+      "speaker": "",
+      "text": "机の灯りの下でカップが滑る。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "いいですよ。",
+      "bg": "images/assets/bgev/hero_80.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "冷めたら、もう一杯淹れますから。",
+      "bg": "images/assets/bgev/hero_80.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

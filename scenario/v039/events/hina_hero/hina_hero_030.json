@@ -1,0 +1,179 @@
+{
+  "id": "hina_hero_030",
+  "title": "回れ、目印",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "回れ、目印",
+      "bg": "images/assets/bgev/bg_park_spring.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "体験会の日、風が止んだ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、うちわ持ってきました？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "まさか俺が風係か。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "冗談ですって。半分は。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "案内板の隣に小さな風車。"
+    },
+    {
+      "speaker": "店長",
+      "text": "これが昨日の？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "はい。待ってる間のおもちゃです。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "列の後ろで子供がぐずる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたし、行ってきます。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈はしゃがんで手を動かした。"
+    },
+    {
+      "speaker": "",
+      "text": "紙の羽根が一回転。"
+    },
+    {
+      "speaker": "",
+      "text": "小さな手がそのあとを追う。"
+    },
+    {
+      "speaker": "",
+      "text": "戻ってきた緋奈は息を切らしていた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "どうやったんだ？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "持って歩くと回るんです！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "だから往復してたのか。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長もやってみます？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ一回。"
+    },
+    {
+      "speaker": "",
+      "text": "俺の足取りに合わせて色が溶ける。"
+    },
+    {
+      "speaker": "店長",
+      "text": "次の子が待ってるぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "もう一本作っといてよかった。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "そのとき頬を風が撫でた。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈がこちらを振り向く。",
+      "bg": "images/assets/bgev/hero_30.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ほら、店長！　やっと風が来た！",
+      "bg": "images/assets/bgev/hero_30.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

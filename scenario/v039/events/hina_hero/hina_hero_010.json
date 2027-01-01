@@ -1,0 +1,179 @@
+{
+  "id": "hina_hero_010",
+  "title": "星ひとつ",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "星ひとつ",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "試写会の観客は俺一人。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "上映中のおしゃべりは禁止です。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ポップコーンは？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ありません。静かに！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "水音に台詞が沈む。"
+    },
+    {
+      "speaker": "",
+      "text": "指が動く。声が届く。"
+    },
+    {
+      "speaker": "店長",
+      "text": "おお、わかる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "しゃべった！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "監督がいちばんうるさいぞ。"
+    },
+    {
+      "speaker": "",
+      "text": "タイマーは十四秒。"
+    },
+    {
+      "speaker": "店長",
+      "text": "残り一秒、何入れる？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "何も。試してみようかなって思う時間です。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "余白も仕事するんだな。"
+    },
+    {
+      "speaker": "",
+      "text": "さっそく売場から内線が入った。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "えっ、もうお客さんが？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "試したいって二組だって。"
+    },
+    {
+      "speaker": "",
+      "text": "緋奈が椅子をくるりと回す。"
+    },
+    {
+      "speaker": "店長",
+      "text": "監督、カードは？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "まだ皆に手伝ってもらっただけだし。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "じゃあ作品に一枚だ。"
+    },
+    {
+      "speaker": "",
+      "text": "赤い星の台紙を渡した。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "貼るの、やっぱちょっと待って。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "どうした？",
+      "bg": "images/assets/bgev/hero_10.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、ほら！　記念の一個目！",
+      "bg": "images/assets/bgev/hero_10.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

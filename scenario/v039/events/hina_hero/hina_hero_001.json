@@ -1,0 +1,202 @@
+{
+  "id": "hina_hero_001",
+  "title": "星の空欄",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "星の空欄",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "事務所の朝、自己紹介カードの束が届いた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、得意技って一個だけですか？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "いくつ書くつもりだ？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "カレー、ゲーム、早起き！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "最後のは昨日からだろ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "三日目ですよぉ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "赤ペンが一番下で止まった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "これ、売場に貼るんですよね？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "相談相手を探せるようにな。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "じゃあカレーは違うかぁ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "映像はどうだ？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "テレビ売場の人、みんな詳しいし。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "裏に小さな星を描く。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "書けたらここにシール貼ってください。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "小学生か。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ご褒美、大人にも要りますよ？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "一枚だけ白いまま残った。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "昼まで待ってもらえます？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "締切は来週だぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "そんなに考えたら十個になっちゃう。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "そう言って緋奈は売場に走った。"
+    },
+    {
+      "speaker": "",
+      "text": "机に赤い星が一枚。"
+    },
+    {
+      "speaker": "",
+      "text": "裏紙には俺の名前もあった。"
+    },
+    {
+      "speaker": "店長",
+      "text": "俺も書くのかよ。"
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

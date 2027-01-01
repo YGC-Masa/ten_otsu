@@ -1,0 +1,206 @@
+{
+  "id": "hina_hero_050",
+  "title": "追い越す影",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "追い越す影",
+      "bg": "images/assets/bgev/bg_park_spring.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "翌日、公園で待ち合わせた。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "忘れ物ですか？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "昼飯。休憩取ってないだろ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あ、もうそんな時間。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "緋奈はパンの袋を開けない。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "音、録り直そうって皆が言ってくれた。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "よかったじゃないか。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長が頼んだんですか？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "いや。予定表を見たらしい。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……そっか。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "膝の上で袋が鳴った。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "また、助けてもらっちゃう。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "嫌なのか？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "嬉しいです。嬉しいのに。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "向こうで木の葉が舞った。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "一人でできたら、堂々と名前書けると思った。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "監督のところに？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ううん。あのカード。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "返事を待っても、顔が上がらない。"
+    },
+    {
+      "speaker": "",
+      "text": "昼休みの終わりを知らせる音。"
+    },
+    {
+      "speaker": "店長",
+      "text": "午後、交代頼んである。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "なんでそんなに優しいんですか。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_06.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "傾く日に、頬の雫が光った。",
+      "bg": "images/assets/bgev/hero_50.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたし、悔しいよ……。",
+      "bg": "images/assets/bgev/hero_50.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

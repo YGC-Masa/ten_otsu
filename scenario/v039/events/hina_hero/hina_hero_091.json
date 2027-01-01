@@ -1,0 +1,195 @@
+{
+  "id": "hina_hero_091",
+  "title": "二人分の帰り道",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "二人分の帰り道",
+      "bg": "images/assets/bgev/bg_park_spring.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "打ち上げのあと、公園を抜けた。"
+    },
+    {
+      "speaker": "店長",
+      "text": "髪にまだ紙吹雪ついてるぞ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "取ってください。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "赤い髪から黄色い紙を拾う。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "記念に持って帰ろ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "何でも取っておくなぁ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "だって明日になったら今日が終わっちゃう。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "足音が止まる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……まだ帰りたくないです。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺も、もう少し一緒にいたい。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "少しだけ？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "朝まで一緒にいたい。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……うん。あたしも。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "手のひらが重なった。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "ゆっくりでいい？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_10.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "もちろん。"
+    },
+    {
+      "speaker": "",
+      "text": "帰り道を二人で選んだ。"
+    },
+    {
+      "speaker": "",
+      "text": "玄関の鍵を置く音がした。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長、こっち向いて。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "緋奈を抱きしめ、静かにキスをした。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "店長",
+      "text": "……好きだよ。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "あたしも。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "もう一度、互いの気持ちを確かめ合う。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "緋奈",
+      "text": "今夜は、隣にいてね。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "灯りを消した。",
+      "bg": "images/assets/bgev/hero_black.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}

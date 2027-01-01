@@ -1,0 +1,197 @@
+{
+  "id": "hina_hero_040",
+  "title": "予備の三枚",
+  "format": "v039_steps",
+  "steps": [
+    {
+      "speaker": "",
+      "text": "予備の三枚",
+      "bg": "images/assets/bgev/bg_office_hidamari.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "閉店後の事務所が夕日に染まる。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "カード、新しくしていいですか？",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_11.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "もう汚れたか？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "書き直したくて。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "三枚も？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "失敗したら困るし。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "一枚目に接客と書く。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "真花ちゃんのほうが上手。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "二枚目には元気。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "桃ちゃん、こがねちゃん、強いなぁ。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "三枚目は映像。"
+    },
+    {
+      "speaker": "店長",
+      "text": "それ、昨日外したやつだろ。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "うん。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "ペンの蓋が鳴る。"
+    },
+    {
+      "speaker": "店長",
+      "text": "上手い順に並べる企画だったか？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "違いますよ。わかってます。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "ならどうして。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "店長が見るから。",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_01.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "店長",
+      "text": "俺？"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "……やっぱ今のなし！",
+      "storySprites": [
+        {
+          "id": "aa",
+          "src": "images/assets/char/aa_hina/standing/aa_hina_expression_03.webp",
+          "side": "center",
+          "left": "50%",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "text": "窓に赤い光が残っている。"
+    },
+    {
+      "speaker": "",
+      "text": "三枚とも裏返した。"
+    },
+    {
+      "speaker": "緋奈",
+      "text": "もうちょっと持ってていいですか。",
+      "bg": "images/assets/bgev/hero_40.webp",
+      "clearStorySprites": true
+    },
+    {
+      "speaker": "",
+      "text": "緋奈は白いカードを胸に抱いた。",
+      "bg": "images/assets/bgev/hero_40.webp",
+      "clearStorySprites": true
+    }
+  ],
+  "return": {
+    "mode": "town"
+  }
+}
