@@ -10,13 +10,26 @@
     {
       "speaker": "",
       "text": "翌週、里美の家。",
-      "clearStorySprites": true,
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ],
       "bg": "images/assets/bg/bg_mochizuki_home_office_night.webp",
       "bgMode": "replace"
     },
     {
       "speaker": "店長",
-      "text": "お邪魔します。"
+      "text": "お邪魔します。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -25,157 +38,416 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
         }
       ]
     },
     {
       "speaker": "",
-      "text": "玄関からすでに甘い。"
+      "text": "玄関からすでに甘い。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "プリン？"
+      "text": "プリン？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "朝から冷やしてます。"
+      "text": "朝から冷やしてます。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "土産、これ。"
+      "text": "土産、これ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "わっ、さくらんぼ！"
+      "text": "わっ、さくらんぼ！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "今日は喧嘩しないで済むぞ。"
+      "text": "今日は喧嘩しないで済むぞ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "一パックも～！"
+      "text": "一パックも～！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "台所の鍋から別の匂い。"
+      "text": "台所の鍋から別の匂い。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "夕飯、まだですよね？"
+      "text": "夕飯、まだですよね？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "うん。"
+      "text": "うん。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "オムライス、どうです？"
+      "text": "オムライス、どうです？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "得意料理だ。"
+      "text": "得意料理だ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "作る方ですか？"
+      "text": "作る方ですか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "食べる方。"
+      "text": "食べる方。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "では、今日は作る方も～。"
+      "text": "では、今日は作る方も～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "腰に布を巻かれた。"
+      "text": "腰に布を巻かれた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "任せろ。"
+      "text": "任せろ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "じゃ、これ、切ってください。"
+      "text": "じゃ、これ、切ってください。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "差し出されたのは、包みを開けたばかりのバター。"
+      "text": "差し出されたのは、包みを開けたばかりのバター。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "……新しいやつだ。"
+      "text": "……新しいやつだ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "今回はね、何に使うか、買う時から決めてました。"
+      "text": "今回はね、何に使うか、買う時から決めてました。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "オムライス？"
+      "text": "オムライス？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "半分はそれ。あとの半分、あの時の友達と来週使うんです。"
+      "text": "半分はそれ。あとの半分、あの時の友達と来週使うんです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "連絡取れたんだな。"
+      "text": "連絡取れたんだな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "何年待たせる気だよ～って。声、おんなじでした。"
+      "text": "何年待たせる気だよ～って。声、おんなじでした。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "切り分けた半分に、里美が来週の日付を書いた。"
+      "text": "切り分けた半分に、里美が来週の日付を書いた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "さぁ、今日は今日の分、ぜーんぶ使いますよ～！"
+      "text": "さぁ、今日は今日の分、ぜーんぶ使いますよ～！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "里美は隣で鶏肉を炒める。"
+      "text": "里美は隣で鶏肉を炒める。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "塩、どこ？"
+      "text": "塩、どこ？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "右の棚の、熊さん。"
+      "text": "右の棚の、熊さん。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "熊？"
+      "text": "熊？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "木の蓋に丸い耳が二つ。"
+      "text": "木の蓋に丸い耳が二つ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "砂糖は？"
+      "text": "砂糖は？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "うさぎです～。"
+      "text": "うさぎです～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "可愛いな。"
+      "text": "可愛いな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "たまに間違えます。"
+      "text": "たまに間違えます。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "耳の意味。"
+      "text": "耳の意味。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -184,17 +456,31 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
         }
       ]
     },
     {
       "speaker": "",
-      "text": "赤いご飯を二皿に分ける。"
+      "text": "赤いご飯を二皿に分ける。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "卵、俺がやっていい？"
+      "text": "卵、俺がやっていい？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -203,53 +489,130 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
         }
       ]
     },
     {
       "speaker": "",
-      "text": "勢いよく返した。"
+      "text": "勢いよく返した。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "半分折れて端が破れる。"
+      "text": "半分折れて端が破れる。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "……地図みたいになった。"
+      "text": "……地図みたいになった。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "ここが島ですね。"
+      "text": "ここが島ですね。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "こっち大陸。"
+      "text": "こっち大陸。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "では海に。"
+      "text": "では海に。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "ケチャップで小さな船が浮かんだ。"
+      "text": "ケチャップで小さな船が浮かんだ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "次、自分の番です～。"
+      "text": "次、自分の番です～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "手首がひと振り。"
+      "text": "手首がひと振り。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "つるんと黄色い楕円。"
+      "text": "つるんと黄色い楕円。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "交換しよう。"
+      "text": "交換しよう。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -258,13 +621,20 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
         }
       ]
     },
     {
       "speaker": "店長",
-      "text": "綺麗な方、食べたい。"
+      "text": "綺麗な方、食べたい。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -273,101 +643,262 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
         }
       ]
     },
     {
       "speaker": "店長",
-      "text": "交渉成立。"
+      "text": "交渉成立。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "二人で皿を運ぶ。"
+      "text": "二人で皿を運ぶ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "いただきます。"
+      "text": "いただきます。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "スプーンの音と壁時計。"
+      "text": "スプーンの音と壁時計。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "テレビつけるか？"
+      "text": "テレビつけるか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "このままで。"
+      "text": "このままで。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "うん。"
+      "text": "うん。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……あ、明日、可燃ごみだ。"
+      "text": "……あ、明日、可燃ごみだ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "袋どこ？"
+      "text": "袋どこ？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "流しの下です。"
+      "text": "流しの下です。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "帰りにまとめるよ。"
+      "text": "帰りにまとめるよ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "助かります～。"
+      "text": "助かります～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "言ってから二人で顔を見た。"
+      "text": "言ってから二人で顔を見た。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "何か、妙だな。"
+      "text": "何か、妙だな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "何がです？"
+      "text": "何がです？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "初めて来た気がしない。"
+      "text": "初めて来た気がしない。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……自分も今。"
+      "text": "……自分も今。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "うん？"
+      "text": "うん？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "明日のパン、何枚焼きますかって。"
+      "text": "明日のパン、何枚焼きますかって。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "聞くところだった？"
+      "text": "聞くところだった？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "はい～。"
+      "text": "はい～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "スプーンが止まった。"
+      "text": "スプーンが止まった。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "……二枚。"
+      "text": "……二枚。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -376,13 +907,20 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
         }
       ]
     },
     {
       "speaker": "店長",
-      "text": "俺は二枚派。"
+      "text": "俺は二枚派。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -391,21 +929,42 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
         }
       ]
     },
     {
       "speaker": "",
-      "text": "食後は約束のプリン。"
+      "text": "食後は約束のプリン。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "真ん中に赤い実が二つ。"
+      "text": "真ん中に赤い実が二つ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "今日は争わずに済むな。"
+      "text": "今日は争わずに済むな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -414,61 +973,152 @@
         {
           "id": "al",
           "side": "center",
-          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
         }
       ]
     },
     {
       "speaker": "",
-      "text": "皿がゆっくり回る。"
+      "text": "皿がゆっくり回る。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "こういう日、いいな。"
+      "text": "こういう日、いいな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……はい。"
+      "text": "……はい。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "帰り支度をする俺に、小さな包み。"
+      "text": "帰り支度をする俺に、小さな包み。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "明日の朝の分です。"
+      "text": "明日の朝の分です。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "パン？"
+      "text": "パン？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "厚切り、二枚。"
+      "text": "厚切り、二枚。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "里美のは？"
+      "text": "里美のは？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "ちゃんとあります～。"
+      "text": "ちゃんとあります～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "玄関で手を振る里美。"
+      "text": "玄関で手を振る里美。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "また一緒に作ろうな。"
+      "text": "また一緒に作ろうな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "次は朝ご飯も～。"
+      "text": "次は朝ご飯も～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "その夜、俺は二人分の朝を想像した。"
+      "text": "その夜、俺は二人分の朝を想像した。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     }
   ]
 }
