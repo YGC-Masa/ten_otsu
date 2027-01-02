@@ -12,7 +12,15 @@
       "text": "昨日の二人が事務所で額を寄せていた。",
       "clearStorySprites": true,
       "bg": "images/assets/bgev/bg_office_hidamari.webp",
-      "bgMode": "replace"
+      "bgMode": "replace",
+      "storySprites": [
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "いずみ",
@@ -29,7 +37,14 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
@@ -91,7 +106,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "あっ、私だ。"
+      "text": "あっ、私だ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -124,7 +153,14 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
@@ -215,7 +251,14 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
@@ -225,7 +268,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "ほらぁ！　店長さんもこう言ってますし！"
+      "text": "ほらぁ！　店長さんもこう言ってますし！",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -249,11 +306,32 @@
     },
     {
       "speaker": "いずみ",
-      "text": "ありがとうございます！　じゃ、練習日これです！"
+      "text": "ありがとうございます！　じゃ、練習日これです！",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "ボールの空気を入れる針を買ってくる、と後輩は売場へ出た。"
+      "text": "ボールの空気を入れる針を買ってくる、と後輩は売場へ出た。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "center"
+        }
+      ]
     },
     {
       "speaker": "",

@@ -258,7 +258,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "やっぱり先輩だ！　外からリボン見えて！"
+      "text": "やっぱり先輩だ！　外からリボン見えて！",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_09_surprise.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -283,13 +297,34 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_08_agitated.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
     {
       "speaker": "いずみ",
-      "text": "日和坂の滑空砲ですよ！？"
+      "text": "日和坂の滑空砲ですよ！？",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_08_agitated.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -321,7 +356,21 @@
     },
     {
       "speaker": "",
-      "text": "買い物を邪魔しちゃった、と後輩が頭を下げた。"
+      "text": "買い物を邪魔しちゃった、と後輩が頭を下げた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_08_agitated.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_serious.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "",
@@ -349,7 +398,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "えっ、先輩！　今も自主練してるんですか！？"
+      "text": "えっ、先輩！　今も自主練してるんですか！？",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_08_agitated.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_surprise.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -358,7 +421,14 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_surprise.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
@@ -388,11 +458,39 @@
     },
     {
       "speaker": "",
-      "text": "雨の下、三人で腹を抱えて笑った。"
+      "text": "雨の下、三人で腹を抱えて笑った。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "いずみ",
-      "text": "私、あれ見て入ったんです。"
+      "text": "私、あれ見て入ったんです。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_03_smile.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_serious.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "",
@@ -409,7 +507,14 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_serious.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
@@ -451,7 +556,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "先輩が大笑いしてる、あの映像です。"
+      "text": "先輩が大笑いしてる、あの映像です。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -459,7 +578,14 @@
     },
     {
       "speaker": "",
-      "text": "後輩が水たまりを飛び越えていく。"
+      "text": "後輩が水たまりを飛び越えていく。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_15_troubled_smile.webp",
+          "side": "center"
+        }
+      ]
     },
     {
       "speaker": "店長",

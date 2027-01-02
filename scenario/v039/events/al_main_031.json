@@ -12,7 +12,15 @@
       "text": "針、ありました！　これで空気入りますよね？",
       "clearStorySprites": true,
       "bg": "images/assets/bgev/bg_office_hidamari.webp",
-      "bgMode": "replace"
+      "bgMode": "replace",
+      "storySprites": [
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -21,7 +29,14 @@
         {
           "id": "al",
           "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
-          "side": "center"
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
         }
       ]
     },
@@ -35,7 +50,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "あ、お仕事ですか？"
+      "text": "あ、お仕事ですか？",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_surprise.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -47,7 +76,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "……私、また先走りました？"
+      "text": "……私、また先走りました？",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_serious.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -75,11 +118,32 @@
     },
     {
       "speaker": "いずみ",
-      "text": "……はい。待ってます。"
+      "text": "……はい。待ってます。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "left",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "いずみちゃんがチラシだけ置いていった。"
+      "text": "いずみちゃんがチラシだけ置いていった。",
+      "storySprites": [
+        {
+          "id": "al",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_07_worry.webp",
+          "side": "center"
+        }
+      ]
     },
     {
       "speaker": "",

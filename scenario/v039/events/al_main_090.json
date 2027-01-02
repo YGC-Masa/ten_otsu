@@ -55,7 +55,15 @@
     },
     {
       "speaker": "",
-      "text": "花屋に向かう角で、いずみちゃんとばったり会った。"
+      "text": "花屋に向かう角で、いずみちゃんとばったり会った。",
+      "storySprites": [
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "いずみ",
@@ -67,7 +75,15 @@
     },
     {
       "speaker": "いずみ",
-      "text": "もちろん！　あ、でも私が決めちゃだめだ。"
+      "text": "もちろん！　あ、でも私が決めちゃだめだ。",
+      "storySprites": [
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -75,7 +91,15 @@
     },
     {
       "speaker": "いずみ",
-      "text": "みんなで決めたんです。誘う時は、先輩の返事を待つこと。"
+      "text": "みんなで決めたんです。誘う時は、先輩の返事を待つこと。",
+      "storySprites": [
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_serious.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -83,11 +107,20 @@
     },
     {
       "speaker": "いずみ",
-      "text": "それと、今日の先輩、ちゃんと見てあげてくださいね！"
+      "text": "それと、今日の先輩、ちゃんと見てあげてくださいね！",
+      "storySprites": [
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "角の向こうへ走っていく。携帯が鳴った。"
+      "text": "角の向こうへ走っていく。携帯が鳴った。",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",

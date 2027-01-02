@@ -271,7 +271,21 @@
     },
     {
       "speaker": "",
-      "text": "外から、せんぱーい、と声がした。店先でいずみちゃんが両手を振っている。"
+      "text": "外から、せんぱーい、と声がした。店先でいずみちゃんが両手を振っている。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "いずみ",
@@ -303,7 +317,21 @@
     },
     {
       "speaker": "",
-      "text": "青い塊が、いずみちゃんの頭上を抜けて、誰もいない先へ飛んだ。"
+      "text": "青い塊が、いずみちゃんの頭上を抜けて、誰もいない先へ飛んだ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_surprise.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -319,7 +347,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "やった！　先輩、今の、昔とおんなじ！"
+      "text": "やった！　先輩、今の、昔とおんなじ！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "里美",
@@ -327,7 +369,14 @@
     },
     {
       "speaker": "",
-      "text": "手を振って見送る里美の横で、俺だけが妙に興奮していた。"
+      "text": "手を振って見送る里美の横で、俺だけが妙に興奮していた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",

@@ -143,7 +143,21 @@
     },
     {
       "speaker": "",
-      "text": "ガラス戸の向こうに、クッキーの子がいた。"
+      "text": "ガラス戸の向こうに、クッキーの子がいた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -171,7 +185,21 @@
     },
     {
       "speaker": "いずみ",
-      "text": "先輩が全員に縫ってくれたやつですもん。"
+      "text": "先輩が全員に縫ってくれたやつですもん。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_laugh.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "店長",
@@ -187,15 +215,50 @@
     },
     {
       "speaker": "",
-      "text": "里美が手にしていたパンを、音もなく皿に戻した。"
+      "text": "里美が手にしていたパンを、音もなく皿に戻した。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_surprise.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "いずみ",
-      "text": "なーんて。今度は私が作ります。お返事はまた今度！"
+      "text": "なーんて。今度は私が作ります。お返事はまた今度！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "left",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp",
+          "left": "30%"
+        },
+        {
+          "id": "izumi",
+          "src": "images/assets/char/izumi/standing/izumi_smile.webp",
+          "side": "right",
+          "left": "70%"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "走り去る彼女の靴底が、きゅっと鳴った。"
+      "text": "走り去る彼女の靴底が、きゅっと鳴った。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_satomi_expression_02_gentle_smile.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
