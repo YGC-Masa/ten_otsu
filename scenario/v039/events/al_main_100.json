@@ -5,131 +5,333 @@
   "episode": 40,
   "affection": 100,
   "location": "里美宅・夜から朝",
-  "cgStep": 1,
+  "cgStep": 30,
   "steps": [
     {
       "speaker": "",
       "text": "恋人になって初めての日曜。",
       "bg": "images/assets/bgev/al_100_001.webp",
       "bgMode": "replace",
-      "clearStorySprites": true
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "里美の家で、俺は卵と格闘していた。"
+      "text": "里美の家で、俺は卵と格闘していた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "てんちょ～、今です！"
+      "text": "てんちょ～、今です！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_1.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "よっ。"
+      "text": "よっ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_1.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "黄色い膜がふわりと返る。"
+      "text": "黄色い膜がふわりと返る。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_1.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "どうだ！"
+      "text": "どうだ！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_1.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……大陸がつながりました～！"
+      "text": "……大陸がつながりました～！",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "前より少しまともなオムライス。"
+      "text": "前より少しまともなオムライス。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "船は？"
+      "text": "船は？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "今日は港にしましょう～。"
+      "text": "今日は港にしましょう～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "ケチャップで家を二軒。"
+      "text": "ケチャップで家を二軒。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "間に橋が一本架かった。"
+      "text": "間に橋が一本架かった。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "里美、家の数。"
+      "text": "里美、家の数。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "はい？"
+      "text": "はい？",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "一つでもいいんじゃないか。"
+      "text": "一つでもいいんじゃないか。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "赤い線が途中で止まった。"
+      "text": "赤い線が途中で止まった。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "……では、こっちは。"
+      "text": "……では、こっちは。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "小さな看板と暖簾がつく。"
+      "text": "小さな看板と暖簾がつく。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "お魚の美味しい居酒屋さんです～。"
+      "text": "お魚の美味しい居酒屋さんです～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "最高の立地だな。"
+      "text": "最高の立地だな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "二人で皿を洗う。"
+      "text": "二人で皿を洗う。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "片方が洗い、片方が拭く。"
+      "text": "片方が洗い、片方が拭く。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "最後の一枚が棚に戻る。"
+      "text": "最後の一枚が棚に戻る。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "さて、一杯だけ。"
+      "text": "さて、一杯だけ。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "里美の一杯だな。"
+      "text": "里美の一杯だな。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_0.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "今日は本当に一杯です～。"
+      "text": "今日は本当に一杯です～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "小さなグラスを合わせた。"
+      "text": "小さなグラスを合わせた。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "店長",
-      "text": "乾杯。"
+      "text": "乾杯。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_3.webp"
+        }
+      ]
     },
     {
       "speaker": "里美",
-      "text": "乾杯です～。"
+      "text": "乾杯です～。",
+      "storySprites": [
+        {
+          "id": "al",
+          "side": "center",
+          "src": "images/assets/char/al_satomi/standing/al_knit_2.webp"
+        }
+      ]
     },
     {
       "speaker": "",
-      "text": "エプロンを外した里美がソファに腰を下ろす。肩が触れた。",
-      "bg": "images/assets/bgev/al_100_030.webp",
+      "text": "白いタートルの袖を下ろして、里美が隣に腰を下ろした。肩が触れる。",
+      "bg": "images/assets/bgev/al_100_042.webp",
       "bgMode": "replace",
       "clearStorySprites": true
     },
@@ -143,7 +345,10 @@
     },
     {
       "speaker": "",
-      "text": "抱きかかえて、一度ぎゅっと押しつぶす。"
+      "text": "抱きかかえて、一度ぎゅっと押しつぶす。",
+      "bg": "images/assets/bgev/al_100_033.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
@@ -246,7 +451,7 @@
     {
       "speaker": "",
       "text": "離れると、里美がふわっと笑った。",
-      "bg": "images/assets/bgev/al_100_042.webp",
+      "bg": "images/assets/bgev/al_100_057.webp",
       "bgMode": "replace",
       "clearStorySprites": true
     },
@@ -279,7 +484,10 @@
     },
     {
       "speaker": "里美",
-      "text": "てんちょ～……。"
+      "text": "てんちょ～……。",
+      "bg": "images/assets/bgev/al_100_057.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "店長",
@@ -287,10 +495,7 @@
     },
     {
       "speaker": "里美",
-      "text": "今日は……もう少し、一緒にいてほしいです。",
-      "bg": "images/assets/bgev/al_100_042.webp",
-      "bgMode": "replace",
-      "clearStorySprites": true
+      "text": "今日は……もう少し、一緒にいてほしいです。"
     },
     {
       "speaker": "店長",
@@ -311,14 +516,14 @@
     {
       "speaker": "",
       "text": "カーテンの隙間から朝日が差し込む。",
-      "transition": "fadeBlack",
-      "bg": "images/assets/bgev/al_100.webp",
+      "transition": "fadeThroughBlack",
+      "bg": "images/assets/bgev/al_100_071.webp",
       "bgMode": "replace",
       "clearStorySprites": true
     },
     {
       "speaker": "",
-      "text": "台所から、いい匂いがした。"
+      "text": "台所から、バターのいい匂い。白いニットにエプロンを重ねた里美が、袖をまくっていた。"
     },
     {
       "speaker": "里美",
@@ -358,7 +563,10 @@
     },
     {
       "speaker": "",
-      "text": "里美がフライパンの前で振り返る。"
+      "text": "里美がフライパンの前で振り返る。",
+      "bg": "images/assets/bgev/al_100_082.webp",
+      "bgMode": "replace",
+      "clearStorySprites": true
     },
     {
       "speaker": "里美",
